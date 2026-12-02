@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website-Relaunch Tagesm&uuml;tter e.V. Reutlingen - Die Kavallerie</title>
+  <meta name="robots" content="noindex, nofollow">
+  <script>document.documentElement.className += ' js';</script>
+  <style>
+
+    /* =============================================
+       FONTS
+    ============================================= */
+    @font-face {
+      font-family: 'Helvetica Now Display';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('../dk-designsystem/assets/fonts/HelveticaNowDisplay-Regular.woff2') format('woff2'),
+           url('../dk-designsystem/assets/fonts/HelveticaNowDisplay-Regular.woff') format('woff');
+    }
+    @font-face {
+      font-family: 'Helvetica Now Display';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('../dk-designsystem/assets/fonts/DK_HelveticaNow_Text_75_Bold.otf') format('opentype');
+    }
+    @font-face {
+      font-family: 'PP Formula Condensed';
+      font-style: normal;
+      font-weight: 900;
+      font-display: swap;
+      src: url('../dk-designsystem/assets/fonts/DK_PPFormula_93_Black.woff2') format('woff2'),
+           url('../dk-designsystem/assets/fonts/DK_PPFormula_93_Black.woff') format('woff');
+    }
+
+    /* =============================================
+       TOKENS
+    ============================================= */
+    :root {
+      --color-white:      #FFFFFF;
+      --color-black:      #1D1D1D;
+      --color-grey-light: #F2F4F7;
+      --color-grey-mid:   #E0E3E9;
+      --color-red:        #FF003C;
+
+      --font-headline: 'PP Formula Condensed', 'Arial Narrow', Arial, sans-serif;
+      --font-base:     'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+      --space-xs:  16px;
+      --space-s:   24px;
+      --space-m:   40px;
+      --space-l:   64px;
+      --space-xl:  96px;
+      --space-2xl: 160px;
+
+      --container-max: 1280px;
+      --container-pad: 24px;
+      --header-h:      72px;
+
+      --radius-pill: 59px;
+    }
+
+    @media (min-width: 768px) {
+      :root {
+        --container-pad: 48px;
+        --space-xl:  120px;
+        --space-2xl: 200px;
+      }
+    }
+
+    /* =============================================
+       RESET
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+    body {
+      background: var(--color-grey-light);
+      color: var(--color-black);
+      font-family: var(--font-base);
+      font-size: 18px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, .btn:focus-visible {
+      outline: 3px solid var(--color-red);
+      outline-offset: 3px;
+    }
+    .section--red a:focus-visible, .section--red .btn:focus-visible {
+      outline-color: var(--color-white);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--color-red);
+      color: var(--color-white);
+      padding: 12px 20px;
+      z-index: 300;
+      font-weight: 700;
+    }
+    .skip-link:focus { left: 16px; top: 16px; }
+
+    /* =============================================
+       HEADER
+    ============================================= */
+    .header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      background: var(--color-grey-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-s);
+      padding: 0 var(--container-pad);
+      z-index: 200;
+    }
+    .header-logo {
+      font-family: var(--font-headline);
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: var(--color-red);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .header-nav {
+      display: none;
+      gap: var(--space-s);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .header-nav a { opacity: 0.5; transition: opacity 0.2s; }
+    .header-nav a:hover { opacity: 1; color: var(--color-red); }
+    @media (min-width: 1024px) {
+      .header-nav { display: flex; }
+    }
+    .header-tag {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-black);
+      opacity: 0.4;
+      text-align: right;
+    }
+    @media (min-width: 1024px) {
+      .header-tag { display: none; }
+    }
+
+    /* =============================================
+       LAYOUT HELPERS
+    ============================================= */
+    main { margin-top: var(--header-h); }
+
+    .wrap {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-pad);
+    }
+
+    .section { padding: var(--space-xl) 0; }
+    .section--light  { background: var(--color-grey-light); }
+    .section--white  { background: var(--color-white); }
+    .section--dark   { background: var(--color-black); color: var(--color-white); }
+    .section--red    { background: var(--color-red);   color: var(--color-white); }
+
+    /* =============================================
+       EYEBROW LABEL
+    ============================================= */
+    .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--color-black);
+      opacity: 0.4;
+      margin-bottom: var(--space-s);
+    }
+    .section--dark .label,
+    .section--red .label {
+      color: var(--color-white);
+      opacity: 0.75;
+    }
+
+    /* =============================================
+       HEADLINES
+    ============================================= */
+    .h1 {
+      font-family: var(--font-headline);
+      font-size: clamp(56px, 10vw, 130px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--color-black);
+      hyphens: manual;
+    }
+    .h2 {
+      font-family: var(--font-headline);
+      font-size: clamp(40px, 6vw, 90px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+    }
+    .h3 {
+      font-family: var(--font-headline);
+      font-size: clamp(28px, 4vw, 50px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .h1 em, .h2 em, .h3 em { color: var(--color-red); font-style: normal; }
+    .section--red .h2, .section--red .h2 em { color: var(--color-white); }
+    .section--dark .h2 { color: var(--color-white); }
+
+    /* =============================================
+       BODY TEXT
+    ============================================= */
+    .body {
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 640px;
+    }
+    .body--wide { max-width: 820px; }
+    .body + .body { margin-top: var(--space-xs); }
+    .section--red .body  { color: var(--color-white); }
+    .section--dark .body { color: rgba(255,255,255,0.75); }
+    .note {
+      font-size: 14px;
+      line-height: 1.55;
+      opacity: 0.6;
+      max-width: 720px;
+      margin-top: var(--space-m);
+    }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    .hero { padding: var(--space-2xl) 0 var(--space-xl); }
+    .hero-meta {
+      margin-top: var(--space-l);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-m);
+    }
+    .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .hero-meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.4;
+    }
+    .hero-meta-value { font-size: 15px; font-weight: 700; }
+
+    /* =============================================
+       STATS
+    ============================================= */
+    .stats {
+      margin-top: var(--space-l);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-m) var(--space-s);
+      border-top: 1px solid rgba(29,29,29,0.1);
+      padding-top: var(--space-m);
+    }
+    @media (min-width: 768px) {
+      .stats { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-size: clamp(48px, 6vw, 80px);
+      font-weight: 900;
+      line-height: 1;
+      color: var(--color-red);
+      text-transform: uppercase;
+    }
+    .stat-label {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.4;
+      opacity: 0.6;
+    }
+
+    /* =============================================
+       ROWS (Briefing, Rahmen)
+    ============================================= */
+    .rows { margin-top: var(--space-m); display: flex; flex-direction: column; }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+      border-top: 1px solid rgba(29,29,29,0.1);
+      padding: var(--space-m) 0;
+    }
+    @media (min-width: 768px) {
+      .row {
+        grid-template-columns: 320px 1fr;
+        gap: var(--space-l);
+        align-items: start;
+      }
+    }
+    .row-title {
+      font-family: var(--font-headline);
+      font-size: clamp(28px, 3.4vw, 40px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .row-desc {
+      font-size: 16px;
+      line-height: 1.6;
+      opacity: 0.75;
+      max-width: 640px;
+    }
+
+    /* =============================================
+       LIST
+    ============================================= */
+    .list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .list li {
+      font-size: 15px;
+      line-height: 1.5;
+      padding-left: 20px;
+      position: relative;
+    }
+    .list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-red);
+    }
+    .list strong { font-weight: 700; }
+
+    /* =============================================
+       ZIEL CALLOUT
+    ============================================= */
+    .ziel {
+      margin-top: var(--space-l);
+      border-top: 4px solid var(--color-red);
+      padding-top: var(--space-m);
+      max-width: 1000px;
+    }
+
+    /* =============================================
+       TIMELINE (Zielgruppen, Naechste Schritte)
+    ============================================= */
+    .timeline { margin-top: var(--space-m); display: flex; flex-direction: column; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      border-top: 1px solid rgba(29,29,29,0.1);
+      padding: var(--space-s) 0;
+    }
+    @media (min-width: 640px) {
+      .timeline-item { grid-template-columns: 260px 1fr; align-items: start; }
+    }
+    .timeline-date {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-red);
+      padding-top: 6px;
+    }
+    .timeline-title {
+      font-family: var(--font-headline);
+      font-size: 26px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 640px) { .timeline-title { font-size: 34px; } }
+    .timeline-desc { font-size: 16px; opacity: 0.65; line-height: 1.55; max-width: 640px; }
+
+    /* =============================================
+       PAINS (dark section)
+    ============================================= */
+    .pains { margin-top: var(--space-m); display: flex; flex-direction: column; }
+    .pain {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding: var(--space-m) 0;
+    }
+    @media (min-width: 768px) {
+      .pain { grid-template-columns: 80px 1fr 1fr; gap: var(--space-m); align-items: baseline; }
+    }
+    .pain-nr {
+      font-family: var(--font-headline);
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--color-red);
+      line-height: 1;
+    }
+    .pain-title {
+      font-family: var(--font-headline);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.05;
+      color: var(--color-white);
+    }
+    .pain-text { font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.75); }
+    .pain-text strong { color: var(--color-white); font-weight: 700; }
+    .section--dark .note { color: var(--color-white); }
+
+    /* =============================================
+       GAINS (red section)
+    ============================================= */
+    .gains { margin-top: var(--space-m); display: flex; flex-direction: column; }
+    .gain {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+      border-top: 1px solid rgba(255,255,255,0.25);
+      padding: var(--space-m) 0;
+    }
+    @media (min-width: 768px) {
+      .gain { grid-template-columns: 80px 1fr 360px; gap: var(--space-m); align-items: baseline; }
+    }
+    .gain-nr {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+    }
+    .gain-title {
+      font-family: var(--font-headline);
+      font-size: clamp(30px, 4vw, 52px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.0;
+      color: var(--color-white);
+    }
+    .gain-measure { font-size: 15px; line-height: 1.55; color: var(--color-white); }
+    .gain-measure span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 4px;
+    }
+
+    /* =============================================
+       OPTIONS
+    ============================================= */
+    .options {
+      margin-top: var(--space-l);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-s);
+    }
+    @media (min-width: 1024px) {
+      .options { grid-template-columns: repeat(3, 1fr); }
+    }
+    .option {
+      background: var(--color-grey-light);
+      border-top: 4px solid var(--color-red);
+      padding: var(--space-m) var(--space-s);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-s);
+    }
+    @media (min-width: 768px) {
+      .option { padding: var(--space-m) 32px; }
+    }
+    .option-head { display: flex; align-items: flex-end; gap: var(--space-xs); }
+    .option-letter {
+      font-family: var(--font-headline);
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 0.85;
+      color: var(--color-red);
+    }
+    .option-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.5;
+      padding-bottom: 6px;
+    }
+    .option-title {
+      font-family: var(--font-headline);
+      font-size: clamp(30px, 3vw, 40px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.0;
+    }
+    .option-sub { font-size: 15px; line-height: 1.5; opacity: 0.7; margin-top: 8px; }
+    .option-price {
+      border-top: 1px solid rgba(29,29,29,0.12);
+      border-bottom: 1px solid rgba(29,29,29,0.12);
+      padding: var(--space-xs) 0;
+    }
+    .option-price-value {
+      font-family: var(--font-headline);
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .option-price-note { font-size: 13px; opacity: 0.6; margin-top: 6px; line-height: 1.4; }
+    .option-block-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.5;
+      margin-bottom: 10px;
+    }
+    .option-facts { display: flex; flex-direction: column; gap: 8px; font-size: 15px; }
+    .option-facts div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; }
+    .option-facts dt { opacity: 0.55; }
+    .option-facts dd { font-weight: 700; }
+    .option-text { font-size: 15px; line-height: 1.55; }
+    .option-fit {
+      background: var(--color-white);
+      padding: var(--space-xs);
+    }
+    .option-spacer { flex: 1; }
+
+    /* =============================================
+       TABLE
+    ============================================= */
+    .table-wrap {
+      margin-top: var(--space-m);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .table-wrap:focus-visible { outline: 3px solid var(--color-red); outline-offset: 3px; }
+    .compare {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      font-size: 15px;
+      line-height: 1.45;
+      text-align: left;
+    }
+    .compare th, .compare td {
+      padding: 18px 16px;
+      border-top: 1px solid rgba(29,29,29,0.1);
+      vertical-align: top;
+    }
+    .compare thead th {
+      font-family: var(--font-headline);
+      font-size: 30px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      border-top: 0;
+      padding-bottom: 20px;
+    }
+    .compare thead th span { color: var(--color-red); }
+    .compare tbody th {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.55;
+      width: 22%;
+      padding-top: 21px;
+    }
+    .compare td { width: 26%; }
+
+    /* =============================================
+       QUESTIONS (red section)
+    ============================================= */
+    .questions { margin-top: var(--space-m); display: flex; flex-direction: column; }
+    .question {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-xs);
+      border-top: 1px solid rgba(255,255,255,0.25);
+      padding: var(--space-m) 0;
+    }
+    @media (min-width: 768px) {
+      .question { grid-template-columns: 200px 1fr; gap: var(--space-l); align-items: baseline; }
+    }
+    .question-nr {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+    }
+    .question-title {
+      font-family: var(--font-headline);
+      font-size: clamp(32px, 4.4vw, 60px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.0;
+      color: var(--color-white);
+    }
+    .question-desc { margin-top: 12px; font-size: 16px; line-height: 1.6; color: var(--color-white); max-width: 640px; }
+
+    /* =============================================
+       BUTTON
+    ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-base);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+    .btn--white { background: var(--color-white); color: var(--color-black); border-color: var(--color-white); }
+    .btn--white:hover { background: transparent; color: var(--color-white); }
+    .btn--red { background: var(--color-red); color: var(--color-white); border-color: var(--color-red); }
+    .btn--red:hover { background: transparent; color: var(--color-red); }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .footer { background: var(--color-black); color: var(--color-white); padding: var(--space-l) 0; }
+    .footer-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-s);
+    }
+    .footer-logo {
+      font-family: var(--font-headline);
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--color-white);
+      letter-spacing: 0.01em;
+    }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.45); }
+
+    /* =============================================
+       SCROLL REVEAL (only with JS, respects reduced motion)
+    ============================================= */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .js .reveal.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* =============================================
+       UTILITIES
+    ============================================= */
+    .mt-s { margin-top: var(--space-s); }
+    .mt-m { margin-top: var(--space-m); }
+    .mt-l { margin-top: var(--space-l); }
+
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <!-- HEADER -->
+  <header class="header">
+    <span class="header-logo">Die Kavallerie</span>
+    <nav class="header-nav" aria-label="Seitennavigation">
+      <a href="#briefing">Briefing</a>
+      <a href="#heute">Heute</a>
+      <a href="#ziele">Ziele</a>
+      <a href="#optionen">Optionen</a>
+      <a href="#entscheidung">Entscheidung</a>
+      <a href="#schritte">N&auml;chste Schritte</a>
+    </nav>
+    <span class="header-tag">Website-Relaunch Tagesm&uuml;tter e.V.</span>
+  </header>
+
+  <main id="inhalt">
+
+    <!-- HERO -->
+    <section class="hero section--light" aria-labelledby="hero-title">
+      <div class="wrap">
+
+        <span class="label reveal">Konzept &amp; Optionen - Website-Relaunch</span>
+
+        <h1 class="h1 reveal" id="hero-title">
+          Die neue<br>
+          Website f&uuml;r<br>
+          <em>Tages&shy;m&uuml;tter</em><br>
+          Reutlingen.
+        </h1>
+
+        <p class="body mt-m reveal">
+          Ihre Website soll zeigen, was Kindertagespflege leistet, und jede Zielgruppe schnell
+          zu ihrem Anliegen f&uuml;hren. Hier finden Sie das Briefing f&uuml;r die neue Website,
+          unseren Blick auf den heutigen Stand und drei Wege zur Umsetzung. Mit groben Preisen
+          und offen f&uuml;r Ihre Entscheidung.
+        </p>
+
+        <div class="hero-meta reveal">
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Auftraggeber</span>
+            <span class="hero-meta-value">Tagesm&uuml;tter e.V. Reutlingen</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Agentur</span>
+            <span class="hero-meta-value">Die Kavallerie, T&uuml;bingen</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Grundlage</span>
+            <span class="hero-meta-value">Angebot AG 26-00561</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Website</span>
+            <span class="hero-meta-value">www.tagesmuetter-rt.de</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 01 BRIEFING -->
+    <section class="section section--white" id="briefing" aria-labelledby="briefing-title">
+      <div class="wrap">
+
+        <span class="label reveal">01 - Briefing</span>
+        <h2 class="h2 reveal" id="briefing-title">Worauf die<br>Website <em>aufbaut.</em></h2>
+
+        <div class="mt-m reveal">
+          <p class="body body--wide">
+            Der Tagesm&uuml;tter e.V. Reutlingen ist seit 1973 t&auml;tig und damit der &auml;lteste
+            Tagesm&uuml;tterverein in Baden-W&uuml;rttemberg. Er begleitet Tagesm&uuml;tter und -v&auml;ter
+            bei Akquise, Qualifizierung und p&auml;dagogischer Beratung und bringt sie mit Eltern,
+            Unternehmen und Kommunen zusammen. Besonders wichtig sind die U3-Betreuung, kurze
+            Betreuungsdauern und individuelle Betreuungsvertr&auml;ge.
+          </p>
+          <p class="body body--wide">
+            Die heutige Website l&auml;uft auf webEdition und wird von einem externen Websupport betreut.
+            Kurse und Fortbildungen sind &uuml;ber ein eigenes Buchungsportal erreichbar.
+          </p>
+        </div>
+
+        <div class="stats reveal">
+          <div>
+            <div class="stat-value">1973</div>
+            <div class="stat-label">&Auml;ltester Tagesm&uuml;tterverein in Baden-W&uuml;rttemberg</div>
+          </div>
+          <div>
+            <div class="stat-value">331</div>
+            <div class="stat-label">Tagesm&uuml;tter und -v&auml;ter, die der Verein begleitet</div>
+          </div>
+          <div>
+            <div class="stat-value">4</div>
+            <div class="stat-label">Zielgruppen: Tagesm&uuml;tter/-v&auml;ter, Eltern, Unternehmen, Kommunen</div>
+          </div>
+          <div>
+            <div class="stat-value">3</div>
+            <div class="stat-label">Standorte: Reutlingen, Metzingen, M&uuml;nsingen</div>
+          </div>
+        </div>
+
+        <h3 class="h3 mt-l reveal">Was aus dem laufenden<br>Projekt einflie&szlig;t</h3>
+        <p class="body mt-s reveal">
+          Die neue Website setzt um, was wir gemeinsam im Kommunikationskonzept f&uuml;r Ihre
+          &Ouml;ffentlichkeitsarbeit erarbeiten. So entsteht keine Website neben der Kommunikation,
+          sondern der zentrale Ort, an dem die neue Ausrichtung sichtbar wird.
+        </p>
+
+        <div class="rows reveal">
+          <div class="row">
+            <div class="row-title">Marken&shy;workshop</div>
+            <p class="row-desc">Purpose, Markenkern und Markenpers&ouml;nlichkeit aus dem Brand Holosphere Model bilden die Grundlage f&uuml;r Haltung und Tonalit&auml;t der Website.</p>
+          </div>
+          <div class="row">
+            <div class="row-title">Grund&shy;konzeption</div>
+            <p class="row-desc">Positionierung, Tonalit&auml;t und Kernbotschaften je Zielgruppe. Dazu die visuelle Grobrichtung f&uuml;r Bildwelt und grafische Grundelemente auf Basis Ihres bestehenden Designs.</p>
+          </div>
+          <div class="row">
+            <div class="row-title">Content-<br>Baukasten</div>
+            <p class="row-desc">Text- und Themenbausteine f&uuml;r Tagesm&uuml;tter/-v&auml;ter, Eltern, Unternehmen und Kommunen, inklusive kommunaler Entscheider und Gremien. Die Grundlage f&uuml;r die Seiteninhalte.</p>
+          </div>
+          <div class="row">
+            <div class="row-title">Ma&szlig;nahmen&shy;plan</div>
+            <p class="row-desc">Rolle und Funktion der Website im Zusammenspiel mit Flyer und Jahresbericht.</p>
+          </div>
+          <div class="row">
+            <div class="row-title">Mini-<br>Styleguide</div>
+            <p class="row-desc">Optionale Position im laufenden Angebot. Wird er beauftragt, baut die Gestaltung der Website direkt darauf auf.</p>
+          </div>
+        </div>
+
+        <div class="ziel reveal">
+          <span class="label">Ziel der Website</span>
+          <p class="h3">Qualit&auml;t und Relevanz der Kindertagespflege <em>sichtbar machen</em> und jede Zielgruppe schnell zu ihrem Anliegen f&uuml;hren.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ZIELGRUPPEN -->
+    <section class="section section--light" id="zielgruppen" aria-labelledby="zielgruppen-title">
+      <div class="wrap">
+
+        <span class="label reveal">Briefing - Zielgruppen</span>
+        <h2 class="h2 reveal" id="zielgruppen-title">Wer kommt.<br>Und <em>wof&uuml;r.</em></h2>
+
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <div class="timeline-date">Interessierte Tagesm&uuml;tter/-v&auml;ter</div>
+            <div>
+              <div class="timeline-title">T&auml;tigkeit verstehen und anmelden</div>
+              <p class="timeline-desc">Was bedeutet die T&auml;tigkeit, wie l&auml;uft die Qualifizierung ab, wann ist die n&auml;chste Infoveranstaltung?</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Aktive Tagesm&uuml;tter/-v&auml;ter</div>
+            <div>
+              <div class="timeline-title">Fortbildung und Service</div>
+              <p class="timeline-desc">Fortbildungen, aktuelle Informationen, Downloads und die zust&auml;ndige Ansprechpartnerin.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Eltern</div>
+            <div>
+              <div class="timeline-title">Betreuung finden</div>
+              <p class="timeline-desc">Die zust&auml;ndige Ansprechpartnerin im eigenen Bezirk finden und Kosten verstehen.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Unternehmen</div>
+            <div>
+              <div class="timeline-title">Kooperation kennenlernen</div>
+              <p class="timeline-desc">Modelle f&uuml;r betriebsnahe Kinderbetreuung verstehen und Kontakt aufnehmen.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Kommunen</div>
+            <div>
+              <div class="timeline-title">Mehrwert f&uuml;r die Kommune</div>
+              <p class="timeline-desc">Leistungen des Vereins f&uuml;r die Kommune verstehen und Ansprechpartner finden.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="h3 mt-l reveal">Rahmen&shy;bedingungen</h3>
+        <ul class="list mt-s reveal">
+          <li>Inhalte, Ansprechpartner und Termine &auml;ndern sich regelm&auml;&szlig;ig. Wie die Pflege k&uuml;nftig organisiert wird, beeinflusst die Wahl der Option.</li>
+          <li>Das bestehende Grunddesign wird weiterentwickelt, nicht ersetzt.</li>
+          <li>Das Kursportal bleibt vorerst eigenst&auml;ndig und wird verlinkt.</li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- 02 PAINS -->
+    <section class="section section--dark" id="heute" aria-labelledby="heute-title">
+      <div class="wrap">
+
+        <span class="label reveal">02 - Heute</span>
+        <h2 class="h2 reveal" id="heute-title">Was heute<br>bremst.</h2>
+        <p class="body mt-m reveal">Grundlage ist unsere Sichtung der aktuellen Website.</p>
+
+        <div class="pains reveal">
+          <div class="pain">
+            <div class="pain-nr">01</div>
+            <div class="pain-title">Vier Zielgruppen, eine Navigation</div>
+            <p class="pain-text">Tagesm&uuml;tter/-v&auml;ter, Eltern, Unternehmen und Kommunen teilen sich rund zw&ouml;lf Men&uuml;punkte. <strong>Besucher finden nicht schnell den Einstieg, der zu ihnen passt.</strong></p>
+          </div>
+          <div class="pain">
+            <div class="pain-nr">02</div>
+            <div class="pain-title">Infoveranstaltung nicht zentral</div>
+            <p class="pain-text">Die Anmeldung ist eine Unterseite. <strong>Dabei h&auml;ngt die Gewinnung neuer Kindertagespflegepersonen genau an diesem Schritt.</strong></p>
+          </div>
+          <div class="pain">
+            <div class="pain-nr">03</div>
+            <div class="pain-title">Ansprechpartner per Dropdown</div>
+            <p class="pain-text">Eltern w&auml;hlen ihren Bezirk aus einer langen Liste. <strong>Das ist umst&auml;ndlich, besonders auf dem Smartphone.</strong></p>
+          </div>
+          <div class="pain">
+            <div class="pain-nr">04</div>
+            <div class="pain-title">Lange News-Liste</div>
+            <p class="pain-text">Die &Uuml;bersicht enth&auml;lt Beitr&auml;ge bis zur&uuml;ck ins Jahr 2022. <strong>Die Seite wirkt un&uuml;bersichtlich, und die Pflege wird aufwendiger.</strong></p>
+          </div>
+          <div class="pain">
+            <div class="pain-nr">05</div>
+            <div class="pain-title">Kursportal getrennt</div>
+            <p class="pain-text">Kurse und Buchung liegen auf einer anderen Adresse. <strong>Der Nutzerweg bricht, und das Erscheinungsbild wirkt uneinheitlich.</strong></p>
+          </div>
+          <div class="pain">
+            <div class="pain-nr">06</div>
+            <div class="pain-title">Gewachsene Struktur</div>
+            <p class="pain-text">Inhalte und Struktur sind &uuml;ber Jahre gewachsen. <strong>Ein Relaunch ohne Konzept w&uuml;rde alte Strukturen einfach &uuml;bernehmen.</strong></p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 03 GAINS -->
+    <section class="section section--red" id="ziele" aria-labelledby="ziele-title">
+      <div class="wrap">
+
+        <span class="label reveal">03 - Ziele</span>
+        <h2 class="h2 reveal" id="ziele-title">Was der Relaunch<br>bringen soll.</h2>
+
+        <div class="gains reveal">
+          <div class="gain">
+            <div class="gain-nr">Ziel 01</div>
+            <div class="gain-title">Mehr Anmeldungen zu Infoveranstaltungen</div>
+            <p class="gain-measure"><span>Messbar durch</span>Anzahl der Anmeldungen pro Monat</p>
+          </div>
+          <div class="gain">
+            <div class="gain-nr">Ziel 02</div>
+            <div class="gain-title">Ansprechpartnerin in wenigen Klicks</div>
+            <p class="gain-measure"><span>Messbar durch</span>Weniger Anrufe mit Standardfragen</p>
+          </div>
+          <div class="gain">
+            <div class="gain-nr">Ziel 03</div>
+            <div class="gain-title">Klare Wege f&uuml;r Unternehmen und Kommunen</div>
+            <p class="gain-measure"><span>Messbar durch</span>Anfragen &uuml;ber das Kontaktformular</p>
+          </div>
+          <div class="gain">
+            <div class="gain-nr">Ziel 04</div>
+            <div class="gain-title">Aktuelle Inhalte mit vertretbarem Aufwand</div>
+            <p class="gain-measure"><span>Messbar durch</span>Regelm&auml;&szlig;ig aktualisierte Inhalte</p>
+          </div>
+          <div class="gain">
+            <div class="gain-nr">Ziel 05</div>
+            <div class="gain-title">Einheitlicher Auftritt</div>
+            <p class="gain-measure"><span>Messbar durch</span>Website setzt Grundkonzeption und Gestaltung sichtbar um</p>
+          </div>
+          <div class="gain">
+            <div class="gain-nr">Ziel 06</div>
+            <div class="gain-title">Barrierefreiheit als Qualit&auml;tsmerkmal</div>
+            <p class="gain-measure"><span>Messbar durch</span>Umsetzung nach BITV 2.0, Stufe AA</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 04 OPTIONEN -->
+    <section class="section section--white" id="optionen" aria-labelledby="optionen-title">
+      <div class="wrap">
+
+        <span class="label reveal">04 - Optionen</span>
+        <h2 class="h2 reveal" id="optionen-title">Drei Wege zur<br><em>neuen Website.</em></h2>
+        <p class="body body--wide mt-m reveal">
+          Alle drei Wege bauen auf dem Briefing und den Ergebnissen aus dem laufenden Projekt auf.
+          Sie unterscheiden sich vor allem darin, wer die Website umsetzt und wie sie k&uuml;nftig gepflegt wird.
+        </p>
+
+        <div class="options">
+
+          <!-- OPTION A -->
+          <article class="option reveal" aria-labelledby="option-a">
+            <div class="option-head">
+              <span class="option-letter" aria-hidden="true">A</span>
+              <span class="option-kicker">Option A</span>
+            </div>
+            <div>
+              <h3 class="option-title" id="option-a">Konzept &amp; Design</h3>
+              <p class="option-sub">Umsetzung durch Ihren bisherigen Websupport</p>
+            </div>
+            <div class="option-price">
+              <div class="option-price-value">ca. 9.000 &euro;</div>
+              <p class="option-price-note">netto, zzgl. Umsetzungskosten des Websupports (derzeit unbekannt)</p>
+            </div>
+            <div>
+              <span class="option-block-label">Das erhalten Sie</span>
+              <ul class="list">
+                <li><strong>Neue Seitenstruktur (Sitemap):</strong> zusammengef&uuml;hrt und gek&uuml;rzt, veraltete Inhalte als Empfehlung markiert</li>
+                <li><strong>Neukonzeption der Zielgruppen:</strong> pro Zielgruppe ein kurzer Weg von der Startseite bis zum Ziel</li>
+                <li><strong>Durchdachte Usernavigation:</strong> f&uuml;nf bis sieben Hauptpunkte, Zielgruppen-Einstieg, Smartphone-Verhalten</li>
+                <li><strong>Mini-Styleguide Website (PDF):</strong> Farben, Schriften, Abst&auml;nde, Buttons, Links, Formulare, Icons, Bildstil und Bildformate</li>
+                <li><strong>Screendesign Startseite:</strong> Desktop und Mobil, als Beispielanwendung des Styleguides</li>
+                <li><strong>Vorlagen f&uuml;r zwei Seitentypen:</strong> Zielgruppen-Seite und Ansprechpartner-Seite</li>
+                <li><strong>Projektmanagement:</strong> Kick-off, Abstimmung, &Uuml;bergabe an den Websupport</li>
+              </ul>
+            </div>
+            <dl class="option-facts">
+              <div><dt>Umsetzung</dt><dd>Bisheriger Websupport</dd></div>
+              <div><dt>Technik</dt><dd>webEdition bleibt</dd></div>
+              <div><dt>Pflege</dt><dd>Wie bisher</dd></div>
+            </dl>
+            <div class="option-spacer"></div>
+            <div class="option-fit">
+              <span class="option-block-label">Passt, wenn</span>
+              <p class="option-text">die Zusammenarbeit mit dem Websupport fortgef&uuml;hrt werden soll und das Team mit webEdition gut arbeiten kann.</p>
+            </div>
+            <div>
+              <span class="option-block-label">Gut zu wissen</span>
+              <p class="option-text">Die Ergebnisse bleiben auch nutzbar, wenn sp&auml;ter eine Umsetzung durch Die Kavallerie folgen soll.</p>
+            </div>
+          </article>
+
+          <!-- OPTION B -->
+          <article class="option reveal" aria-labelledby="option-b">
+            <div class="option-head">
+              <span class="option-letter" aria-hidden="true">B</span>
+              <span class="option-kicker">Option B</span>
+            </div>
+            <div>
+              <h3 class="option-title" id="option-b">Konzept &amp; HTML-Website</h3>
+              <p class="option-sub">Umsetzung durch Die Kavallerie</p>
+            </div>
+            <div class="option-price">
+              <div class="option-price-value">ca. 15.000 &euro;</div>
+              <p class="option-price-note">netto</p>
+            </div>
+            <div>
+              <span class="option-block-label">Das erhalten Sie</span>
+              <ul class="list">
+                <li><strong>Konzept wie Option A,</strong> ohne eigenst&auml;ndigen Styleguide: Sitemap, Zielgruppen, Usernavigation</li>
+                <li><strong>Screendesign Startseite</strong> und Vorlagen f&uuml;r zwei Seitentypen, Desktop und Mobil</li>
+                <li><strong>Statische HTML-Website:</strong> KI-gest&uuml;tzt entwickelt auf Basis der freigegebenen Screendesigns</li>
+                <li><strong>Projektmanagement</strong> inklusive Kick-off</li>
+              </ul>
+            </div>
+            <dl class="option-facts">
+              <div><dt>Umsetzung</dt><dd>Die Kavallerie</dd></div>
+              <div><dt>Technik</dt><dd>Statische HTML-Seite</dd></div>
+              <div><dt>Pflege</dt><dd>&Uuml;ber Die Kavallerie als Websupport</dd></div>
+            </dl>
+            <div class="option-spacer"></div>
+            <div class="option-fit">
+              <span class="option-block-label">Passt, wenn</span>
+              <p class="option-text">eine schlanke, schnelle Website gew&uuml;nscht ist und sich Inhalte eher selten &auml;ndern.</p>
+            </div>
+            <div>
+              <span class="option-block-label">Gut zu wissen</span>
+              <p class="option-text">Es gibt kein Redaktionssystem. &Auml;nderungen an Ansprechpartnern, News oder Terminen &uuml;bernehmen wir als Websupport nach Aufwand.</p>
+            </div>
+          </article>
+
+          <!-- OPTION C -->
+          <article class="option reveal" aria-labelledby="option-c">
+            <div class="option-head">
+              <span class="option-letter" aria-hidden="true">C</span>
+              <span class="option-kicker">Option C</span>
+            </div>
+            <div>
+              <h3 class="option-title" id="option-c">Gesamtpaket mit WordPress</h3>
+              <p class="option-sub">Konzept, Design und Umsetzung durch Die Kavallerie</p>
+            </div>
+            <div class="option-price">
+              <div class="option-price-value">ca. 25.000 - 30.000 &euro;</div>
+              <p class="option-price-note">netto, inklusive Option A, abh&auml;ngig von Seitenzahl und Umfang der Ansprechpartner-Suche</p>
+            </div>
+            <div>
+              <span class="option-block-label">Das erhalten Sie</span>
+              <ul class="list">
+                <li><strong>Alle Leistungen aus Option A</strong></li>
+                <li><strong>Umsetzung in WordPress</strong></li>
+                <li><strong>Ansprechpartner-Suche</strong> nach Bezirk</li>
+                <li><strong>Veranstaltungskalender</strong> f&uuml;r Infoveranstaltungen</li>
+                <li><strong>Anmeldeformulare</strong></li>
+                <li><strong>Barrierefreiheit</strong> nach BITV 2.0, Stufe AA, inklusive externer Pr&uuml;fung</li>
+                <li><strong>Consent-Management</strong> und Livestellung</li>
+                <li><strong>Redaktionsschulung</strong> f&uuml;r Ihr Team</li>
+              </ul>
+            </div>
+            <dl class="option-facts">
+              <div><dt>Umsetzung</dt><dd>Die Kavallerie</dd></div>
+              <div><dt>Technik</dt><dd>WordPress</dd></div>
+              <div><dt>Pflege</dt><dd>Durch Ihr Team selbst</dd></div>
+            </dl>
+            <div class="option-spacer"></div>
+            <div class="option-fit">
+              <span class="option-block-label">Passt, wenn</span>
+              <p class="option-text">das Team Inhalte k&uuml;nftig selbst pflegen m&ouml;chte und ein Wechsel des Redaktionssystems in Frage kommt.</p>
+            </div>
+            <div>
+              <span class="option-block-label">Gut zu wissen</span>
+              <p class="option-text">F&uuml;r Betrieb, Updates und Lizenzen fallen laufende Kosten an.</p>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VERGLEICH -->
+    <section class="section section--light" id="vergleich" aria-labelledby="vergleich-title">
+      <div class="wrap">
+
+        <span class="label reveal">Optionen - &Uuml;berblick</span>
+        <h2 class="h2 reveal" id="vergleich-title">Auf einen<br>Blick.</h2>
+
+        <div class="table-wrap reveal" role="region" aria-labelledby="vergleich-title" tabindex="0">
+          <table class="compare">
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col"><span>A</span> Konzept &amp; Design</th>
+                <th scope="col"><span>B</span> HTML-Website</th>
+                <th scope="col"><span>C</span> WordPress</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Grober Preis (netto)</th>
+                <td>ca. 9.000 &euro; zzgl. Umsetzung durch Websupport</td>
+                <td>ca. 15.000 &euro;</td>
+                <td>ca. 25.000 - 30.000 &euro;</td>
+              </tr>
+              <tr>
+                <th scope="row">Konzept und Design</th>
+                <td>Ja</td>
+                <td>Ja, ohne eigenst&auml;ndigen Styleguide</td>
+                <td>Ja</td>
+              </tr>
+              <tr>
+                <th scope="row">Umsetzung durch</th>
+                <td>Bisheriger Websupport</td>
+                <td>Die Kavallerie</td>
+                <td>Die Kavallerie</td>
+              </tr>
+              <tr>
+                <th scope="row">Technik</th>
+                <td>webEdition</td>
+                <td>Statische HTML-Seite</td>
+                <td>WordPress</td>
+              </tr>
+              <tr>
+                <th scope="row">Pflege der Inhalte</th>
+                <td>Wie bisher &uuml;ber webEdition</td>
+                <td>&Uuml;ber Die Kavallerie als Websupport</td>
+                <td>Durch Ihr Team selbst</td>
+              </tr>
+              <tr>
+                <th scope="row">Websupport danach</th>
+                <td>Bisheriger Betreiber</td>
+                <td>Die Kavallerie</td>
+                <td>Die Kavallerie (optional)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 05 ENTSCHEIDUNG -->
+    <section class="section section--red" id="entscheidung" aria-labelledby="entscheidung-title">
+      <div class="wrap">
+
+        <span class="label reveal">05 - Entscheidungshilfe</span>
+        <h2 class="h2 reveal" id="entscheidung-title">Drei Fragen<br>f&uuml;r Ihren Weg.</h2>
+
+        <div class="questions reveal">
+          <div class="question">
+            <div class="question-nr">Frage 01</div>
+            <div>
+              <div class="question-title">Wer pflegt k&uuml;nftig die Inhalte?</div>
+              <p class="question-desc">Ihr Team selbst, der bisherige Websupport oder Die Kavallerie?</p>
+            </div>
+          </div>
+          <div class="question">
+            <div class="question-nr">Frage 02</div>
+            <div>
+              <div class="question-title">Bleibt der bisherige Websupport?</div>
+              <p class="question-desc">Soll die Zusammenarbeit weitergef&uuml;hrt werden oder ist ein Wechsel denkbar?</p>
+            </div>
+          </div>
+          <div class="question">
+            <div class="question-nr">Frage 03</div>
+            <div>
+              <div class="question-title">Welcher Budgetrahmen passt?</div>
+              <p class="question-desc">F&uuml;r den Relaunch selbst und f&uuml;r die laufende Pflege danach.</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="body mt-l reveal">Gern besprechen wir diese Fragen gemeinsam und sch&auml;rfen den passenden Weg dann zu einem verbindlichen Angebot.</p>
+        <div class="mt-m reveal">
+          <a class="btn btn--white" href="mailto:hey@diekavallerie.de?subject=Website-Relaunch%20Tagesm%C3%BCtter%20e.V.%20Reutlingen">Gespr&auml;ch vereinbaren <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RAHMEN -->
+    <section class="section section--white" id="rahmen" aria-labelledby="rahmen-title">
+      <div class="wrap">
+
+        <span class="label reveal">Annahmen &amp; Ausschl&uuml;sse</span>
+        <h2 class="h2 reveal" id="rahmen-title">Gut zu<br>wissen.</h2>
+
+        <div class="rows reveal">
+          <div class="row">
+            <div class="row-title">Annahmen</div>
+            <ul class="list">
+              <li>ca. 30 Seiten</li>
+              <li>Inhalte werden vom Verein geliefert oder optional von uns eingepflegt</li>
+              <li>Inhalte aus dem Content-Baukasten stehen zur Verf&uuml;gung</li>
+            </ul>
+          </div>
+          <div class="row">
+            <div class="row-title">Nicht enthalten</div>
+            <ul class="list">
+              <li>Hosting (Richtwert ca. 1.068 &euro; netto pro Jahr bei Option B und C)</li>
+              <li>Texte, Fotos und Bildlizenzen</li>
+              <li>Lizenzen f&uuml;r Erweiterungen</li>
+              <li>Anbindung des Kursportals</li>
+              <li>Umsetzungskosten des bisherigen Websupports (Option A)</li>
+            </ul>
+          </div>
+          <div class="row">
+            <div class="row-title">Optional</div>
+            <ul class="list">
+              <li>Contentbef&uuml;llung (ca. 5.000 &euro;)</li>
+              <li>Rechtstexte (ca. 1.050 &euro;)</li>
+              <li>SEO-Texte</li>
+              <li>WordPress-Support f&uuml;r 12 Monate (ca. 2.520 &euro;)</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="note reveal">Alle Preise sind grobe Richtwerte, netto zzgl. 19 % MwSt. Ein verbindliches Angebot folgt nach Kl&auml;rung des Umfangs.</p>
+
+      </div>
+    </section>
+
+    <!-- 06 NAECHSTE SCHRITTE -->
+    <section class="section section--light" id="schritte" aria-labelledby="schritte-title">
+      <div class="wrap">
+
+        <span class="label reveal">06 - N&auml;chste Schritte</span>
+        <h2 class="h2 reveal" id="schritte-title">So geht es<br><em>weiter.</em></h2>
+
+        <div class="timeline reveal">
+          <div class="timeline-item">
+            <div class="timeline-date">Schritt 01</div>
+            <div>
+              <div class="timeline-title">Gemeinsames Gespr&auml;ch</div>
+              <p class="timeline-desc">Wir kl&auml;ren die drei Fragen aus der Entscheidungshilfe.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Schritt 02</div>
+            <div>
+              <div class="timeline-title">Umsetzung kl&auml;ren</div>
+              <p class="timeline-desc">Bei Interesse an Option A holen Sie ein Angebot Ihres Websupports f&uuml;r die Umsetzung ein.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Schritt 03</div>
+            <div>
+              <div class="timeline-title">Umfang erfassen</div>
+              <p class="timeline-desc">Seitenzahl und Inhaltsumfang erfassen wir gemeinsam.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Schritt 04</div>
+            <div>
+              <div class="timeline-title">Verbindliches Angebot</div>
+              <p class="timeline-desc">F&uuml;r den gew&auml;hlten Weg erhalten Sie ein verbindliches Angebot.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-l reveal">
+          <a class="btn btn--red" href="mailto:hey@diekavallerie.de?subject=Website-Relaunch%20Tagesm%C3%BCtter%20e.V.%20Reutlingen">Jetzt Kontakt aufnehmen <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">Die Kavallerie</span>
+      <span class="footer-copy">&copy; 2026 Die Kavallerie - Kommunikationsagentur T&uuml;bingen</span>
+    </div>
+  </footer>
+
+  <script>
+    /* Scroll reveal with fallback for older browsers */
+    (function () {
+      var items = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        for (var i = 0; i < items.length; i++) { items[i].classList.add('visible'); }
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      items.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
+
+</body>
+</html>
