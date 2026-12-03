@@ -441,6 +441,15 @@
       line-height: 1.5;
       opacity: 0.8;
     }
+    /* Hint below a gain, e.g. technical requirement */
+    .gain-note {
+      margin-top: 12px;
+      padding-left: 12px;
+      border-left: 3px solid var(--color-red);
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: 700;
+    }
 
     /* =============================================
        OPTIONS
@@ -819,8 +828,8 @@
 
         <h1 class="h1 reveal" id="hero-title">
           Eine Website,<br>
-          die Ihr <em>Team</em><br>
-          selbst pflegt.
+          die unsere <em>Qualit&auml;t</em><br>
+          sichtbar macht.
         </h1>
 
         <p class="body mt-m reveal">
@@ -965,15 +974,6 @@
           <div class="pain-row">
             <div class="pain-num">P5</div>
             <div>
-              <div class="pain-title">Kursportal als getrennte Subdomain.</div>
-              <p class="pain-text">Anmeldung und Kursinformationen liegen auf einer anderen Adresse.</p>
-            </div>
-            <p class="pain-why"><span class="pain-why-label">Warum relevant</span>Der Nutzerweg bricht, und das Erscheinungsbild wirkt uneinheitlich.</p>
-          </div>
-
-          <div class="pain-row">
-            <div class="pain-num">P6</div>
-            <div>
               <div class="pain-title">Bestehende Inhalte und Struktur sind gewachsen.</div>
             </div>
             <p class="pain-why"><span class="pain-why-label">Warum relevant</span>Ein Relaunch ohne Konzept w&uuml;rde alte Strukturen einfach &uuml;bernehmen.</p>
@@ -982,7 +982,7 @@
         </div>
 
         <p class="note reveal">
-          <strong>Hinweis:</strong> P4 bis P6 beruhen auf der Sichtung der Website. Ob Pflege und
+          <strong>Hinweis:</strong> P4 und P5 beruhen auf der Sichtung der Website. Ob Pflege und
           Aktualisierung im Team aktuell als Belastung erlebt werden, kl&auml;ren wir gern im Gespr&auml;ch.
         </p>
 
@@ -1024,6 +1024,7 @@
             <h3 class="gain-title">Pflege ohne Programmierung</h3>
             <span class="gain-measure-label">Messbar durch</span>
             <p class="gain-measure">Inhalte werden vom Team selbst aktualisiert</p>
+            <p class="gain-note">Nur mit Redaktionssystem (CMS) m&ouml;glich, also mit Option A oder C.</p>
           </div>
 
           <div class="gain">
@@ -1031,13 +1032,6 @@
             <h3 class="gain-title">Einheitlicher Auftritt</h3>
             <span class="gain-measure-label">Messbar durch</span>
             <p class="gain-measure">Umsetzung der Grundkonzeption und des Styleguides</p>
-          </div>
-
-          <div class="gain">
-            <div class="gain-num">G6</div>
-            <h3 class="gain-title">Barriere&shy;freiheit als Qualit&auml;ts&shy;merkmal</h3>
-            <span class="gain-measure-label">Messbar durch</span>
-            <p class="gain-measure">Umsetzung nach BITV 2.0 (Stufe AA)</p>
           </div>
 
         </div>
@@ -1098,7 +1092,7 @@
             <div class="procon">
               <div>
                 <h4 class="is-pro">Vorteil</h4>
-                <p>Eine Ansprechpartnerin f&uuml;r alles. Das Team pflegt Inhalte selbst, die Website bleibt aktuell, und die Ziele G1 bis G6 werden abgedeckt.</p>
+                <p>Eine Ansprechpartnerin f&uuml;r alles. Das Team pflegt Inhalte selbst, die Website bleibt aktuell, und die Ziele G1 bis G5 werden abgedeckt.</p>
               </div>
               <div>
                 <h4>Nachteil</h4>
@@ -1267,7 +1261,7 @@
                 <td class="col-rec">WordPress, Team pflegt selbst</td>
               </tr>
               <tr>
-                <th scope="row">Ziele G1 bis G6 erreicht</th>
+                <th scope="row">Ziele G1 bis G5 erreicht</th>
                 <td>teilweise (Konzept)</td>
                 <td>teilweise</td>
                 <td class="col-rec">vollst&auml;ndig</td>
