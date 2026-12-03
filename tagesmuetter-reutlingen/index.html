@@ -272,7 +272,7 @@
     .hero-meta-value a { border-bottom: 1px solid currentColor; }
 
     /* =============================================
-       KERNEMPFEHLUNG (dark section)
+       PROZESS (dark section)
     ============================================= */
     .core-grid {
       margin-top: var(--space-l);
@@ -303,6 +303,12 @@
       margin-bottom: 12px;
     }
     .core-item--rec .core-item-title { color: var(--color-red); }
+    /* Process list: four columns on large screens */
+    ol.core-grid { list-style: none; padding: 0; }
+    @media (min-width: 1024px) {
+      .core-grid--4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    .core-subhead { color: #FFFFFF; }
     .core-item p {
       font-size: 16px;
       line-height: 1.6;
@@ -846,34 +852,58 @@
       </div>
     </section>
 
-    <!-- KERNEMPFEHLUNG -->
-    <section class="section section--dark" id="empfehlung" aria-labelledby="empfehlung-title">
+    <!-- PROZESS -->
+    <section class="section section--dark" id="prozess" aria-labelledby="prozess-title">
       <div class="wrap">
 
-        <span class="label reveal">01 - Kernempfehlung</span>
-        <h2 class="h2 reveal" id="empfehlung-title">Alles aus<br><em>einer Hand.</em></h2>
+        <span class="label reveal">01 - Prozess</span>
+        <h2 class="h2 reveal" id="prozess-title">In vier Schritten<br><em>zur Website.</em></h2>
 
         <p class="body body--wide mt-m reveal">
-          Wir empfehlen Option C: den Relaunch als Gesamtpaket. Konzept, Design und Umsetzung
-          in WordPress erfolgen durch Die Kavallerie. Damit bekommt der Verein eine Website,
-          die das Team selbst pflegen kann.
+          Die neue Website steht am Ende eines Weges, nicht am Anfang. Sie setzt sichtbar um,
+          was wir vorher gemeinsam f&uuml;r Ihre &Ouml;ffentlichkeitsarbeit erarbeiten.
         </p>
+
+        <ol class="core-grid core-grid--4 reveal">
+          <li class="core-item">
+            <div class="core-item-label">Schritt 01</div>
+            <div class="core-item-title">Strategie</div>
+            <p>Strategische &Ouml;ffentlichkeitsarbeit: Erarbeitung eines Kommunikationskonzepts.</p>
+          </li>
+          <li class="core-item">
+            <div class="core-item-label">Schritt 02</div>
+            <div class="core-item-title">B&uuml;ndelung</div>
+            <p>Alle aktuellen F&auml;den auf Basis der Grundkonzeption zusammenf&uuml;hren: Ma&szlig;nahmenplan und Kernbotschaften.</p>
+          </li>
+          <li class="core-item">
+            <div class="core-item-label">Schritt 03</div>
+            <div class="core-item-title">Styleguide</div>
+            <p>Styleguide f&uuml;r die Website als gestalterische Grundlage f&uuml;r einen einheitlichen Auftritt.</p>
+          </li>
+          <li class="core-item">
+            <div class="core-item-label">Schritt 04</div>
+            <div class="core-item-title">Website</div>
+            <p>Umsetzung der Website auf dem gew&auml;hlten Weg.</p>
+          </li>
+        </ol>
+
+        <h3 class="h3 core-subhead mt-l reveal">Woran wir merken, dass das Projekt erfolgreich ist</h3>
 
         <div class="core-grid reveal">
           <div class="core-item core-item--rec">
-            <div class="core-item-label">Empfohlen</div>
-            <div class="core-item-title">Option C</div>
-            <p>Gesamtpaket mit Redaktionssystem. Das Team pflegt Inhalte selbst, alle Ziele werden erreicht.</p>
+            <div class="core-item-label">Erfolg 01</div>
+            <div class="core-item-title">Bef&auml;higung des Teams</div>
+            <p>Ihr Team kennt die Kernbotschaften und setzt sie sicher und eigenst&auml;ndig ein.</p>
           </div>
-          <div class="core-item">
-            <div class="core-item-label">Einstieg bei knappem Budget</div>
-            <div class="core-item-title">Option A</div>
-            <p>Konzept &amp; Design. Die Umsetzung erfolgt &uuml;ber den aktuellen Websupport, die Ergebnisse bleiben nutzbar.</p>
+          <div class="core-item core-item--rec">
+            <div class="core-item-label">Erfolg 02</div>
+            <div class="core-item-title">Ein erkennbarer K&ouml;rper</div>
+            <p>Sichtbare Ver&auml;nderung: Aus vielen einzelnen Beinen wird eine Spinne mit erkennbarem K&ouml;rper. Erst die Kernbotschaften, daraus die zielgruppenspezifischen Botschaften.</p>
           </div>
-          <div class="core-item">
-            <div class="core-item-label">Nicht empfohlen</div>
-            <div class="core-item-title">Option B</div>
-            <p>Eine Website ohne eigene Pflegem&ouml;glichkeit w&auml;re gegen&uuml;ber dem heutigen Stand ein R&uuml;ckschritt.</p>
+          <div class="core-item core-item--rec">
+            <div class="core-item-label">Erfolg 03</div>
+            <div class="core-item-title">Qualit&auml;t zeigen</div>
+            <p>Der Auftritt ist vision&auml;r und l&ouml;sungsorientiert und macht die Qualit&auml;t der Kindertagespflege sichtbar.</p>
           </div>
         </div>
 
