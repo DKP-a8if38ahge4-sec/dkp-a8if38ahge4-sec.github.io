@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fischer&rsquo;s Hotel M&ouml;ssingen - Rumkommen. Rauskommen. Runterkommen.</title>
+<meta name="description" content="Fischer&rsquo;s Hotel in M&ouml;ssingen zwischen Neckar und Schw&auml;bischer Alb. Drei Sterne. Und gern etwas mehr.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kaushan+Script&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+/* ===== Design tokens ===== */
+:root{
+  --cream:#f6efe7; --paper:#fffaf1; --green:#004631; --ink:#163927; --sage:#6a8966;
+  --sand:#cec3b6; --olive:#39463a; --moss:#51624e; --salmon:#e6aa92; --salmon-light:#ecbea2;
+  --night:#0f1300; --gold:#cdbb8f; --star:#c8785a; --leaf:#8fbf7a;
+  --pad:clamp(20px,3.5vw,50px);
+  --f-serif:'Young Serif',Georgia,serif;
+  --f-sans:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --f-logo:'Kaushan Script',cursive;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--salmon);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;background:#fff;color:var(--green);padding:10px 14px}
+.skip:focus{top:12px}
+.h-sans{font-family:var(--f-sans);font-weight:600;font-stretch:112%;letter-spacing:-.01em;line-height:1.1;margin:0}
+.wide{font-stretch:125%;font-weight:300}
+
+/* ===== Image placeholder: colored block until the real image exists ===== */
+.media{position:relative;overflow:hidden;background:var(--ph,#8a8f7c)}
+.media::after{content:attr(data-label);position:absolute;left:10px;bottom:8px;font:500 11px/1.2 var(--f-sans);color:rgba(255,255,255,.75);letter-spacing:.04em}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+
+/* ===== Logo (text version until SVG is available) ===== */
+.logo{font-family:var(--f-logo);line-height:.9;text-decoration:none;color:#fff;display:inline-flex;flex-direction:column;align-items:flex-end}
+.logo small{font-family:var(--f-sans);font-size:.2em;letter-spacing:.32em;font-weight:500;color:var(--leaf);margin-top:.1em}
+
+/* ===== Hero ===== */
+.hero{position:relative;height:clamp(560px,58.6vw,100vh);color:#fff}
+.hero>.media{position:absolute;inset:0;z-index:0;--ph:#7d8a74}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 55%,rgba(0,0,0,.28))}
+.hero-top{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:clamp(18px,2.4vw,36px);display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.hero .logo{font-size:clamp(36px,3.8vw,56px)}
+.main-nav ul{list-style:none;margin:0;padding:7px 16px;display:flex;flex-wrap:wrap;gap:4px 24px;background:rgba(40,40,40,.38);backdrop-filter:blur(6px);font-size:13px}
+.main-nav a{text-decoration:none}
+.main-nav a:hover{text-decoration:underline;text-underline-offset:3px}
+.hero h1{position:absolute;z-index:2;left:var(--pad);top:55%;margin:0;font-family:var(--f-serif);font-weight:400;font-size:clamp(38px,3.9vw,58px);line-height:.92}
+.hero-book{position:absolute;z-index:2;right:var(--pad);bottom:clamp(20px,2.4vw,34px);display:flex;align-items:center;gap:clamp(10px,1.2vw,18px)}
+.hero-date{background:none;border:0;color:#fff;cursor:pointer;padding:2px 4px;display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.hero-date .d{font-size:clamp(26px,2.4vw,34px);font-weight:500}
+.hero-date .m{font-size:11px;margin-top:4px}
+.hero-date .m i{font-size:9px;margin-left:4px}
+.hero-book .sep{width:1px;height:42px;background:rgba(255,255,255,.6)}
+.hero-cta{display:flex;flex-direction:column;width:clamp(96px,7.8vw,112px)}
+.hero-cta a{display:block;text-align:center;font-size:12px;font-weight:600;padding:8px 6px;text-decoration:none}
+.hero-cta .light{background:#fff;color:var(--ink)}
+.hero-cta .dark{background:var(--green);color:#fff}
+.hero-cta a:hover{filter:brightness(1.08)}
+
+/* ===== Intro ===== */
+.intro{padding:clamp(80px,11vw,160px) var(--pad) clamp(110px,15vw,210px)}
+.intro p{margin:0;max-width:27em;font-size:clamp(26px,3.45vw,50px);line-height:1.02;font-stretch:125%;font-weight:300;color:var(--green)}
+.intro a{color:var(--salmon);text-decoration:none}
+.intro a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+.arrow{font-size:.6em;vertical-align:.3em}
+
+/* ===== Lounge image ===== */
+.lounge{aspect-ratio:648/275;--ph:#9a8a72}
+
+/* ===== Rooms ===== */
+.rooms{background:var(--moss);color:#fff;padding:clamp(60px,7vw,100px) var(--pad) clamp(100px,14vw,200px)}
+.rooms h2{font-size:clamp(22px,2.2vw,32px);margin-bottom:clamp(24px,2.6vw,38px)}
+.room-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:1.5vw;row-gap:clamp(16px,2vw,28px);align-items:start}
+.room{margin:0}
+.room .media{--ph:#8b8170}
+.room-a{grid-column:1}
+.room-a .media{aspect-ratio:298/215}
+.room-b{grid-column:2;width:75%}
+.room-b .media{aspect-ratio:223/268}
+.room-c{grid-column:1;width:83%}
+.room-c .media{aspect-ratio:247/292}
+.room-d{grid-column:2;margin-top:4vw}
+.room-d .media{aspect-ratio:297/215}
+.room figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-stretch:125%;font-weight:300;font-size:clamp(13px,1.1vw,16px)}
+.amen{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.amen li{width:22px;height:18px;border:1px solid rgba(255,255,255,.7);border-radius:3px;display:grid;place-items:center;font-size:9px;font-weight:600;font-stretch:100%}
+
+/* ===== Service ===== */
+.service{padding:clamp(70px,9vw,130px) 0 clamp(110px,15vw,190px)}
+.service h2{padding-inline:var(--pad);font-size:clamp(26px,2.9vw,42px);color:var(--ink);margin-bottom:clamp(36px,4.5vw,64px)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,.8vw,12px)}
+.card{min-height:clamp(320px,28vw,405px);padding:clamp(44px,6.5vw,96px) clamp(22px,2.3vw,34px) 34px}
+.card-icons{display:flex;gap:18px;font-size:clamp(26px,2.4vw,36px);margin-bottom:clamp(20px,2.3vw,32px)}
+.card h3{font-size:clamp(20px,1.8vw,26px);margin-bottom:14px}
+.card p{margin:0;max-width:27em;font-size:clamp(13px,1vw,15px);line-height:1.38}
+.card-1{background:var(--green);color:#fff}
+.card-2{background:var(--sage);color:#fff}
+.card-3{background:var(--sand);color:var(--ink)}
+.card-3 .card-icons{color:var(--green)}
+.badge-24{display:inline-grid;place-items:center;font:700 .38em/1 var(--f-sans);border:2px solid currentColor;border-radius:4px;padding:.25em .3em;align-self:center}
+
+/* ===== Region collage ===== */
+.region{background:var(--olive);color:#fff;position:relative}
+.collage{position:relative;aspect-ratio:648/460}
+.collage .media{position:absolute;--ph:#6f7a68}
+.c1{left:10%;top:15.6%;width:17.8%;height:16.5%}
+.c2{left:32%;top:27.8%;width:13.9%;height:13%}
+.c3{left:54.5%;top:12.4%;width:23.8%;height:22%}
+.c4{left:75.5%;top:2.4%;width:18.7%;height:19.6%}
+.c5{left:17.9%;top:57.6%;width:21.3%;height:13%}
+.c6{left:8.8%;top:64.3%;width:15.4%;height:32%}
+.c7{left:82.6%;top:56.5%;width:17.4%;height:17.4%}
+.c8{left:58.5%;top:70.9%;width:29.5%;height:27.6%}
+.region h2{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%);width:max-content;margin:0;text-align:center;font-family:var(--f-serif);font-weight:400;font-size:clamp(26px,3.6vw,52px);line-height:1.18}
+.albcard{display:inline-block;position:relative;width:2.5em;height:1.6em;margin:0 .3em -.35em 0;transform:rotate(-12deg);border-radius:.12em;overflow:hidden;background:radial-gradient(120% 70% at 30% 0%,#8fd07d 0 38%,transparent 39%),radial-gradient(130% 80% at 90% 10%,#5fb85a 0 45%,transparent 46%),#2f9a45;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.albcard span{position:absolute;left:.3em;bottom:.22em;font:700 .3em/1 var(--f-sans);color:#fff}
+.video{position:absolute;z-index:4;left:27%;top:89%;width:45.8%;aspect-ratio:297/132;background:var(--night);display:grid;place-items:center}
+.video button{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.video button:hover{background:rgba(255,255,255,.1)}
+.video-space{height:calc(12.6vw + 9vw)}
+
+/* ===== Stories ===== */
+.stories{background:var(--paper);padding:clamp(60px,8vw,120px) 0 clamp(80px,10vw,140px)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;align-items:flex-start}
+.story-track{gap:clamp(10px,1.4vw,22px);padding:0 calc(var(--pad) / 2) 16px}
+.story{flex:0 0 auto;scroll-snap-align:start;border-bottom:1px solid var(--gold);padding-bottom:clamp(16px,1.6vw,24px)}
+.story .media{--ph:#a8a08c}
+.s1{width:27.8vw}.s1 .media{aspect-ratio:180/222}
+.s2{width:17.9vw}.s2 .media{aspect-ratio:116/158}
+.s3{width:37.5vw}.s3 .media{aspect-ratio:243/242}
+.s4{width:27.8vw}.s4 .media{aspect-ratio:180/215}
+.story h3{font-family:var(--f-serif);font-weight:400;font-size:clamp(20px,1.75vw,25px);line-height:1.1;margin:14px 0 12px;color:#2f3a2c}
+.story p{margin:0;font-size:13px;line-height:1.45;color:#3a3a33}
+
+/* ===== Family ===== */
+.family{padding:clamp(40px,5vw,70px) var(--pad) clamp(80px,10vw,150px);color:var(--green)}
+.family h2{font-family:var(--f-serif);font-weight:400;font-size:clamp(40px,5.6vw,82px);line-height:.98;margin:0 0 clamp(50px,6vw,90px)}
+.family-grid{display:grid;grid-template-columns:43% 46.6%;justify-content:space-between;align-items:start}
+.family h3{font-size:clamp(20px,2.2vw,32px);margin:clamp(20px,2.5vw,36px) 0 clamp(36px,4vw,60px)}
+.family p{font-stretch:125%;font-weight:300;font-size:clamp(16px,1.7vw,25px);line-height:1.18;margin:0 0 1.1em}
+.family .media{aspect-ratio:302/375;--ph:#a99a84}
+.houses{display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,110px);margin-top:clamp(60px,8vw,120px);padding-left:clamp(0px,1vw,14px)}
+.house{display:flex;flex-direction:column;align-items:center;gap:22px;text-decoration:none}
+.house-logo{display:flex;flex-direction:column;align-items:center;line-height:.9;min-height:64px;justify-content:center}
+.house-logo .script{font-family:var(--f-logo);font-size:clamp(32px,3vw,44px)}
+.house-logo .sub{font-size:9px;letter-spacing:.2em;font-weight:600;align-self:flex-end}
+.house-1 .house-logo{color:var(--green)}
+.house-2 .house-logo{color:var(--salmon)}
+.house-2 .script{font-size:clamp(18px,1.6vw,24px)}
+.house-2 .serif{font-family:var(--f-serif);font-size:clamp(26px,2.4vw,36px)}
+.house-link{font-size:14px;font-weight:600;color:var(--ink)}
+.house-link i{color:var(--salmon);font-size:.8em;margin-left:4px}
+.house:hover .house-link{text-decoration:underline;text-underline-offset:3px}
+
+/* ===== Reviews ===== */
+.reviews{padding:clamp(40px,5vw,80px) 0 clamp(80px,10vw,140px)}
+.reviews h2{padding-inline:var(--pad);font-size:clamp(24px,2.3vw,34px);color:var(--green);margin-bottom:clamp(30px,3.5vw,50px)}
+.review-track{gap:clamp(6px,.6vw,10px);padding-bottom:12px;align-items:stretch}
+.review{flex:0 0 clamp(290px,37vw,535px);scroll-snap-align:start;background:var(--paper);padding:clamp(18px,1.8vw,28px);display:flex;flex-direction:column;margin:0}
+.review-top{display:flex;justify-content:space-between;font-size:11px;color:#8a7e70;margin-bottom:22px}
+.stars{color:var(--star);letter-spacing:2px;font-size:12px}
+.review blockquote{margin:0 0 26px;font-size:clamp(14px,1.25vw,18px);line-height:1.32;color:#2d2d27}
+.review figcaption{display:flex;align-items:center;gap:10px;margin-top:auto;font-size:13px}
+.avatar{width:30px;height:30px;background:#cbbfae;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff}
+.scores{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(30px,4vw,60px);margin-top:clamp(50px,5vw,80px);text-align:center;padding-inline:var(--pad)}
+.score b{display:block;font-weight:500;font-size:clamp(30px,2.9vw,42px);letter-spacing:-.02em;color:#1f2a22;line-height:1.2}
+.score span{font-size:12px;color:#6f6a62}
+
+/* ===== Booking panel ===== */
+.booking{background:var(--olive);padding:clamp(60px,5.5vw,80px) var(--pad)}
+.panel{max-width:590px;margin:0 auto;background:var(--salmon);color:#2b2620}
+.panel-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.panel h2{font-weight:500;font-stretch:100%;font-size:clamp(22px,1.9vw,28px)}
+.icon-btn{background:none;border:0;padding:6px;cursor:pointer;font-size:22px;color:inherit;transition:transform .2s}
+.icon-btn[aria-expanded="false"]{transform:rotate(45deg)}
+.guests{padding:0 22px 24px 40px}
+.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:6px 0 14px}
+.counter-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-weight:600;font-size:14px}
+.counter{display:flex;align-items:center;gap:10px}
+.counter button{width:30px;height:30px;border:1px solid rgba(43,38,32,.55);background:transparent;cursor:pointer;font-size:14px;color:inherit}
+.counter button:hover:not(:disabled){background:rgba(255,255,255,.25)}
+.counter button:disabled{opacity:.35;cursor:not-allowed}
+.counter output{min-width:18px;text-align:center;font-weight:600}
+.link-btn{background:none;border:0;padding:0;margin-top:14px;cursor:pointer;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:inherit}
+.link-btn+.link-btn{margin-left:16px}
+.acc{border-top:1px solid rgba(43,38,32,.35)}
+.acc-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:none;border:0;cursor:pointer;color:inherit;font:500 clamp(19px,1.7vw,24px)/1.2 var(--f-sans);text-align:left}
+.acc-btn i{font-size:16px;transition:transform .2s}
+.acc-btn[aria-expanded="true"] i{transform:rotate(180deg)}
+.acc-body{padding:4px 22px 20px}
+.acc-body[hidden]{display:none}
+.date-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.date-fields label,.room-opt{font-size:12px;font-weight:600}
+.date-fields input{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid rgba(43,38,32,.45);background:#fffaf1;font:500 14px var(--f-sans);color:inherit}
+.room-opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(43,38,32,.15);cursor:pointer}
+.room-opt span{display:flex;gap:10px;align-items:center}
+.room-opt input{accent-color:var(--green)}
+.selection{margin:0 22px;background:var(--salmon-light);padding:16px 22px 18px}
+.selection strong{display:block;font-size:17px;font-weight:600;margin:2px 0 6px}
+.selection small{font-size:12px;color:#7a5c48}
+.panel-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px 22px 22px}
+.btn{display:flex;justify-content:center;align-items:center;min-height:46px;font:600 14px var(--f-sans);border:1px solid var(--green);cursor:pointer;text-decoration:none}
+.btn-light{background:#fffaf1;color:var(--ink);border-color:rgba(0,0,0,.25)}
+.btn-dark{background:var(--green);color:#fff}
+.btn:hover{filter:brightness(1.06)}
+.status{margin:0;padding:0 22px 20px;font-size:13px}
+.status:empty{display:none}
+
+/* ===== Footer ===== */
+.site-footer{background:var(--green);color:#fff;padding:clamp(40px,4.5vw,60px) var(--pad)}
+.footer-grid{display:grid;grid-template-columns:1fr 46.6%;gap:40px}
+.footer-col{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.site-footer .logo{font-size:clamp(56px,6.6vw,96px);align-self:flex-start}
+.site-footer address{font-style:normal;font-weight:600;font-size:15px;line-height:1.45}
+.site-footer address p{margin:0 0 14px}
+.site-footer address a{text-decoration:none}
+.site-footer address a:hover{text-decoration:underline}
+.claim{font-family:var(--f-serif);font-size:clamp(22px,2vw,30px);line-height:1.05;margin:0 0 20px}
+.legal{list-style:none;margin:0;padding:0;font-size:11px;line-height:1.6;color:#6e9a7a;max-width:300px}
+.legal li{display:inline}
+.legal li+li::before{content:" \00B7  "}
+.legal a{text-decoration:none}
+.legal a:hover{color:#fff}
+.footer-grid .media{aspect-ratio:302/233;--ph:#7b8a80}
+
+/* ===== Responsive ===== */
+@media (max-width:860px){
+  .cards{grid-template-columns:1fr}
+  .family-grid,.footer-grid{grid-template-columns:1fr}
+  .family-grid .media{margin-top:30px}
+  .s1,.s4{width:62vw}.s2{width:46vw}.s3{width:80vw}
+}
+@media (max-width:720px){
+  .main-nav ul{gap:4px 14px;padding:6px 10px;font-size:12px}
+  .room-grid{grid-template-columns:1fr}
+  .room-a,.room-b,.room-c,.room-d{grid-column:1;width:100%;margin-top:0}
+  .collage{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:50px var(--pad) 0}
+  .collage .media{position:relative;left:auto;top:auto;width:auto;height:auto;aspect-ratio:4/3}
+  .region h2{position:static;transform:none;width:auto;grid-column:1/-1;order:-1;margin:0 0 28px}
+  .video{position:relative;left:auto;top:auto;width:auto;grid-column:1/-1;margin-top:20px;margin-bottom:-60px}
+  .video-space{height:110px}
+  .hero h1{top:auto;bottom:120px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="media" data-label="img/hero.jpg"><img src="img/hero.jpg" alt="Das Brauhaus M&ouml;ssingen mit Biergarten, davor zwei Radfahrer"></div>
+  <div class="hero-top">
+    <a class="logo" href="#" aria-label="Fischer&rsquo;s Hotel - Startseite">Fischer&rsquo;s<small>HOTEL</small></a>
+    <nav class="main-nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#zimmer">Zimmer</a></li>
+        <li><a href="#geschaeftlich">Gesch&auml;ftlich</a></li>
+        <li><a href="#urlaub">Urlaub</a></li>
+        <li><a href="#region">Region</a></li>
+      </ul>
+    </nav>
+  </div>
+  <h1>Rumkommen.<br>Rauskommen.<br>Runterkommen.</h1>
+  <div class="hero-book" role="group" aria-label="Schnellbuchung">
+    <button class="hero-date" type="button" data-open-dates aria-label="Anreise &auml;ndern"><span class="d" id="heroArrDay">08</span><span class="m"><span id="heroArrMon">Dez</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></button>
+    <span class="sep" aria-hidden="true"></span>
+    <button class="hero-date" type="button" data-open-dates aria-label="Abreise &auml;ndern"><span class="d" id="heroDepDay">12</span><span class="m"><span id="heroDepMon">Dez</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></button>
+    <div class="hero-cta">
+      <a class="light" href="#buchen">Anfragen</a>
+      <a class="dark" href="#buchen">Buchen</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Intro -->
+  <section class="intro" aria-label="Willkommen">
+    <p>Zwischen Neckar und Schw&auml;bischer Alb. Das Fischer&rsquo;s in M&ouml;ssingen macht es dir leicht. Zum Ankommen, Durchatmen und Losziehen. Von hier aus zum <a href="#geschaeftlich">Gesch&auml;ftstermin<span class="arrow" aria-hidden="true"> &#8599;</span></a> oder raus in die <a href="#region">Region<span class="arrow" aria-hidden="true"> &#8599;</span></a> und in die Natur aufbrechen.</p>
+  </section>
+
+  <div class="media lounge" data-label="img/lounge.jpg"><img src="img/lounge.jpg" alt="Gast mit Tablet in der Hotel-Lounge"></div>
+
+  <!-- Rooms -->
+  <section class="rooms" id="zimmer" aria-labelledby="rooms-title">
+    <h2 class="h-sans" id="rooms-title">Drei Sterne. Und gern etwas mehr.</h2>
+    <div class="room-grid">
+      <figure class="room room-a">
+        <div class="media" data-label="img/zimmer-doppel.jpg"><img src="img/zimmer-doppel.jpg" alt="Doppelzimmer mit Holzdecke und gr&uuml;ner Wand"></div>
+        <figcaption>Doppelzimmer
+          <ul class="amen" aria-label="Ausstattung"><li title="TV"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="sr-only">TV</span></li><li title="Wasserkocher"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span class="sr-only">Wasserkocher</span></li><li title="Dusche"><i class="fa-solid fa-shower" aria-hidden="true"></i><span class="sr-only">Dusche</span></li><li title="WLAN"><i class="fa-solid fa-wifi" aria-hidden="true"></i><span class="sr-only">WLAN</span></li><li title="WC">WC</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="room room-b">
+        <div class="media" data-label="img/zimmer-einzel.jpg"><img src="img/zimmer-einzel.jpg" alt="Einzelzimmer mit Schreibtisch"></div>
+        <figcaption>Einzelzimmer
+          <ul class="amen" aria-label="Ausstattung"><li title="TV"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="sr-only">TV</span></li><li title="Wasserkocher"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span class="sr-only">Wasserkocher</span></li><li title="Dusche"><i class="fa-solid fa-shower" aria-hidden="true"></i><span class="sr-only">Dusche</span></li><li title="WLAN"><i class="fa-solid fa-wifi" aria-hidden="true"></i><span class="sr-only">WLAN</span></li><li title="WC">WC</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="room room-c" id="geschaeftlich">
+        <div class="media" data-label="img/geschaeftsraeume.jpg"><img src="img/geschaeftsraeume.jpg" alt="Tagungsraum mit langem Holztisch"></div>
+        <figcaption>Gesch&auml;ftsr&auml;ume
+          <ul class="amen" aria-label="Ausstattung"><li title="TV"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="sr-only">TV</span></li><li title="Getr&auml;nke"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span class="sr-only">Getr&auml;nke</span></li><li title="Strom"><i class="fa-solid fa-plug" aria-hidden="true"></i><span class="sr-only">Strom</span></li><li title="WLAN"><i class="fa-solid fa-wifi" aria-hidden="true"></i><span class="sr-only">WLAN</span></li><li title="WC">WC</li></ul>
+        </figcaption>
+      </figure>
+      <figure class="room room-d">
+        <div class="media" data-label="img/zimmer-familie.jpg"><img src="img/zimmer-familie.jpg" alt="Familienzimmer mit Doppelbett"></div>
+        <figcaption>Familienzimmer
+          <ul class="amen" aria-label="Ausstattung"><li title="TV"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="sr-only">TV</span></li><li title="Wasserkocher"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span class="sr-only">Wasserkocher</span></li><li title="Dusche"><i class="fa-solid fa-shower" aria-hidden="true"></i><span class="sr-only">Dusche</span></li><li title="WLAN"><i class="fa-solid fa-wifi" aria-hidden="true"></i><span class="sr-only">WLAN</span></li><li title="WC">WC</li></ul>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Service -->
+  <section class="service" aria-labelledby="service-title">
+    <h2 class="h-sans" id="service-title">Gut versorgt, einfach unterwegs</h2>
+    <div class="cards">
+      <article class="card card-1">
+        <div class="card-icons" aria-hidden="true"><i class="fa-solid fa-charging-station"></i><i class="fa-solid fa-bowl-food"></i><span class="badge-24">24h</span></div>
+        <h3 class="h-sans">Einfach</h3>
+        <p>Park- und Ladepl&auml;tze f&uuml;r Autos und R&auml;der, ein reichliches Fr&uuml;hst&uuml;cksbuffet und das Feierabendbier aus dem Getr&auml;nkek&uuml;hlschrank &ndash; wir machen deinen Aufenthalt unkompliziert. Wenn du sp&auml;ter anreisen willst, nutze gern auch unseren Self-Check-In.</p>
+      </article>
+      <article class="card card-2" id="urlaub">
+        <div class="card-icons" aria-hidden="true"><i class="fa-solid fa-briefcase"></i><i class="fa-solid fa-person-biking"></i><i class="fa-solid fa-person-hiking"></i></div>
+        <h3 class="h-sans">Vielseitig</h3>
+        <p>Ob Messebesuch in Stuttgart, Kundentermine, Radeln und wandern auf der Schw&auml;bischen Alb oder Ausflugsziele f&uuml;r die ganze Familie &ndash; von hier aus geht alles. Wir helfen gerne mit Empfehlungen!</p>
+      </article>
+      <article class="card card-3">
+        <div class="card-icons" aria-hidden="true"><i class="fa-solid fa-bell-concierge"></i><i class="fa-solid fa-quote-right"></i><i class="fa-solid fa-dog"></i></div>
+        <h3 class="h-sans">Zuvorkommend</h3>
+        <p>Ein Wunsch, eine Frage, ein Sonderfall? Sprich uns einfach an. Wir k&uuml;mmern uns pers&ouml;nlich und machen m&ouml;glich, was m&ouml;glich ist. Auch dein Hund ist bei uns herzlich willkommen!</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Region / AlbCard -->
+  <section class="region" id="region" aria-labelledby="region-title">
+    <div class="collage">
+      <div class="media c1" data-label="region-1"><img src="img/region-1.jpg" alt="Fachwerkhaus im Freilichtmuseum"></div>
+      <div class="media c2" data-label="region-2"><img src="img/region-2.jpg" alt="Beleuchtete H&ouml;hle"></div>
+      <div class="media c3" data-label="region-3"><img src="img/region-3.jpg" alt="Burg Hohenzollern auf dem Berg"></div>
+      <div class="media c4" data-label="region-4"><img src="img/region-4.jpg" alt="Besucher in einer Ausstellung"></div>
+      <div class="media c5" data-label="region-5"><img src="img/region-5.jpg" alt="Gem&auml;ldegalerie im Museum"></div>
+      <div class="media c6" data-label="region-6"><img src="img/region-6.jpg" alt="Radfahrer vor dem Brauhaus"></div>
+      <div class="media c7" data-label="region-7"><img src="img/region-7.jpg" alt="Aussichtsbank auf der Alb"></div>
+      <div class="media c8" data-label="region-8"><img src="img/region-8.jpg" alt="Mountainbiker auf einer Wiese"></div>
+      <h2 id="region-title">Aus der Mitte<br>die Region mit der<br><span class="albcard" role="img" aria-label="AlbCard"><span>AlbCard</span></span>entdecken</h2>
+      <div class="video" role="region" aria-label="Imagefilm">
+        <button type="button" id="videoBtn" aria-label="Imagefilm abspielen"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </section>
+  <div class="video-space" aria-hidden="true"></div>
+
+  <!-- Stories -->
+  <section class="stories" aria-label="Geschichten und Erlebnisvorschl&auml;ge">
+    <div class="track story-track">
+      <article class="story s1">
+        <div class="media" data-label="story-1"><img src="img/story-1.jpg" alt="Junge und Gro&szlig;vater an einer alten Obstpresse"></div>
+        <h3>3 Tage gro&szlig;e Geschichten mit kleine Entdecker</h3>
+        <p>Zwischen Freilichtmuseum, Hohenzollern und endlich wieder ein bisschen We-Time. Hier unser &bdquo;3-Tage-Servier &ndash; entschuldigung &ndash; Erlebnisvorschlag.</p>
+      </article>
+      <article class="story s2">
+        <div class="media" data-label="story-2"><img src="img/story-2.jpg" alt="T&uuml;rh&auml;nger mit der Aufschrift Welcome"></div>
+        <h3>Gut versorgt nach dem Familienfest</h3>
+        <p>Wenn Familie und Freunde anreisen, finden sie bei Fischer&rsquo;s einen unkomplizierten Ort zum Ankommen.</p>
+      </article>
+      <article class="story s3">
+        <div class="media" data-label="story-3"><img src="img/story-3.jpg" alt="Familie mit Hund vor dem Hotel"></div>
+        <h3>Urlaub auf vier Pfoten</h3>
+        <p>Gemeinsam die Natur entdecken und danach entspannt ankommen: Unsere Zimmer bereiten wir nach jedem Hundeaufenthalt sorgf&auml;ltig vor &ndash; mit R&uuml;cksicht auf alle G&auml;ste.</p>
+      </article>
+      <article class="story s4">
+        <div class="media" data-label="story-4"><img src="img/story-4.jpg" alt="Messegel&auml;nde unter blauem Himmel"></div>
+        <h3>Von hier nach Stuttgart</h3>
+        <p>Der direkte Weg zur Messe ist gut ausgebaut &ndash; und am Abend bist du schnell wieder zur&uuml;ck.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Family -->
+  <section class="family" aria-labelledby="family-title">
+    <h2 id="family-title">Immer ein Platz<br>am Tisch. Seit 1938.</h2>
+    <div class="family-grid">
+      <div>
+        <h3 class="h-sans">Bei Fischer&rsquo;s kommen<br>Menschen zusammen.</h3>
+        <p>In unseren drei H&auml;usern schaffen wir Orte f&uuml;r Genuss und Gemeinschaft: am Tisch, am Zapfhahn und bei der &Uuml;bernachtung. F&uuml;r Stammg&auml;ste, Nachbarn und Reisende, in M&ouml;ssingen, in T&uuml;bingen und in der Region.</p>
+        <p>Wir sind eine Brauerfamilie seit 1938 &ndash; die Leidenschaft f&uuml;r Gastfreundschaft und das gute Leben wurde uns in die Wiege gelegt. Heute f&uuml;hren wir Fischer&rsquo;s in dritter Generation. Als Geschwisterteam, das gemeinsam weitergestaltet.</p>
+        <p>Offene T&uuml;ren, ehrliches Handwerk und ein Wort, das gilt. Daf&uuml;r steht unsere Familie.</p>
+      </div>
+      <div class="media" data-label="img/familie.jpg"><img src="img/familie.jpg" alt="Die drei Geschwister der Familie Fischer auf einem Sofa"></div>
+    </div>
+    <div class="houses">
+      <a class="house house-1" href="#">
+        <span class="house-logo" aria-hidden="true"><span class="script">Fischer&rsquo;s</span><span class="sub">BRAUHAUS</span></span>
+        <span class="house-link">Zum Brauhaus<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+      </a>
+      <a class="house house-2" href="#">
+        <span class="house-logo" aria-hidden="true"><span class="script">Fischer&rsquo;s</span><span class="serif">Neckarm&uuml;ller</span></span>
+        <span class="house-link">Zum Gasthaus<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="reviews" aria-labelledby="reviews-title">
+    <h2 class="h-sans" id="reviews-title">Das sagen unsere G&auml;ste</h2>
+    <div class="track review-track">
+      <figure class="review">
+        <div class="review-top"><span class="stars" aria-label="5 von 5 Sternen">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>5.00 / 5</span></div>
+        <blockquote>&ldquo;Hierher komme ich immer wieder gern! Familiengef&uuml;hrtes Hotel mit super freundlicher Inhaberin und Papa. Ich habe im neuen Anbau in einem barrierefreien Zimmer gen&auml;chtigt. Dort wurde an alles gedacht, insbesondere die Dusche ist gut gel&ouml;st. Einzig die Brandschutzauflagen fordern einen Automatischen T&uuml;rschlie&szlig;er, darauf wurde ich aber hingewiesen und es wurde sogar mit mir bei der Ankunft ausprobiert, da ich allein gereist bin. Das neue Zimmer gat viel Platz und das optionale Hopfenkissen sorgt f&uuml;r geruhsame Nacht. Das Fr&uuml;hst&uuml;ck ist reichhaltig und lecker.&rdquo;</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true">S</span>Sascha L.</figcaption>
+      </figure>
+      <figure class="review">
+        <div class="review-top"><span class="stars" aria-label="5 von 5 Sternen">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>5.00 / 5</span></div>
+        <blockquote>&ldquo;Meine 1. Adresse in M&ouml;ssingen Zu Fu&szlig; von der Bahnstation eine kleine Ewigkeit entfernt, doch der Bus h&auml;lt in der N&auml;he. F&uuml;r Autofahrer jede Menge Parkpl&auml;tze. Netter Empfangsbereich, sehr freundliche Angestellte bzw. Inhaber (soweit ich mitbekommen habe arbeiten die Geschwister, welche wiederum die Enkelkinder des Begr&uuml;nders sind, sowohl im Hotel als auch in der Brauerei mit!). Hier wird auch mal auf einen Sonderwunsch wenn m&ouml;glich eingegangen, z.B. beim Fr&uuml;hst&uuml;ck.&rdquo;</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true">J</span>James Dean</figcaption>
+      </figure>
+      <figure class="review">
+        <div class="review-top"><span class="stars" aria-label="5 von 5 Sternen">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>5.00 / 5</span></div>
+        <blockquote>&ldquo;Besser und warmherziger geht es wirklich nicht. Ein optimal gef&uuml;hrtes Familienhotel, mit bestens ausgebildetem Personal und einer engagierten Gesch&auml;ftsf&uuml;hrung, welche trotz Zeitmangel immer ein &bdquo;Ohr&ldquo; f&uuml;r ein pers&ouml;nliches Anliegen hat. Ich kann nur gratulieren und genie&szlig;en!&rdquo;</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true">E</span>Eva Jung</figcaption>
+      </figure>
+    </div>
+    <div class="scores">
+      <p class="score"><b>4,5 / 5</b><span>Google</span></p>
+      <p class="score"><b>8,7 / 10</b><span>Booking</span></p>
+      <p class="score"><b>4.1 / 5</b><span>Tripadvisor</span></p>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section class="booking" id="buchen" aria-labelledby="booking-title">
+    <form class="panel" id="bookingForm" novalidate>
+      <div class="panel-head">
+        <h2 class="h-sans" id="booking-title">G&auml;ste</h2>
+        <button class="icon-btn" type="button" id="guestsToggle" aria-expanded="true" aria-controls="guestsBody" aria-label="G&auml;steauswahl einklappen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      </div>
+      <div class="guests" id="guestsBody">
+        <p class="eyebrow" id="roomLabel">Zimmer 1</p>
+        <div class="counter-row"><span id="lblAdults">Erwachsene</span>
+          <div class="counter" role="group" aria-labelledby="lblAdults">
+            <button type="button" data-key="adults" data-step="-1" aria-label="Erwachsene verringern">&minus;</button>
+            <output id="outAdults" aria-live="polite">3</output>
+            <button type="button" data-key="adults" data-step="1" aria-label="Erwachsene erh&ouml;hen">+</button>
+          </div>
+        </div>
+        <div class="counter-row"><span id="lblKids">Kinder</span>
+          <div class="counter" role="group" aria-labelledby="lblKids">
+            <button type="button" data-key="children" data-step="-1" aria-label="Kinder verringern">&minus;</button>
+            <output id="outChildren" aria-live="polite">0</output>
+            <button type="button" data-key="children" data-step="1" aria-label="Kinder erh&ouml;hen">+</button>
+          </div>
+        </div>
+        <button class="link-btn" type="button" id="addRoom">+ Weiteres Zimmer</button><button class="link-btn" type="button" id="removeRoom" hidden>Zimmer entfernen</button>
+      </div>
+
+      <div class="acc">
+        <button class="acc-btn" type="button" id="accDatesBtn" aria-expanded="false" aria-controls="accDates">An- und Abreise<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        <div class="acc-body" id="accDates" hidden>
+          <div class="date-fields">
+            <label>Anreise<input type="date" id="arrival" value="2026-12-08"></label>
+            <label>Abreise<input type="date" id="departure" value="2026-12-12"></label>
+          </div>
+        </div>
+      </div>
+      <div class="acc">
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="accRooms">Verf&uuml;gbare Zimmer<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        <div class="acc-body" id="accRooms" hidden>
+          <label class="room-opt"><span><input type="radio" name="roomType" value="einzel">Einzelzimmer</span>ab 80,00 &euro; / Nacht</label>
+          <label class="room-opt"><span><input type="radio" name="roomType" value="doppel">Doppelzimmer</span>ab 100,00 &euro; / Nacht</label>
+          <label class="room-opt"><span><input type="radio" name="roomType" value="familie" checked>Familienzimmer</span>ab 120,00 &euro; / Nacht</label>
+        </div>
+      </div>
+
+      <div class="selection" aria-live="polite">
+        <p class="eyebrow">Deine aktuelle Auswahl</p>
+        <strong id="selRange">8. &ndash; 12. Dezember 2026</strong>
+        <small id="selSummary">4 N&auml;chte &middot; 3 Erwachsene &middot; 1 Zimmer &middot; 789,96 &euro;</small>
+      </div>
+      <div class="panel-actions">
+        <button class="btn btn-light" type="button" data-action="Anfrage">Anfragen</button>
+        <button class="btn btn-dark" type="button" data-action="Buchung">Buchen</button>
+      </div>
+      <p class="status" id="bookingStatus" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <a class="logo" href="#" aria-label="Fischer&rsquo;s Hotel - nach oben">Fischer&rsquo;s<small>HOTEL</small></a>
+      <address>
+        <p>Auf der Lehr 30<br>72116 M&ouml;ssingen</p>
+        <p><a href="tel:+49747395440">07473 9544-0</a><br><a href="mailto:info@fischers-hotel.de">info@fischers-hotel.de</a></p>
+      </address>
+      <div>
+        <p class="claim">Immer ein Platz<br>am Tisch. Seit 1938.</p>
+        <ul class="legal">
+          <li><a href="#buchen">Zimmer buchen</a></li><li><a href="#reviews-title">Hotelbewertungen</a></li><li><a href="#">AGBs</a></li><li><a href="#">Datenschutzerkl&auml;rung</a></li><li><a href="#">Privatsph&auml;re-Einstellungen</a></li><li><a href="#">Impressum</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="media" data-label="img/hotel-aussen.jpg"><img src="img/hotel-aussen.jpg" alt="Au&szlig;enansicht des Fischer&rsquo;s Hotel"></div>
+  </div>
+</footer>
+
+<script>
+/* Remove broken images so the colored placeholder stays visible */
+(function () {
+  'use strict';
+  var imgs = document.querySelectorAll('.media img');
+  for (var i = 0; i < imgs.length; i++) {
+    (function (img) {
+      if (img.complete && img.naturalWidth === 0) { img.remove(); return; }
+      img.addEventListener('error', function () { img.remove(); });
+    })(imgs[i]);
+  }
+})();
+
+/* Booking widget: guests, dates, room type and price summary */
+(function () {
+  'use strict';
+  var MONTHS = ['Januar', 'Februar', 'M\u00e4rz', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  var SHORT = ['Jan', 'Feb', 'M\u00e4r', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
+  var RATES = { einzel: 80, doppel: 100, familie: 120 };
+  var ADULT_RATE = 25.83;
+  var CHILD_RATE = 12.5;
+  var LIMITS = { adults: [1, 10], children: [0, 8] };
+  var state = { adults: 3, children: 0, rooms: 1, type: 'familie' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var arrival = $('arrival');
+  var departure = $('departure');
+
+  function parseDate(s) {
+    var p = (s || '').split('-');
+    if (p.length !== 3) { return null; }
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function euro(v) {
+    return v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' \u20ac';
+  }
+  function formatRange(a, b) {
+    if (a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth()) {
+      return a.getDate() + '. \u2013 ' + b.getDate() + '. ' + MONTHS[b.getMonth()] + ' ' + b.getFullYear();
+    }
+    if (a.getFullYear() === b.getFullYear()) {
+      return a.getDate() + '. ' + MONTHS[a.getMonth()] + ' \u2013 ' + b.getDate() + '. ' + MONTHS[b.getMonth()] + ' ' + b.getFullYear();
+    }
+    return a.getDate() + '. ' + MONTHS[a.getMonth()] + ' ' + a.getFullYear() + ' \u2013 ' + b.getDate() + '. ' + MONTHS[b.getMonth()] + ' ' + b.getFullYear();
+  }
+
+  function render() {
+    $('outAdults').textContent = state.adults;
+    $('outChildren').textContent = state.children;
+    var btns = document.querySelectorAll('.counter button');
+    for (var i = 0; i < btns.length; i++) {
+      var key = btns[i].getAttribute('data-key');
+      var step = +btns[i].getAttribute('data-step');
+      var v = state[key] + step;
+      btns[i].disabled = v < LIMITS[key][0] || v > LIMITS[key][1];
+    }
+    $('roomLabel').textContent = state.rooms === 1 ? 'Zimmer 1' : state.rooms + ' Zimmer';
+    $('removeRoom').hidden = state.rooms === 1;
+    $('addRoom').disabled = state.rooms >= 4;
+
+    var a = parseDate(arrival.value);
+    var b = parseDate(departure.value);
+    if (a) { $('heroArrDay').textContent = pad(a.getDate()); $('heroArrMon').textContent = SHORT[a.getMonth()]; }
+    if (b) { $('heroDepDay').textContent = pad(b.getDate()); $('heroDepMon').textContent = SHORT[b.getMonth()]; }
+    if (!a || !b) { $('selRange').textContent = 'Bitte Reisedaten w\u00e4hlen'; $('selSummary').textContent = ''; return; }
+
+    var nights = Math.round((b - a) / 86400000);
+    if (nights <= 0) {
+      $('selRange').textContent = formatRange(a, a);
+      $('selSummary').textContent = 'Die Abreise muss nach der Anreise liegen.';
+      return;
+    }
+    var perNight = state.rooms * RATES[state.type] + state.adults * ADULT_RATE + state.children * CHILD_RATE;
+    var parts = [
+      nights + (nights === 1 ? ' Nacht' : ' N\u00e4chte'),
+      state.adults + (state.adults === 1 ? ' Erwachsener' : ' Erwachsene')
+    ];
+    if (state.children > 0) { parts.push(state.children + (state.children === 1 ? ' Kind' : ' Kinder')); }
+    parts.push(state.rooms + ' Zimmer');
+    parts.push(euro(perNight * nights));
+    $('selRange').textContent = formatRange(a, b);
+    $('selSummary').textContent = parts.join(' \u00b7 ');
+  }
+
+  /* Counter buttons */
+  var counterBtns = document.querySelectorAll('.counter button');
+  for (var i = 0; i < counterBtns.length; i++) {
+    counterBtns[i].addEventListener('click', function () {
+      var key = this.getAttribute('data-key');
+      var v = state[key] + (+this.getAttribute('data-step'));
+      if (v >= LIMITS[key][0] && v <= LIMITS[key][1]) { state[key] = v; render(); }
+    });
+  }
+  $('addRoom').addEventListener('click', function () { if (state.rooms < 4) { state.rooms++; render(); } });
+  $('removeRoom').addEventListener('click', function () { if (state.rooms > 1) { state.rooms--; render(); $('addRoom').focus(); } });
+
+  /* Guests panel toggle */
+  $('guestsToggle').addEventListener('click', function () {
+    var open = this.getAttribute('aria-expanded') === 'true';
+    this.setAttribute('aria-expanded', open ? 'false' : 'true');
+    this.setAttribute('aria-label', open ? 'G\u00e4steauswahl ausklappen' : 'G\u00e4steauswahl einklappen');
+    $('guestsBody').hidden = open;
+  });
+
+  /* Accordions */
+  function setAcc(btn, open) {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    $(btn.getAttribute('aria-controls')).hidden = !open;
+  }
+  var accBtns = document.querySelectorAll('.acc-btn');
+  for (var j = 0; j < accBtns.length; j++) {
+    accBtns[j].addEventListener('click', function () {
+      setAcc(this, this.getAttribute('aria-expanded') !== 'true');
+    });
+  }
+
+  /* Inputs */
+  arrival.addEventListener('change', function () {
+    var a = parseDate(arrival.value);
+    var b = parseDate(departure.value);
+    if (a && b && b <= a) {
+      var n = new Date(a.getTime() + 86400000);
+      departure.value = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());
+    }
+    render();
+  });
+  departure.addEventListener('change', render);
+  var radios = document.querySelectorAll('input[name="roomType"]');
+  for (var k = 0; k < radios.length; k++) {
+    radios[k].addEventListener('change', function () { state.type = this.value; render(); });
+  }
+
+  /* Hero date buttons jump to the booking panel */
+  var heroDates = document.querySelectorAll('[data-open-dates]');
+  for (var m = 0; m < heroDates.length; m++) {
+    heroDates[m].addEventListener('click', function () {
+      setAcc($('accDatesBtn'), true);
+      $('buchen').scrollIntoView();
+      arrival.focus({ preventScroll: true });
+    });
+  }
+
+  /* Action buttons (demo feedback, no booking engine connected yet) */
+  var actions = document.querySelectorAll('[data-action]');
+  for (var q = 0; q < actions.length; q++) {
+    actions[q].addEventListener('click', function () {
+      $('bookingStatus').textContent = 'Danke! Deine ' + this.getAttribute('data-action') + ' f\u00fcr ' + $('selRange').textContent + ' wurde vorgemerkt. (Demo - Buchungsstrecke folgt)';
+    });
+  }
+
+  /* Video placeholder */
+  $('videoBtn').addEventListener('click', function () {
+    this.setAttribute('aria-label', 'Imagefilm folgt in K\u00fcrze');
+    this.innerHTML = '<i class="fa-solid fa-clock" aria-hidden="true"></i>';
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
