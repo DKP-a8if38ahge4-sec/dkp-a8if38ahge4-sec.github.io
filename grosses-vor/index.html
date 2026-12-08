@@ -4,571 +4,349 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Gro&szlig;es vor - Hero-Aktionen Dezernat 4 | Landratsamt Ludwigsburg</title>
+  <title>Gro&szlig;es vor - Hero-Aktionen Dezernat 4 | Landratsamt Ludwigsburg &times; Die Kavallerie</title>
   <meta name="description" content="Ideenskizze: Hero-Aktionen f&uuml;r die sozialen Berufe im Landratsamt Ludwigsburg.">
   <script>document.documentElement.className += ' js';</script>
+  <!-- Fallback display font if the licensed DK fonts cannot be loaded -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
   <style>
-    /* ===== Design tokens (campaign look: light blue, black type, neon highlights) ===== */
+    /* ===== DK fonts from the shared design system ===== */
+    @font-face {
+      font-family: "PP Formula Condensed";
+      src: url("../dk-designsystem/assets/fonts/DK_PPFormula_93_Black.woff2") format("woff2"),
+           url("../dk-designsystem/assets/fonts/DK_PPFormula_93_Black.woff") format("woff");
+      font-weight: 900; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "Helvetica Now Display";
+      src: url("../dk-designsystem/assets/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"),
+           url("../dk-designsystem/assets/fonts/HelveticaNowDisplay-Regular.woff") format("woff");
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "Helvetica Now Display";
+      src: url("../dk-designsystem/assets/fonts/DK_HelveticaNow_Text_75_Bold.otf") format("opentype");
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: "Manic";
+      src: url("../dk-designsystem/assets/fonts/DK_Manic-Regular.woff2") format("woff2"),
+           url("../dk-designsystem/assets/fonts/DK_Manic-Regular.woff") format("woff");
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+
+    /* ===== DK tokens ===== */
     :root {
-      --blue: #93b4e6;
-      --blue-deep: #7a9fdc;
-      --ink: #151515;
-      --paper: #f6f4ee;
-      --white: #ffffff;
-      --orange: #ff7a2f;
-      --green: #2fe39a;
-      --pink: #f560b8;
-      --display: "Anton", "Impact", "Arial Narrow", sans-serif;
-      --body: "DM Sans", system-ui, -apple-system, sans-serif;
-      --hand: "Caveat", cursive;
-      --wrap: 1180px;
+      --color-red: #ff003c;
+      --color-black: #1d1d1d;
+      --color-grey-light: #f2f4f7;
+      --color-white: #ffffff;
+      --color-yellow: #ffff00;
+      --font-headline: "PP Formula Condensed", "Anton", "Arial Narrow", sans-serif;
+      --font-base: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --font-manic: "Manic", "Comic Sans MS", cursive;
+      --space-small: 25px;
+      --space-medium: 35px;
+      --space-large: 45px;
+      --space-xlarge: 90px;
+      --size-header: 80px;
+      --radius: 19px;
+      --radius-large: 35px;
+      --radius-button: 59px;
+      --container: 1320px;
+      --container-padding: 24px;
+      --arrow-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17.799 17.799'%3E%3Cpath d='M2.36,12.563l10.226.022L12.563,2.36h-1.91l.067,7.057L1.326,0,0,1.326,9.417,10.72,2.36,10.653Z' transform='translate(0 8.899) rotate(-45)' fill='%23ff003c'/%3E%3C/svg%3E");
+      --arrow-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17.799 17.799'%3E%3Cpath d='M2.36,12.563l10.226.022L12.563,2.36h-1.91l.067,7.057L1.326,0,0,1.326,9.417,10.72,2.36,10.653Z' transform='translate(0 8.899) rotate(-45)' fill='%23fff'/%3E%3C/svg%3E");
+      --arrow-black: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17.799 17.799'%3E%3Cpath d='M2.36,12.563l10.226.022L12.563,2.36h-1.91l.067,7.057L1.326,0,0,1.326,9.417,10.72,2.36,10.653Z' transform='translate(0 8.899) rotate(-45)' fill='%231d1d1d'/%3E%3C/svg%3E");
+    }
+    @media (min-width: 1200px) {
+      :root { --space-small: 50px; --space-medium: 75px; --space-large: 90px; --space-xlarge: 180px; }
     }
 
     /* ===== Base ===== */
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--size-header); }
     body {
       margin: 0;
-      font-family: var(--body);
-      font-size: 1.0625rem;
-      line-height: 1.6;
-      color: var(--ink);
-      background: var(--paper);
+      background: var(--color-grey-light);
+      color: var(--color-black);
+      font-family: var(--font-base);
+      font-size: 18px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
-    svg { display: block; max-width: 100%; }
-    a { color: inherit; }
-    p { margin: 0 0 1rem; }
-    .wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-    }
-    .skip-link {
-      position: absolute; left: 1rem; top: -100px; z-index: 100;
-      background: var(--ink); color: var(--white); padding: .6rem 1rem;
-    }
+    img, video { display: block; max-width: 100%; }
+    p { margin: 0 0 1em; }
+    a { color: inherit; text-decoration: underline; }
+    a:hover { text-decoration: none; }
+    .container { width: 100%; max-width: calc(var(--container) + 2 * var(--container-padding)); margin: 0 auto; padding: 0 var(--container-padding); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 200; padding: .7rem 1.2rem; background: var(--color-red); color: var(--color-white); border-radius: var(--radius-button); }
     .skip-link:focus { top: 1rem; }
-    :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-    .bg-ink :focus-visible { outline-color: var(--green); }
-
-    /* ===== Typography ===== */
-    .display {
-      font-family: var(--display);
-      font-weight: 400;
-      line-height: .98;
-      letter-spacing: .005em;
-      margin: 0;
-      filter: url(#rough);
-    }
-    h1.display { font-size: clamp(3rem, 9vw, 7.4rem); }
-    h2.display { font-size: clamp(2.4rem, 6vw, 4.8rem); }
-    h3 {
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: 1.55rem;
-      line-height: 1.05;
-      letter-spacing: .01em;
-      margin: 0 0 .6rem;
-    }
-    .hl {
-      color: var(--ink);
-      padding: 0 .12em;
-      -webkit-box-decoration-break: clone;
-      box-decoration-break: clone;
-    }
-    .hl--green { background: var(--green); }
-    .hl--orange { background: var(--orange); }
-    .hl--pink { background: var(--pink); }
-    .hl--white { background: var(--white); }
-    .kicker {
-      display: inline-block;
-      font-family: var(--display);
-      font-size: 1rem;
-      letter-spacing: .08em;
-      padding: .2em .65em;
-      margin-bottom: 1.25rem;
-      background: var(--ink);
-      color: var(--white);
-    }
-    .bg-ink .kicker { background: var(--paper); color: var(--ink); }
-    .lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); max-width: 42ch; }
-    .muted { opacity: .75; font-size: .95rem; }
-
-    /* ===== Top bar ===== */
-    .topbar {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(147, 180, 230, .94);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-      border-bottom: 2px solid var(--ink);
-    }
-    .topbar__inner { display: flex; align-items: center; gap: 1.5rem; height: 60px; }
-    .brand {
-      font-family: var(--display);
-      font-size: 1.05rem;
-      letter-spacing: .04em;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .nav { margin-left: auto; overflow-x: auto; scrollbar-width: none; }
-    .nav::-webkit-scrollbar { display: none; }
-    .nav ul { display: flex; gap: .2rem; list-style: none; margin: 0; padding: 0; }
-    .nav a {
-      display: block;
-      padding: .35rem .7rem;
-      font-size: .9rem;
-      font-weight: 500;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .nav a:hover, .nav a[aria-current="true"] { background: var(--ink); color: var(--white); }
-    @media (max-width: 760px) { .brand .long { display: none; } }
+    :focus-visible { outline: 3px solid var(--color-red); outline-offset: 3px; }
+    .bg-red :focus-visible, .case :focus-visible { outline-color: var(--color-white); }
 
     /* ===== Sections ===== */
-    section { padding: clamp(4.5rem, 10vw, 8rem) 0; position: relative; }
-    .bg-blue { background: var(--blue); }
-    .bg-paper { background: var(--paper); }
-    .bg-ink { background: var(--ink); color: var(--paper); }
+    .section { padding: var(--space-xlarge) 0; }
+    .bg-red { background: var(--color-red); color: var(--color-white); }
+    .bg-black { background: var(--color-black); color: var(--color-white); }
+    .divider { border-top: 1px solid rgba(29, 29, 29, .2); }
+
+    /* ===== Typography ===== */
+    .dk-h {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 900;
+      line-height: .9;
+      letter-spacing: 0;
+    }
+    .dk-h--hero { font-size: clamp(4.4rem, 15vw, 13rem); line-height: .82; }
+    .dk-h--xl { font-size: clamp(3.2rem, 9vw, 8rem); line-height: .86; }
+    .dk-h--l { font-size: clamp(2.6rem, 6vw, 5.4rem); }
+    .dk-h--m { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: .95; }
+    .dk-h--s { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1; }
+    .dk-sub { margin: 0 0 1.1rem; font-size: clamp(1.1rem, 1.6vw, 1.45rem); line-height: 1.286; }
+    .dk-sub strong { font-weight: 700; }
+    .lead { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.4; max-width: 46ch; }
+    .accent { color: var(--color-red); }
+    .manic { font-family: var(--font-manic); font-weight: 400; color: var(--color-red); }
+    .muted { opacity: .65; font-size: .95rem; }
+
+    /* ===== Button (pill with arrow) ===== */
+    .btn {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 20px 46px 20px 30px;
+      font-family: var(--font-base); font-size: 1.05rem; font-weight: 700; line-height: 1.05;
+      text-decoration: none; cursor: pointer;
+      border: 2px solid var(--color-red); border-radius: var(--radius-button);
+      background: transparent; color: var(--color-red);
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .btn::after { content: ""; width: 17px; height: 17px; flex: none; background: var(--arrow-red) center / contain no-repeat; }
+    .btn:hover { background: var(--color-red); color: var(--color-white); text-decoration: none; }
+    .btn:hover::after { background-image: var(--arrow-white); }
+    .btn--black { border-color: var(--color-black); color: var(--color-black); }
+    .btn--black::after { background-image: var(--arrow-black); }
+    .btn--black:hover { background: var(--color-black); }
+    .btn--white { border-color: var(--color-white); color: var(--color-white); }
+    .btn--white::after { background-image: var(--arrow-white); }
+    .btn--white:hover { background: var(--color-white); color: var(--color-red); }
+    .btn--white:hover::after { background-image: var(--arrow-red); }
+    .btn--small { padding: 12px 22px; font-size: .95rem; }
+    .btn--small::after { display: none; }
+    .btn[aria-pressed="true"] { background: var(--color-black); border-color: var(--color-black); color: var(--color-white); }
+
+    /* ===== Header ===== */
+    .dk-header {
+      position: fixed; inset: 0 0 auto 0; z-index: 100;
+      height: var(--size-header);
+      color: var(--color-white);
+      transition: background-color .25s ease, color .25s ease;
+    }
+    .dk-header.scrolled { background: var(--color-grey-light); color: var(--color-black); }
+    .dk-header__inner { height: 100%; display: flex; align-items: center; gap: 2rem; max-width: calc(1760px + 2 * var(--container-padding)); margin: 0 auto; padding: 0 var(--container-padding); }
+    .dk-logo { font-family: var(--font-headline); font-weight: 900; font-size: 2rem; line-height: 1; text-decoration: none; white-space: nowrap; }
+    .dk-logo span { color: var(--color-red); }
+    .dk-nav { margin-left: auto; }
+    .dk-nav ul { display: flex; gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+    .dk-nav a { font-size: .95rem; font-weight: 700; text-decoration: none; white-space: nowrap; padding: .3rem 0; border-bottom: 2px solid transparent; }
+    .dk-nav a:hover, .dk-nav a[aria-current="true"] { border-bottom-color: var(--color-red); }
+    .dk-burger { display: none; margin-left: auto; width: 48px; height: 48px; padding: 12px; background: transparent; border: 0; color: inherit; cursor: pointer; }
+    .dk-burger span { display: block; height: 3px; margin: 5px 0; background: currentColor; transition: transform .25s ease, opacity .25s ease; }
+    .dk-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .dk-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .dk-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    .dk-overlay {
+      position: fixed; inset: 0; z-index: 90;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: calc(var(--size-header) + 1rem) var(--container-padding) 2rem;
+      background: var(--color-red); color: var(--color-white);
+      visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility .25s;
+    }
+    .dk-overlay.open { visibility: visible; opacity: 1; }
+    .dk-overlay ul { margin: 0; padding: 0; list-style: none; }
+    .dk-overlay a { display: block; font-family: var(--font-headline); font-weight: 900; font-size: clamp(2.4rem, 9vw, 4rem); line-height: 1.05; text-decoration: none; }
+    .dk-overlay a:hover { color: var(--color-black); }
+    body.nav-open .dk-header { color: var(--color-white); background: transparent; }
+    @media (max-width: 1180px) {
+      .dk-nav { display: none; }
+      .dk-burger { display: block; }
+    }
+
+    /* ===== Media wrapper with missing image state ===== */
+    .media { position: relative; overflow: hidden; border-radius: var(--radius); background: #dfe3ea; }
+    .media img, .media video { width: 100%; height: 100%; object-fit: cover; }
+    .media.is-missing::after {
+      content: "Bild folgt";
+      position: absolute; inset: 0;
+      display: grid; place-items: center;
+      font-family: var(--font-headline); font-weight: 900; font-size: 1.6rem;
+      color: rgba(29, 29, 29, .4);
+      background: #dfe3ea;
+    }
+    .media.is-missing img, .media.is-missing video { visibility: hidden; }
+    .media--large { border-radius: var(--radius-large); }
+    .caption { margin-top: .7rem; font-size: .9rem; opacity: .7; }
 
     /* ===== Hero ===== */
-    .hero { padding-top: clamp(3rem, 7vw, 6rem); overflow: hidden; }
-    .hero__grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: center; }
-    .hero__meta { font-weight: 500; font-size: .95rem; margin-bottom: 1.5rem; letter-spacing: .02em; }
-    .hero__lead { margin-top: 2rem; }
-    .hero__url {
-      display: inline-block;
-      margin-top: 1rem;
-      padding: .2rem .6rem;
-      background: var(--green);
-      font-family: var(--display);
-      letter-spacing: .03em;
-      text-decoration: none;
-    }
-    .stack { position: relative; min-height: 480px; }
-    .stack .polaroid { position: absolute; width: 56%; }
-    .stack .polaroid:nth-child(1) { top: 2%; left: 2%; --r: -6deg; }
-    .stack .polaroid:nth-child(2) { top: 20%; right: 0; --r: 5deg; }
-    .stack .polaroid:nth-child(3) { bottom: 0; left: 20%; --r: -2deg; }
-    @media (max-width: 900px) {
-      .hero__grid { grid-template-columns: 1fr; }
-      .stack { min-height: 400px; max-width: 480px; width: 100%; margin: 2rem auto 0; }
-    }
+    .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: var(--color-white); overflow: hidden; }
+    .hero .media { position: absolute; inset: 0; border-radius: 0; }
+    .hero .media img { object-position: 50% 60%; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .15) 55%, rgba(0, 0, 0, .35) 100%); pointer-events: none; }
+    .hero__content { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(3rem, 7vw, 6rem); }
+    .hero__meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 2rem; align-items: center; }
+    .hero__meta p { margin: 0; max-width: 44ch; font-size: clamp(1rem, 1.4vw, 1.25rem); }
 
-    /* ===== Polaroid with binder clip ===== */
-    .polaroid {
-      position: relative;
-      margin: 0;
-      padding: 12px 12px 54px;
-      background: var(--white);
-      box-shadow: 0 18px 30px -12px rgba(0, 0, 0, .35);
-      transform: rotate(var(--r, 0deg));
-      transition: transform .35s ease;
+    /* ===== Idea ===== */
+    .manifesto { font-family: var(--font-headline); font-weight: 900; font-size: clamp(2.4rem, 5.6vw, 5rem); line-height: .98; max-width: 18ch; margin: 0 0 var(--space-medium); }
+    .chapter-list { margin: var(--space-large) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--color-black); }
+    .chapter-list a {
+      display: grid; grid-template-columns: 5.5rem 1fr auto; align-items: center; gap: 1.25rem;
+      padding: 1.4rem 0; border-bottom: 1px solid var(--color-black);
+      text-decoration: none; transition: background-color .15s ease, color .15s ease, padding .15s ease;
     }
-    .polaroid:hover { transform: rotate(0deg) scale(1.03); z-index: 2; }
-    .polaroid__img {
-      aspect-ratio: 1 / 1;
-      display: grid;
-      place-items: center;
-      padding: 1rem;
-      text-align: center;
-      background: var(--bg, var(--blue-deep));
-      color: var(--ink);
-      font-family: var(--display);
-      font-size: clamp(1.6rem, 3vw, 2.4rem);
-      line-height: 1;
-    }
-    .polaroid__img small { display: block; font-size: .45em; letter-spacing: .06em; margin-top: .5rem; }
-    .polaroid figcaption {
-      position: absolute;
-      left: 16px; right: 16px; bottom: 10px;
-      font-family: var(--hand);
-      font-size: 1.45rem;
-      line-height: 1.1;
-      color: var(--ink);
-    }
-    .clip::before {
-      content: "";
-      position: absolute;
-      top: -14px; left: 50%;
-      width: 54px; height: 22px;
-      transform: translateX(-50%);
-      background: var(--ink);
-      clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
-    }
-    .clip::after {
-      content: "";
-      position: absolute;
-      top: -30px; left: 50%;
-      width: 38px; height: 20px;
-      transform: translateX(-50%);
-      border: 3px solid #555;
-      border-bottom: none;
-      border-radius: 6px 6px 0 0;
-    }
+    .chapter-list a:hover { background: var(--color-red); color: var(--color-white); padding-left: 1rem; padding-right: 1rem; }
+    .chapter-list .num { font-family: var(--font-headline); font-weight: 900; font-size: 2.6rem; line-height: 1; color: var(--color-red); }
+    .chapter-list a:hover .num { color: var(--color-white); }
+    .chapter-list .t { font-family: var(--font-headline); font-weight: 900; font-size: clamp(1.7rem, 3.4vw, 2.8rem); line-height: .95; }
+    .chapter-list .d { display: block; margin-top: .35rem; font-family: var(--font-base); font-weight: 400; font-size: 1rem; line-height: 1.4; }
+    .chapter-list .arr { width: 44px; height: 44px; border-radius: 50%; background: var(--color-white) var(--arrow-black) center / 16px no-repeat; }
+    @media (max-width: 640px) { .chapter-list a { grid-template-columns: 3.5rem 1fr; } .chapter-list .arr { display: none; } }
 
-    /* ===== Overview ===== */
-    .idea-quote {
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: clamp(2rem, 4.6vw, 3.8rem);
-      line-height: 1.05;
-      max-width: 20ch;
-      margin: 0 0 1.5rem;
-    }
-    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-top: 3.5rem; }
-    .card {
-      display: flex;
-      flex-direction: column;
-      min-height: 230px;
-      padding: 1.5rem;
-      background: var(--white);
-      border: 2px solid var(--ink);
-      box-shadow: 6px 6px 0 var(--ink);
-      text-decoration: none;
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .card:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
-    .card__num {
-      font-family: var(--display);
-      font-size: 3.2rem;
-      line-height: 1;
-      color: var(--c);
-      -webkit-text-stroke: 2px var(--ink);
-    }
-    .card__title { font-family: var(--display); font-size: 1.5rem; line-height: 1.05; margin: .75rem 0 .5rem; }
-    .card p { margin: 0; font-size: .95rem; }
-    .card__more { margin-top: auto; padding-top: 1rem; font-weight: 700; }
-    @media (max-width: 980px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
-
-    /* ===== Action header ===== */
-    .action__head { display: grid; grid-template-columns: auto 1fr; gap: 2rem; align-items: end; margin-bottom: 3.5rem; }
-    .bignum {
-      font-family: var(--display);
-      font-size: clamp(6rem, 16vw, 12.5rem);
-      line-height: .8;
-      color: transparent;
-      -webkit-text-stroke: 2px currentColor;
-    }
-    .bg-ink .bignum { -webkit-text-stroke-color: var(--paper); }
-    @media (max-width: 760px) { .action__head { grid-template-columns: 1fr; gap: 1rem; } }
-
-    /* ===== Facts list ===== */
-    .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 5rem); align-items: start; }
-    .facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; }
-    .facts li {
-      display: grid;
-      grid-template-columns: 9rem 1fr;
-      gap: 1rem;
-      padding-top: 1rem;
-      border-top: 2px solid currentColor;
-    }
-    .facts .label { font-family: var(--display); font-size: 1.05rem; letter-spacing: .06em; }
+    /* ===== Facts with DK arrow bullets ===== */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-medium); align-items: start; }
+    .grid-2--wide { grid-template-columns: 1.15fr .85fr; }
+    @media (max-width: 960px) { .grid-2, .grid-2--wide { grid-template-columns: 1fr; } }
+    .facts { margin: 0; padding: 0; list-style: none; }
+    .facts > li { padding: 1.4rem 0; border-top: 1px solid currentColor; }
+    .facts > li:last-child { border-bottom: 1px solid currentColor; }
+    .facts .label { display: block; margin-bottom: .45rem; font-family: var(--font-headline); font-weight: 900; font-size: 1.6rem; line-height: 1; }
     .facts p:last-child { margin-bottom: 0; }
-    .tag {
-      display: inline-block;
-      margin-left: .4rem;
-      padding: 0 .45rem;
-      font-family: var(--body);
-      font-size: .7rem;
-      font-weight: 700;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      vertical-align: middle;
-      border: 1.5px solid currentColor;
-    }
-    .quote-line { font-family: var(--display); font-size: 1.35rem; line-height: 1.15; letter-spacing: .01em; }
-    @media (max-width: 900px) {
-      .split { grid-template-columns: 1fr; }
-      .facts li { grid-template-columns: 1fr; gap: .25rem; }
-    }
+    .tag { display: inline-block; margin-left: .5rem; padding: .15rem .7rem; border: 1.5px solid currentColor; border-radius: var(--radius-button); font-family: var(--font-base); font-size: .75rem; font-weight: 700; vertical-align: middle; }
+    .arrow-list { margin: 0; padding: 0; list-style: none; }
+    .arrow-list li { position: relative; padding-left: 2rem; margin-bottom: .6rem; }
+    .arrow-list li::before { content: ""; position: absolute; left: 0; top: .3em; width: 15px; height: 15px; background: var(--arrow-red) center / contain no-repeat; }
+    .bg-red .arrow-list li::before { background-image: var(--arrow-white); }
+    .quote { font-family: var(--font-headline); font-weight: 900; font-size: 1.7rem; line-height: 1.05; margin-top: 1rem; }
 
-    /* ===== Popcorn upgrade ===== */
-    .popcorn {
-      position: sticky;
-      top: 90px;
-      padding: 2rem;
-      text-align: center;
-      background: var(--blue);
-      color: var(--ink);
-    }
-    .popcorn__stage { height: 320px; display: flex; align-items: flex-end; justify-content: center; }
-    .popcorn__stage svg {
-      width: 230px;
-      height: auto;
-      transform: scale(.66);
-      transform-origin: 50% 100%;
-      transition: transform .6s cubic-bezier(.34, 1.56, .64, 1);
-    }
-    .popcorn.is-large .popcorn__stage svg { transform: scale(1); }
-    .popcorn__claim { font-family: var(--display); font-size: 1.7rem; line-height: 1.05; margin: 1.25rem 0; min-height: 2.2em; }
-    .btn {
-      font-family: var(--display);
-      font-size: 1.15rem;
-      letter-spacing: .04em;
-      padding: .8rem 1.4rem;
-      background: var(--ink);
-      color: var(--white);
-      border: 0;
-      cursor: pointer;
-      box-shadow: 4px 4px 0 var(--orange);
-      transition: transform .15s ease, box-shadow .15s ease;
-    }
-    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--orange); }
-    .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--orange); }
-    .popcorn__hint { margin: 1rem 0 0; font-size: .85rem; }
-    @media (max-width: 900px) { .popcorn { position: static; } }
+    /* ===== Section heads ===== */
+    .head { margin-bottom: var(--space-large); }
+    .head .dk-h { max-width: 16ch; }
 
-    /* ===== Statement banner ===== */
-    .statement { text-align: center; padding: clamp(3.5rem, 8vw, 6rem) 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
-    .statement .display { font-size: clamp(2.6rem, 9vw, 7rem); }
+    /* ===== Kino gallery ===== */
+    .reel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-small); }
+    .reel-grid .media { aspect-ratio: 9 / 14; }
+    .reel-grid figure { margin: 0; }
+    @media (max-width: 760px) { .reel-grid { grid-template-columns: 1fr 1fr; } .reel-grid figure:first-child { grid-column: 1 / -1; } .reel-grid figure:first-child .media { aspect-ratio: 9 / 12; } }
+    .badge-play { position: absolute; left: 1rem; top: 1rem; z-index: 2; padding: .35rem .8rem; border-radius: var(--radius-button); background: var(--color-red); color: var(--color-white); font-size: .8rem; font-weight: 700; }
 
-    /* ===== Locations ===== */
-    .locations { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-bottom: 4.5rem; }
-    .location {
-      position: relative;
-      padding: 14px 14px 1.5rem;
-      background: var(--white);
-      box-shadow: 0 18px 30px -12px rgba(0, 0, 0, .35);
-      transform: rotate(var(--r, 0deg));
-    }
-    .location__img {
-      aspect-ratio: 4 / 3;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      background: var(--bg);
-      font-family: var(--display);
-      font-size: clamp(2.8rem, 7vw, 5.2rem);
-      line-height: .95;
-    }
-    .location__body { padding: 1.25rem .5rem 0; }
-    .location__body p { margin-bottom: .4rem; }
-    @media (max-width: 760px) { .locations { grid-template-columns: 1fr; } }
+    /* ===== Full bleed case ===== */
+    .case { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: var(--color-white); overflow: hidden; }
+    .case .media { position: absolute; inset: 0; border-radius: 0; }
+    .case::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .7) 0%, transparent 60%); pointer-events: none; }
+    .case__content { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(3rem, 7vw, 6rem); }
+    .case__content .dk-h { max-width: 14ch; }
+
+    /* ===== Compare cards (on site vs AI result) ===== */
+    .compare { margin: 0; }
+    .compare .media { aspect-ratio: 4 / 3; }
+    .compare .media img { position: absolute; inset: 0; transition: opacity .45s ease; }
+    .compare .media img + img { opacity: 0; }
+    .compare.show-ai .media img + img { opacity: 1; }
+    .compare__bar { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.25rem; }
+    .compare h3 { margin-bottom: .5rem; }
 
     /* ===== Steps ===== */
-    .steps {
-      list-style: none;
-      counter-reset: step;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-      margin: 2rem 0 0;
-      padding: 0;
-    }
-    .steps li {
-      counter-increment: step;
-      padding: 1.25rem;
-      background: var(--paper);
-      border: 2px solid var(--ink);
-    }
-    .steps li::before {
-      content: counter(step, decimal-leading-zero);
-      display: block;
-      margin-bottom: .5rem;
-      font-family: var(--display);
-      font-size: 2.4rem;
-      line-height: 1;
-    }
-    .note-box { margin-top: 2.5rem; padding: 1.75rem; border: 2px dashed var(--ink); background: rgba(255, 255, 255, .35); }
-    .note-box ul { margin: 0; padding-left: 1.2rem; }
-    @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-small); margin: var(--space-medium) 0 0; padding: 0; list-style: none; counter-reset: s; }
+    .steps li { counter-increment: s; padding-top: 1rem; border-top: 1px solid var(--color-black); }
+    .steps li::before { content: counter(s, decimal-leading-zero); display: block; margin-bottom: .6rem; font-family: var(--font-headline); font-weight: 900; font-size: 3.4rem; line-height: 1; color: var(--color-red); }
+    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+    .box { margin-top: var(--space-medium); padding: clamp(1.5rem, 3vw, 2.5rem); border: 2px solid var(--color-black); border-radius: var(--radius-large); }
 
-    /* ===== Why it works ===== */
-    .trio {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .15em .4em;
-      margin: 0 0 3rem;
-      font-family: var(--display);
-      font-weight: 400;
-      font-size: clamp(2.6rem, 8vw, 6.2rem);
-      line-height: 1.05;
-      filter: url(#rough);
+    /* ===== Why ===== */
+    .trio { margin: 0 0 var(--space-medium); font-family: var(--font-headline); font-weight: 900; font-size: clamp(3.4rem, 11vw, 10rem); line-height: .86; }
+    .trio span { display: block; }
+    .trio .y { color: var(--color-yellow); }
+
+    /* ===== Booth ===== */
+    .booth-grid { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--space-small); }
+    .booth-grid .media:first-child { grid-row: 1 / 3; aspect-ratio: 4 / 3.2; }
+    .booth-grid .media { aspect-ratio: 4 / 3; }
+    @media (max-width: 760px) { .booth-grid { grid-template-columns: 1fr; grid-template-rows: none; } .booth-grid .media:first-child { grid-row: auto; } }
+    .price { font-family: var(--font-headline); font-weight: 900; font-size: clamp(4rem, 9vw, 7.5rem); line-height: .85; color: var(--color-red); margin: 0 0 .5rem; }
+
+    /* ===== Accordion ===== */
+    .accordion { margin: 0; padding: 0; list-style: none; border-top: 1px solid currentColor; }
+    .accordion > li { border-bottom: 1px solid currentColor; }
+    .acc-trigger {
+      display: flex; align-items: center; gap: 1.25rem; width: 100%;
+      padding: 1.3rem 0; background: none; border: 0; color: inherit; text-align: left; cursor: pointer;
+      font-family: var(--font-headline); font-weight: 900; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1;
     }
-    .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
-    .cols2 ul { margin: 0; padding-left: 1.2rem; }
-    .cols2 li { margin-bottom: .5rem; }
-    @media (max-width: 760px) { .cols2 { grid-template-columns: 1fr; } }
-
-    /* ===== Booth panels ===== */
-    .cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
-    .panel { padding: 1.75rem; border: 2px solid var(--paper); }
-    .panel p:last-child { margin-bottom: 0; }
-    .panel--accent { background: var(--green); color: var(--ink); border-color: var(--green); }
-    .price { font-family: var(--display); font-size: clamp(3rem, 6vw, 4.4rem); line-height: 1; margin: .25rem 0 .75rem; }
-    @media (max-width: 900px) { .cols3 { grid-template-columns: 1fr; } }
+    .acc-icon { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--color-white) var(--arrow-black) center / 16px no-repeat; transition: transform .25s ease; }
+    .acc-trigger[aria-expanded="true"] .acc-icon { transform: rotate(90deg); }
+    .acc-panel { padding: 0 0 1.5rem calc(44px + 1.25rem); max-width: 60ch; }
+    .acc-panel p:last-child { margin-bottom: 0; }
 
     /* ===== Wish wall ===== */
-    .wall {
-      padding: clamp(1.25rem, 3vw, 2.25rem);
-      background: var(--white);
-      border: 3px solid var(--ink);
-      box-shadow: 10px 10px 0 var(--ink);
-    }
-    .wall__title { font-family: var(--display); font-weight: 400; font-size: clamp(2rem, 5.5vw, 4rem); line-height: 1; margin: 0 0 1.5rem; filter: url(#rough); }
-    .wall__notes {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      min-height: 140px;
-    }
-    .sticky {
-      width: 150px;
-      min-height: 110px;
-      padding: .9rem 1rem 1.1rem;
-      background: var(--c, #fff27a);
-      font-family: var(--hand);
-      font-size: 1.5rem;
-      line-height: 1.1;
-      overflow-wrap: anywhere;
-      transform: rotate(var(--r, 0deg));
-      box-shadow: 0 6px 12px -6px rgba(0, 0, 0, .35);
-      animation: pop .4s cubic-bezier(.34, 1.56, .64, 1);
-    }
-    @keyframes pop { from { transform: scale(.4) rotate(0deg); opacity: 0; } }
-    .wall__form { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.75rem; }
+    .wall { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--color-white); border-radius: var(--radius-large); }
+    .wall__title { margin-bottom: 1.5rem; }
+    .wall__notes { display: flex; flex-wrap: wrap; gap: .9rem; min-height: 120px; margin: 0; padding: 0; list-style: none; }
+    .note { width: 140px; min-height: 100px; padding: .8rem .9rem; border-radius: 6px; background: var(--c, var(--color-yellow)); font-family: var(--font-manic); font-size: 1.35rem; line-height: 1.1; overflow-wrap: anywhere; transform: rotate(var(--r, 0deg)); animation: note-in .3s ease-out; }
+    .note--red { color: var(--color-white); }
+    @keyframes note-in { from { opacity: 0; transform: translateY(10px) rotate(var(--r, 0deg)); } }
+    .wall__form { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
     .wall__form label { width: 100%; font-weight: 700; }
-    .wall__form input {
-      flex: 1 1 220px;
-      padding: .75rem 1rem;
-      font: inherit;
-      background: var(--paper);
-      border: 2px solid var(--ink);
-    }
-    .wall__form .btn { box-shadow: 4px 4px 0 var(--pink); }
+    .wall__form input { flex: 1 1 220px; height: 55px; padding: 0 20px; font: inherit; color: var(--color-black); background: transparent; border: 1px solid var(--color-black); border-radius: 15px; }
+    .wall__form .btn { padding-top: 14px; padding-bottom: 14px; }
 
-    /* ===== Podcast player ===== */
-    .player {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 1.25rem;
-      align-items: center;
-      padding: 1.5rem;
-      background: var(--paper);
-      color: var(--ink);
-    }
-    .player__cover {
-      width: 120px;
-      aspect-ratio: 1 / 1;
-      display: grid;
-      place-items: center;
-      padding: .5rem;
-      text-align: center;
-      background: var(--pink);
-      font-family: var(--display);
-      font-size: 1.15rem;
-      line-height: 1;
-    }
-    .player__title { font-family: var(--display); font-size: 1.3rem; line-height: 1.1; margin: 0 0 .25rem; }
-    .player__controls { display: flex; align-items: center; gap: 1rem; margin-top: .75rem; }
-    .play {
-      flex: none;
-      width: 48px; height: 48px;
-      display: grid;
-      place-items: center;
-      background: var(--ink);
-      color: var(--white);
-      border: 0;
-      border-radius: 50%;
-      cursor: pointer;
-    }
-    .play .i-pause { display: none; }
-    .player.is-playing .play .i-play { display: none; }
-    .player.is-playing .play .i-pause { display: block; }
-    .wave { flex: 1; display: flex; align-items: center; gap: 3px; height: 48px; }
-    .wave span { flex: 1; height: var(--h); background: var(--ink); border-radius: 2px; transform-origin: center; }
-    .player.is-playing .wave span { animation: wave 1s ease-in-out infinite; animation-delay: var(--d); }
-    @keyframes wave { 50% { transform: scaleY(.35); } }
-    @media (max-width: 520px) { .player { grid-template-columns: 1fr; } }
-
-    /* ===== OOH poster ===== */
-    .poster-wrap { display: flex; justify-content: center; }
-    .poster {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      aspect-ratio: 3 / 4;
-      display: flex;
-      flex-direction: column;
-      padding: 2rem 2rem 1.5rem;
-      background: var(--blue);
-      box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .45);
-      transform: rotate(1.5deg);
-    }
-    .poster__text { font-family: var(--display); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1; filter: url(#rough); }
-    .poster__text .hl { display: inline; }
-    .poster__foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-family: var(--display); font-size: 1rem; line-height: 1.1; letter-spacing: .03em; }
-    .poster .polaroid { position: absolute; right: 1.5rem; bottom: 4rem; width: 38%; --r: 6deg; padding: 7px 7px 30px; }
-    .poster .polaroid__img { font-size: 1rem; }
-    .poster .polaroid figcaption { font-size: 1rem; bottom: 5px; left: 9px; }
+    /* ===== Look and feel slider ===== */
+    .slider { display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 760px); gap: var(--space-small); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: thin; }
+    .slider figure { margin: 0; scroll-snap-align: start; }
+    .slider .media { aspect-ratio: 16 / 9; }
+    .slider-nav { display: flex; gap: .75rem; margin-top: 1rem; }
+    .round { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--color-black); background: transparent var(--arrow-black) center / 16px no-repeat; cursor: pointer; transition: background-color .2s ease; }
+    .round:hover { background-color: var(--color-white); }
+    .round--prev { transform: scaleX(-1); }
 
     /* ===== Budget ===== */
-    .budget { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; margin-top: 3rem; }
     .btable { width: 100%; border-collapse: collapse; }
-    .btable caption { text-align: left; font-family: var(--display); font-size: 1.3rem; margin-bottom: .5rem; }
-    .btable th, .btable td { text-align: left; padding: .85rem 0; border-bottom: 2px solid var(--ink); vertical-align: top; }
-    .btable th { font-weight: 500; }
-    .btable th small { display: block; font-weight: 400; opacity: .75; }
-    .btable td { text-align: right; font-family: var(--display); font-size: 1.3rem; white-space: nowrap; padding-left: 1rem; }
-    .btable tr.sub th, .btable tr.sub td { padding-left: 1.25rem; }
-    .calc { padding: 2rem; background: var(--white); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
-    .calc h3 { font-size: 1.8rem; }
-    .calc fieldset { border: 0; margin: 0; padding: 0; }
-    .calc legend { font-weight: 700; margin-bottom: .6rem; }
-    .seg { display: flex; gap: .5rem; }
-    .seg button {
-      flex: 1;
-      padding: .55rem;
-      font-family: var(--display);
-      font-size: 1.4rem;
-      background: var(--white);
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      cursor: pointer;
-    }
-    .seg button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
-    .check { display: flex; gap: .6rem; align-items: center; margin-top: 1.25rem; font-weight: 500; }
-    .check input { width: 22px; height: 22px; accent-color: var(--ink); }
-    .total { font-family: var(--display); font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1; margin: 1.75rem 0 .35rem; }
-    @media (max-width: 900px) { .budget { grid-template-columns: 1fr; } }
+    .btable caption { text-align: left; margin-bottom: .75rem; font-weight: 700; }
+    .btable th, .btable td { padding: 1rem 0; border-bottom: 1px solid var(--color-black); text-align: left; vertical-align: top; }
+    .btable thead th { border-top: 1px solid var(--color-black); }
+    .btable th { font-weight: 400; }
+    .btable th small { display: block; opacity: .65; font-size: .85rem; }
+    .btable td { text-align: right; white-space: nowrap; padding-left: 1rem; font-family: var(--font-headline); font-weight: 900; font-size: 1.7rem; line-height: 1; }
+    .btable .sub th { padding-left: 1.5rem; }
+    .calc { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--color-white); border-radius: var(--radius-large); }
+    .calc fieldset { margin: 0; padding: 0; border: 0; }
+    .calc legend { margin-bottom: .75rem; font-weight: 700; }
+    .seg { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .seg .btn { min-width: 64px; justify-content: center; }
+    .check { display: grid; grid-template-columns: 21px auto; gap: .7rem; align-items: center; margin-top: 1.5rem; cursor: pointer; }
+    .check input { appearance: none; -webkit-appearance: none; width: 21px; height: 21px; margin: 0; border: 2px solid var(--color-black); border-radius: 50%; cursor: pointer; }
+    .check input:checked { background: var(--color-red); border-color: var(--color-red); box-shadow: inset 0 0 0 3px var(--color-white); }
+    .total { margin: 1.75rem 0 .3rem; font-family: var(--font-headline); font-weight: 900; font-size: clamp(3.2rem, 6vw, 5rem); line-height: .9; color: var(--color-red); }
 
-    /* ===== Next meeting agenda ===== */
-    .agenda { list-style: none; counter-reset: q; margin: 3rem 0 0; padding: 0; }
-    .agenda li {
-      display: grid;
-      grid-template-columns: 4.5rem 1fr;
-      gap: 1rem;
-      padding: 1.5rem 0;
-      border-top: 2px solid rgba(246, 244, 238, .3);
-    }
-    .agenda li::before {
-      counter-increment: q;
-      content: counter(q, decimal-leading-zero);
-      font-family: var(--display);
-      font-size: 2.2rem;
-      line-height: 1;
-      color: var(--green);
-    }
-    .agenda p { margin: 0; opacity: .85; }
+    /* ===== Agenda ===== */
+    .agenda { margin: var(--space-large) 0 0; padding: 0; list-style: none; counter-reset: q; border-top: 1px solid currentColor; }
+    .agenda li { counter-increment: q; display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.25rem; padding: 1.5rem 0; border-bottom: 1px solid currentColor; }
+    .agenda li::before { content: counter(q, decimal-leading-zero); font-family: var(--font-headline); font-weight: 900; font-size: 2.8rem; line-height: 1; }
+    .agenda h3 { margin-bottom: .4rem; }
+    .agenda p { margin: 0; max-width: 60ch; }
+    @media (max-width: 640px) { .agenda li { grid-template-columns: 3.5rem 1fr; } }
 
     /* ===== Footer ===== */
-    .footer { padding: 2.5rem 0; background: var(--ink); color: var(--paper); border-top: 2px solid #333; font-size: .9rem; }
-    .footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
-    .footer strong { font-family: var(--display); font-weight: 400; letter-spacing: .05em; }
+    .dk-footer { padding: var(--space-large) 0 var(--space-small); }
+    .dk-footer__logo { font-family: var(--font-headline); font-weight: 900; font-size: clamp(4rem, 16vw, 14rem); line-height: .8; margin: 0 0 var(--space-small); }
+    .dk-footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .9rem; opacity: .7; }
 
-    /* ===== Scroll reveal (only when JS is active) ===== */
-    .js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    /* ===== Reveal on scroll (flat ease, no bounce) ===== */
+    .js .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
     .js .reveal.is-visible { opacity: 1; transform: none; }
-
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -577,244 +355,210 @@
   </style>
 </head>
 <body>
-  <!-- SVG filter for the rough printed poster type -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <filter id="rough">
-      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="noise"></feTurbulence>
-      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2"></feDisplacementMap>
-    </filter>
-  </svg>
-
   <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
-  <header class="topbar">
-    <div class="wrap topbar__inner">
-      <a class="brand" href="#top">LRA LUDWIGSBURG <span class="long">&times; DIE KAVALLERIE</span></a>
-      <nav class="nav" aria-label="Kapitel">
+  <!-- ===== Header ===== -->
+  <header class="dk-header" id="header">
+    <div class="dk-header__inner">
+      <a class="dk-logo" href="#top">DIE KAVALLERIE<span>.</span></a>
+      <nav class="dk-nav" aria-label="Kapitel">
         <ul>
           <li><a href="#idee">Idee</a></li>
           <li><a href="#kino">Kino</a></li>
           <li><a href="#riesen">Riesen</a></li>
           <li><a href="#booth">KI-Booth</a></li>
-          <li><a href="#wenn-ich-mal-gross">Wenn ich mal gro&szlig; bin</a></li>
+          <li><a href="#barock">Barock</a></li>
           <li><a href="#podcast">Podcast</a></li>
           <li><a href="#ooh">Plakate</a></li>
           <li><a href="#budget">Budget</a></li>
-          <li><a href="#gespraech">N&auml;chstes Gespr&auml;ch</a></li>
+          <li><a href="#gespraech">Gespr&auml;ch</a></li>
         </ul>
       </nav>
+      <button class="dk-burger" id="burger" type="button" aria-expanded="false" aria-controls="overlay" aria-label="Kapitel&uuml;bersicht &ouml;ffnen">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
+  <nav class="dk-overlay" id="overlay" aria-label="Kapitel mobil">
+    <ul>
+      <li><a href="#idee">Idee</a></li>
+      <li><a href="#kino">Gro&szlig;es Kino</a></li>
+      <li><a href="#riesen">Riesen</a></li>
+      <li><a href="#booth">KI-Booth</a></li>
+      <li><a href="#barock">Wenn ich mal gro&szlig; bin</a></li>
+      <li><a href="#podcast">Podcast</a></li>
+      <li><a href="#ooh">Plakate</a></li>
+      <li><a href="#budget">Budget</a></li>
+      <li><a href="#gespraech">N&auml;chstes Gespr&auml;ch</a></li>
+    </ul>
+  </nav>
 
   <main id="main">
 
-    <!-- ===== HERO ===== -->
-    <section class="hero bg-blue" id="top">
-      <div class="wrap hero__grid">
-        <div>
-          <p class="hero__meta">Arbeitgebermarke / Hero-Aktionen Dezernat 4 / Ideenskizze R02</p>
-          <h1 class="display">LANDKREIS<br>LUDWIGSBURG:<br><span class="hl hl--green">DENN ICH HAB</span><br><span class="hl hl--green">GRO&szlig;ES VOR.</span></h1>
-          <p class="lead hero__lead">Drei Hero-Aktionen, ein Podcast und Plakate f&uuml;r die sozialen Berufe im Landratsamt. Die Idee dahinter: Wir machen den Einzelnen gro&szlig; - und das Thema damit erlebbar.</p>
-          <a class="hero__url" href="#idee">&gt;&gt; Zu den Ideen</a>
-        </div>
-        <div class="stack" aria-hidden="true">
-          <figure class="polaroid clip">
-            <div class="polaroid__img" style="--bg: var(--orange)">GRO&szlig;ES<br>KINO</div>
-            <figcaption>Popcorn-Upgrade inklusive</figcaption>
-          </figure>
-          <figure class="polaroid clip">
-            <div class="polaroid__img" style="--bg: var(--green)">XXL<small>RIESEN &amp; RIESENTIERE</small></div>
-            <figcaption>MHP Riesen &amp; Wilhelma</figcaption>
-          </figure>
-          <figure class="polaroid clip">
-            <div class="polaroid__img" style="--bg: var(--pink)">WENN ICH MAL GRO&szlig; BIN&hellip;</div>
-            <figcaption>Bl&uuml;hendes Barock</figcaption>
-          </figure>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="top">
+      <div class="media"><img src="img/riesenbank.jpg" alt="Riesenbank im Gr&uuml;nen mit der Aufschrift: Landkreis Ludwigsburg - denn ich hab Gro&szlig;es vor."></div>
+      <div class="container hero__content">
+        <p class="dk-sub"><strong>Landratsamt Ludwigsburg</strong> &times; Die Kavallerie &middot; Hero-Aktionen Dezernat 4</p>
+        <h1 class="dk-h dk-h--hero">DENN WIR<br>HABEN GRO&szlig;ES<br>VOR.</h1>
+        <div class="hero__meta">
+          <p>Drei Hero-Aktionen, ein Podcast und Plakate f&uuml;r die sozialen Berufe im Landratsamt.</p>
+          <a class="btn btn--white" href="#idee">Zu den Ideen</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== IDEA / OVERVIEW ===== -->
-    <section class="bg-paper" id="idee">
-      <div class="wrap">
-        <span class="kicker">DIE IDEE IN EINEM SATZ</span>
-        <p class="idea-quote reveal">Die <span class="hl hl--green">&Uuml;berdimensionierung</span> des Einzelnen erzeugt Humor, Staunen und Mitmachen-wollen.</p>
-        <p class="lead reveal">Wir holen die sozialen Berufe des Landratsamts dorthin, wo Menschen ihre Freizeit verbringen - ins Kino, zum Basketball, in den Zoo und ins Bl&uuml;hende Barock. Mit Aktionen, bei denen man mitmachen, lachen und teilen will.</p>
+    <!-- ===== Idea ===== -->
+    <section class="section" id="idee">
+      <div class="container">
+        <p class="dk-sub">Die Idee in einem Satz</p>
+        <p class="manifesto reveal">DIE <span class="accent">&Uuml;BERDIMENSIONIERUNG</span> DES EINZELNEN ERZEUGT HUMOR, STAUNEN UND MITMACHEN-WOLLEN.</p>
+        <p class="lead reveal">Wir holen die sozialen Berufe des Landratsamts dorthin, wo Menschen ihre Freizeit verbringen: ins Kino, zum Basketball, in den Zoo und ins Bl&uuml;hende Barock. Mit Aktionen, bei denen man mitmachen, lachen und teilen will.</p>
 
-        <div class="cards">
-          <a class="card reveal" href="#kino" style="--c: var(--orange)">
-            <span class="card__num">01</span>
-            <span class="card__title">Gro&szlig;es Kino</span>
-            <p>Filmplakat-Aufsteller, Popcorn-Upgrade und KI-Fotobooth im Kinofoyer.</p>
-            <span class="card__more">Ansehen &rarr;</span>
-          </a>
-          <a class="card reveal" href="#riesen" style="--c: var(--green)">
-            <span class="card__num">02</span>
-            <span class="card__title">Riesen &amp; Riesentiere</span>
-            <p>Lebensgro&szlig;e Aufsteller bei den MHP Riesen und in der Wilhelma - plus KI-Bild zum Teilen.</p>
-            <span class="card__more">Ansehen &rarr;</span>
-          </a>
-          <a class="card reveal" href="#wenn-ich-mal-gross" style="--c: var(--pink)">
-            <span class="card__num">03</span>
-            <span class="card__title">Wenn ich mal gro&szlig; bin&hellip;</span>
-            <p>XXL-Wunschwand im Bl&uuml;henden Barock und ein Podcast &uuml;ber Wege ins Soziale.</p>
-            <span class="card__more">Ansehen &rarr;</span>
-          </a>
-          <a class="card reveal" href="#ooh" style="--c: var(--blue)">
-            <span class="card__num">+</span>
-            <span class="card__title">Weitere Ma&szlig;nahmen</span>
-            <p>Plakate mit Testimonials und Mobile OOH im ganzen Landkreis.</p>
-            <span class="card__more">Ansehen &rarr;</span>
-          </a>
-        </div>
+        <ul class="chapter-list">
+          <li><a href="#kino"><span class="num">01</span><span class="t">GRO&szlig;ES KINO<span class="d">Filmplakat-Aufsteller, Popcorn-Upgrade und KI-Fotobooth im Kinofoyer.</span></span><span class="arr" aria-hidden="true"></span></a></li>
+          <li><a href="#riesen"><span class="num">02</span><span class="t">RIESEN UND RIESENTIERE<span class="d">Lebensgro&szlig;e Aufsteller bei den MHP Riesen und in der Wilhelma, plus KI-Bild zum Teilen.</span></span><span class="arr" aria-hidden="true"></span></a></li>
+          <li><a href="#barock"><span class="num">03</span><span class="t">WENN ICH MAL GRO&szlig; BIN&hellip;<span class="d">XXL-Wunschwand im Bl&uuml;henden Barock und ein Podcast &uuml;ber Wege ins Soziale.</span></span><span class="arr" aria-hidden="true"></span></a></li>
+          <li><a href="#ooh"><span class="num">+</span><span class="t">WEITERE MA&szlig;NAHMEN<span class="d">Plakate mit Testimonials und Mobile OOH im ganzen Landkreis.</span></span><span class="arr" aria-hidden="true"></span></a></li>
+        </ul>
       </div>
     </section>
 
-    <!-- ===== ACTION 1: CINEMA ===== -->
-    <section class="bg-ink" id="kino">
-      <div class="wrap">
-        <div class="action__head">
-          <span class="bignum" aria-hidden="true">01</span>
-          <div>
-            <span class="kicker">AKTION 1 - GRO&szlig;ES KINO</span>
-            <h2 class="display">GRO&szlig;ES KINO, DENN WIR HABEN <span class="hl hl--orange">GRO&szlig;ES VOR.</span></h2>
-          </div>
+    <!-- ===== Action 1: Cinema ===== -->
+    <section class="section bg-red" id="kino">
+      <div class="container">
+        <div class="head">
+          <p class="dk-sub"><strong>Aktion 01</strong> &middot; Gro&szlig;es Kino</p>
+          <h2 class="dk-h dk-h--xl">GRO&szlig;ES KINO, DENN WIR HABEN GRO&szlig;ES VOR.</h2>
         </div>
-
-        <div class="split">
+        <div class="grid-2 grid-2--wide">
           <ul class="facts">
-            <li class="reveal">
-              <span class="label">ORT</span>
-              <div><p>Kinos wie das Open-Air-Kino Bietigheim-Bissingen oder das Central &amp; Union Filmtheater in Ludwigsburg.</p></div>
-            </li>
-            <li class="reveal">
-              <span class="label">EYECATCHER</span>
-              <div><p>Direkt neben der Popcorn-Theke stehen Aktionsaufsteller. Im Zentrum: ein:e &bdquo;Normalo&ldquo;, inszeniert wie auf einem Filmplakat. Daneben eine Fotobooth-Station.</p></div>
-            </li>
+            <li class="reveal"><span class="label">ORT</span><p>Kinos wie das Open-Air-Kino Bietigheim-Bissingen oder das Central &amp; Union Filmtheater in Ludwigsburg.</p></li>
+            <li class="reveal"><span class="label">EYECATCHER</span><p>Direkt neben der Popcorn-Theke stehen Aktionsaufsteller. Im Zentrum: ein:e &bdquo;Normalo&ldquo;, inszeniert wie auf einem Filmplakat. Daneben eine Fotobooth-Station.</p></li>
             <li class="reveal">
               <span class="label">WEITERER HEBEL</span>
-              <div>
-                <p>Wer mittelgro&szlig;es Popcorn bestellt, bekommt stattdessen eine gro&szlig;e Portion. Klarer Absender auf der T&uuml;te: das Landratsamt Ludwigsburg mit den sozialen Berufen.</p>
-                <p class="quote-line">&bdquo;Mit dir haben wir Gr&ouml;&szlig;eres vor.&ldquo;<br>&bdquo;Wenn du Gro&szlig;es vorhast, bist du hier richtig.&ldquo;</p>
-              </div>
+              <p>Wer mittelgro&szlig;es Popcorn bestellt, bekommt stattdessen eine gro&szlig;e Portion. Klarer Absender auf der T&uuml;te: das Landratsamt Ludwigsburg mit den sozialen Berufen.</p>
+              <p class="quote">&bdquo;MIT DIR HABEN WIR GR&Ouml;&szlig;ERES VOR.&ldquo;<br>&bdquo;WENN DU GRO&szlig;ES VORHAST, BIST DU HIER RICHTIG.&ldquo;</p>
             </li>
-            <li class="reveal">
-              <span class="label">MITMACHEN <span class="tag">optional</span></span>
-              <div>
-                <p>Mit einer KI-Fotobooth erstellen Besucher:innen schnell und unkompliziert ein Bild oder Video von sich - zum Beispiel als Actionfilm-Inszenierung - und teilen es direkt auf Social Media.</p>
-                <p>Die Aktion wird medial begleitet und als gesponsertes Reel &uuml;ber den Kanal des Landratsamts verbreitet. Jeder Call to Action (QR-Code) f&uuml;hrt zu den sozialen Berufen des Landratsamts.</p>
-              </div>
-            </li>
+            <li class="reveal"><span class="label">MITMACHEN <span class="tag">optional</span></span><p>Mit einer KI-Fotobooth erstellen Besucher:innen schnell ein Bild oder Video von sich, zum Beispiel als Actionfilm-Inszenierung, und teilen es direkt auf Social Media.</p></li>
           </ul>
-
-          <!-- Interactive popcorn upgrade demo -->
-          <div class="popcorn" id="popcorn">
-            <div class="popcorn__stage">
-              <svg viewBox="0 0 200 260" aria-hidden="true" focusable="false">
-                <g fill="#fff6d6" stroke="#e2bb5e" stroke-width="3">
-                  <circle cx="50" cy="80" r="18"></circle>
-                  <circle cx="80" cy="66" r="20"></circle>
-                  <circle cx="112" cy="62" r="21"></circle>
-                  <circle cx="145" cy="72" r="19"></circle>
-                  <circle cx="165" cy="84" r="14"></circle>
-                  <circle cx="66" cy="44" r="16"></circle>
-                  <circle cx="98" cy="36" r="18"></circle>
-                  <circle cx="130" cy="42" r="17"></circle>
-                  <circle cx="114" cy="16" r="14"></circle>
-                  <circle cx="84" cy="18" r="12"></circle>
-                  <circle cx="36" cy="86" r="12"></circle>
-                </g>
-                <polygon points="30,90 170,90 150,250 50,250" fill="#ffffff"></polygon>
-                <g fill="#ff7a2f">
-                  <polygon points="50,90 70,90 78.6,250 64.3,250"></polygon>
-                  <polygon points="90,90 110,90 107.1,250 92.9,250"></polygon>
-                  <polygon points="130,90 150,90 135.7,250 121.4,250"></polygon>
-                </g>
-                <rect x="24" y="84" width="152" height="12" rx="3" fill="#151515"></rect>
-                <polygon points="37.5,150 162.5,150 157.5,190 42.5,190" fill="#151515"></polygon>
-                <text id="popcorn-label" x="100" y="179" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="26" fill="#2fe39a">MITTEL</text>
-                <text x="100" y="222" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="11" fill="#151515">LANDRATSAMT LUDWIGSBURG</text>
-              </svg>
-            </div>
-            <p class="popcorn__claim" id="popcorn-claim" aria-live="polite">Einmal mittel, bitte.</p>
-            <button class="btn" type="button" id="popcorn-btn">Mittel bestellen</button>
-            <p class="popcorn__hint">Probier&apos;s aus: So f&uuml;hlt sich das Popcorn-Upgrade an der Theke an.</p>
-          </div>
+          <figure class="reveal" style="margin:0">
+            <div class="media media--large" style="aspect-ratio: 518 / 594"><img src="img/kino-popcorn.jpg" alt="Kinomitarbeiterin reicht eine gro&szlig;e Popcorn-T&uuml;te mit der Aufschrift: Mit dir haben wir Gr&ouml;&szlig;eres vor." loading="lazy"></div>
+            <figcaption class="caption">Popcorn-Upgrade an der Theke: aus mittel wird gro&szlig;.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section class="statement bg-orange" style="background: var(--orange)" aria-label="Kampagnenclaim Kino">
-      <div class="wrap">
-        <p class="display">GRO&szlig;ES KINO. <span class="hl hl--white">MIT DIR.</span></p>
-      </div>
-    </section>
-
-    <!-- ===== ACTION 2: GIANTS ===== -->
-    <section class="bg-blue" id="riesen">
-      <div class="wrap">
-        <div class="action__head">
-          <span class="bignum" aria-hidden="true">02</span>
-          <div>
-            <span class="kicker">AKTION 2 - RIESEN UND RIESENTIERE</span>
-            <h2 class="display">WER GRO&szlig;ES VORHAT, <span class="hl hl--green">KOMMT GRO&szlig; RAUS.</span></h2>
-          </div>
+    <!-- ===== Cinema: AI booth results ===== -->
+    <section class="section" id="kino-mitmachen">
+      <div class="container">
+        <div class="head">
+          <p class="dk-sub">Mitmachen mit der KI-Fotobooth</p>
+          <h2 class="dk-h dk-h--xl">GRO&szlig;ES KINO. <span class="accent">MIT DIR.</span></h2>
         </div>
-
-        <div class="locations">
-          <article class="location clip reveal" style="--r: -1.5deg">
-            <div class="location__img" style="--bg: var(--orange)" aria-hidden="true">RIESEN</div>
-            <div class="location__body">
-              <h3>ORT: SPIEL DER MHP RIESEN</h3>
-              <p><strong>Eyecatcher:</strong> ein lebensgro&szlig;er Pappaufsteller der Mannschaft.</p>
+        <div class="reel-grid">
+          <figure class="reveal">
+            <div class="media">
+              <span class="badge-play">Reel</span>
+              <video src="img/kino-trailer.mp4" poster="img/kino-action-fahrer.jpg" autoplay muted loop playsinline aria-label="KI-generiertes Actionfilm-Video"></video>
             </div>
-          </article>
-          <article class="location clip reveal" style="--r: 1.5deg">
-            <div class="location__img" style="--bg: var(--green)" aria-hidden="true">RIESEN&shy;TIERE</div>
-            <div class="location__body">
-              <h3>ORT: WILHELMA, STUTTGART</h3>
-              <p><strong>Eyecatcher:</strong> Pappaufsteller einer Elefantenkuh mit Baby-Elefant.</p>
-            </div>
-          </article>
+            <figcaption class="caption">Bewegtbild aus der Booth: der eigene Actionfilm-Moment.</figcaption>
+          </figure>
+          <figure class="reveal">
+            <div class="media"><img src="img/kino-action-auto.jpg" alt="KI-Bild: Mann am Steuer eines Autos inmitten von Explosionen" loading="lazy"></div>
+            <figcaption class="caption">KI-Motiv: Verfolgungsjagd</figcaption>
+          </figure>
+          <figure class="reveal">
+            <div class="media"><img src="img/kino-action-sprint.jpg" alt="KI-Bild: Mann sprintet durch eine Staubwolke" loading="lazy"></div>
+            <figcaption class="caption">KI-Motiv: Showdown</figcaption>
+          </figure>
         </div>
-
-        <h3 style="font-size: clamp(1.8rem, 4vw, 2.8rem)">WER GRO&szlig;ES VORHAT, MUSS NICHT UNBEDINGT GRO&szlig; SEIN.</h3>
-        <p class="lead">Mitmachen und Bild generieren - so l&auml;uft es vor Ort:</p>
-        <ol class="steps">
-          <li class="reveal">Vor die Kamera stellen - neben die Riesen oder die Elefanten.</li>
-          <li class="reveal">E-Mail-Adresse eingeben.</li>
-          <li class="reveal">Die KI erstellt in Sekunden das fertige Bild oder Video und schickt es per Mail.</li>
-          <li class="reveal">Der Call to Action fordert zum Teilen auf Social Media auf.</li>
-        </ol>
-
-        <div class="note-box reveal">
-          <h3>ERWEITERUNG VIDEO</h3>
-          <ul>
-            <li>Teil einer Spielszene werden - inklusive getroffenem Dreipunktewurf.</li>
-            <li>Oder: spektakul&auml;re Bewegtbild-Variante der Mensch-Tier-Interaktion.</li>
-            <li>Aktionstag mit Ausdrucken der Fotos vor Ort und medialer Verl&auml;ngerung auf Social Media.</li>
+        <div class="grid-2" style="margin-top: var(--space-medium)">
+          <p class="lead">Die Aktion wird medial begleitet und als gesponsertes Reel &uuml;ber den Kanal des Landratsamts verbreitet.</p>
+          <ul class="arrow-list">
+            <li>Bild oder Video in Sekunden, direkt teilbar auf Social Media</li>
+            <li>Jeder Call to Action (QR-Code) f&uuml;hrt zu den sozialen Berufen des Landratsamts</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- ===== WHY IT WORKS ===== -->
-    <section class="bg-paper" id="warum">
-      <div class="wrap">
-        <span class="kicker">WARUM DAS FUNKTIONIERT</span>
-        <p class="trio" aria-label="Humor. Staunen. Mitmachen-wollen.">
-          <span class="hl hl--orange">HUMOR.</span>
-          <span class="hl hl--green">STAUNEN.</span>
-          <span class="hl hl--pink">MITMACHEN-WOLLEN.</span>
-        </p>
-        <div class="cols2">
+    <!-- ===== Action 2: Giants (full bleed) ===== -->
+    <section class="case" id="riesen">
+      <div class="media"><img src="img/riesen-ki-bild.jpg" alt="KI-Bild: Ein Mann im Shirt Ich denke gr&ouml;&szlig;er steht zwischen Spielern der MHP Riesen" loading="lazy"></div>
+      <div class="container case__content">
+        <p class="dk-sub"><strong>Aktion 02</strong> &middot; Riesen und Riesentiere</p>
+        <h2 class="dk-h dk-h--xl">WER GRO&szlig;ES VORHAT, KOMMT GRO&szlig; RAUS.</h2>
+      </div>
+    </section>
+
+    <section class="section" id="riesen-details">
+      <div class="container">
+        <div class="grid-2">
+          <figure class="compare reveal" data-compare>
+            <div class="media media--large">
+              <img src="img/riesen-aufsteller.jpg" alt="Lebensgro&szlig;er Pappaufsteller der MHP Riesen mit Platz f&uuml;r eine Person in der Mitte" loading="lazy">
+              <img src="img/riesen-ki-bild.jpg" alt="KI-Ergebnis: Person steht mitten im Team der MHP Riesen" loading="lazy">
+            </div>
+            <div class="compare__bar" role="group" aria-label="Ansicht MHP Riesen">
+              <button class="btn btn--black btn--small" type="button" aria-pressed="true" data-view="site">Aufsteller vor Ort</button>
+              <button class="btn btn--black btn--small" type="button" aria-pressed="false" data-view="ai">KI-Ergebnis</button>
+            </div>
+            <figcaption>
+              <h3 class="dk-h dk-h--s">ORT: SPIEL DER MHP RIESEN</h3>
+              <p>Eyecatcher: ein lebensgro&szlig;er Pappaufsteller der Mannschaft.</p>
+            </figcaption>
+          </figure>
+          <figure class="compare reveal" data-compare>
+            <div class="media media--large">
+              <img src="img/wilhelma-aufsteller.jpg" alt="Pappaufsteller Elefantenkuh mit Baby-Elefant vor dem Eingang der Wilhelma" loading="lazy">
+              <img src="img/wilhelma-ki-bild.jpg" alt="KI-Ergebnis: Person steht neben einer Elefantenkuh mit Baby-Elefant" loading="lazy">
+            </div>
+            <div class="compare__bar" role="group" aria-label="Ansicht Wilhelma">
+              <button class="btn btn--black btn--small" type="button" aria-pressed="true" data-view="site">Aufsteller vor Ort</button>
+              <button class="btn btn--black btn--small" type="button" aria-pressed="false" data-view="ai">KI-Ergebnis</button>
+            </div>
+            <figcaption>
+              <h3 class="dk-h dk-h--s">ORT: WILHELMA, STUTTGART</h3>
+              <p>Eyecatcher: Pappaufsteller einer Elefantenkuh mit Baby-Elefant.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div style="margin-top: var(--space-large)">
+          <h3 class="dk-h dk-h--l" style="max-width: 18ch">WER GRO&szlig;ES VORHAT, MUSS NICHT UNBEDINGT GRO&szlig; SEIN.</h3>
+          <ol class="steps">
+            <li class="reveal">Vor die Kamera stellen, neben die Riesen oder die Elefanten.</li>
+            <li class="reveal">E-Mail-Adresse eingeben.</li>
+            <li class="reveal">Die KI erstellt in Sekunden das fertige Bild oder Video und schickt es per Mail.</li>
+            <li class="reveal">Der Call to Action fordert zum Teilen auf Social Media auf.</li>
+          </ol>
+          <div class="box reveal">
+            <h3 class="dk-h dk-h--m" style="margin-bottom: 1rem">ERWEITERUNG VIDEO</h3>
+            <ul class="arrow-list">
+              <li>Teil einer Spielszene werden, inklusive getroffenem Dreipunktewurf.</li>
+              <li>Oder: spektakul&auml;re Bewegtbild-Variante der Mensch-Tier-Interaktion.</li>
+              <li>Aktionstag mit Ausdrucken der Fotos vor Ort und medialer Verl&auml;ngerung auf Social Media.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Why it works ===== -->
+    <section class="section bg-red" id="warum">
+      <div class="container">
+        <p class="dk-sub">Warum das funktioniert</p>
+        <p class="trio" aria-label="Humor. Staunen. Mitmachen-wollen."><span>HUMOR.</span><span>STAUNEN.</span><span class="y">MITMACHEN-WOLLEN.</span></p>
+        <div class="grid-2">
           <div class="reveal">
-            <h3>WIRKUNG</h3>
-            <p>Die Aktionen erm&ouml;glichen eine humorvolle Teilhabe, die das Thema erlebbar macht und nachhallen l&auml;sst. So entsteht authentische Reichweite.</p>
+            <h3 class="dk-h dk-h--m" style="margin-bottom: 1rem">WIRKUNG</h3>
+            <p class="lead">Die Aktionen erm&ouml;glichen eine humorvolle Teilhabe, die das Thema erlebbar macht und nachhallen l&auml;sst. So entsteht authentische Reichweite.</p>
           </div>
           <div class="reveal">
-            <h3>AUTHENTISCHE REICHWEITE SICHERN</h3>
-            <ul>
+            <h3 class="dk-h dk-h--m" style="margin-bottom: 1rem">AUTHENTISCHE REICHWEITE SICHERN</h3>
+            <ul class="arrow-list">
               <li>Die Aktionen werden medial begleitet.</li>
               <li>Wir fangen die Momente hautnah ein und sprechen mit den Teilnehmenden &uuml;ber ihr Erlebnis.</li>
               <li>Diese Momentaufnahmen nutzen wir als Push f&uuml;r die Kampagne und posten sie auf dem Kanal des Landratsamts.</li>
@@ -824,184 +568,156 @@
       </div>
     </section>
 
-    <!-- ===== AI PHOTO BOOTH ===== -->
-    <section class="bg-ink" id="booth">
-      <div class="wrap">
-        <span class="kicker">DIE TECHNIK DAHINTER</span>
-        <h2 class="display">KI FOTO-/<span class="hl hl--green">VIDEOBOOTH</span></h2>
-        <div class="cols3">
-          <div class="panel reveal">
-            <h3>HARDWARE</h3>
-            <p>Mit einer digitalen Stele (Verleih durch die Agentur) f&uuml;hren wir die gew&uuml;nschte Aktion vor Ort durch.</p>
-            <p>Eine eigenst&auml;ndige Durchf&uuml;hrung durch das Landratsamt ist m&ouml;glich.</p>
-          </div>
-          <div class="panel reveal">
-            <h3>SOFTWARE</h3>
-            <p>Je nach Aktion w&auml;hlen und prompten wir die KI f&uuml;r das richtige Motiv - zum Beispiel die MHP Riesen.</p>
-            <p>Einrichtung der Booth sowie E-Mail- oder Social-Media-Versand &uuml;bernimmt die Agentur.</p>
-          </div>
-          <div class="panel panel--accent reveal">
-            <h3>BUDGET</h3>
-            <p class="price">10.000 &euro;</p>
-            <p><strong>netto, Durchf&uuml;hrung einer Aktion.</strong></p>
-            <p>Exklusive medialer Begleitung - diese kann durch das Social-Media-Team des Landratsamts erfolgen.</p>
-          </div>
+    <!-- ===== AI booth ===== -->
+    <section class="section" id="booth">
+      <div class="container">
+        <div class="head">
+          <p class="dk-sub">Die Technik dahinter</p>
+          <h2 class="dk-h dk-h--xl">KI FOTO-/ VIDEOBOOTH</h2>
         </div>
-      </div>
-    </section>
-
-    <!-- ===== ACTION 3: WHEN I GROW UP ===== -->
-    <section class="bg-blue" id="wenn-ich-mal-gross">
-      <div class="wrap">
-        <div class="action__head">
-          <span class="bignum" aria-hidden="true">03</span>
-          <div>
-            <span class="kicker">AKTION 3 - BL&Uuml;HENDES BAROCK</span>
-            <h2 class="display">&bdquo;WENN ICH MAL <span class="hl hl--pink">GRO&szlig; BIN&hellip;&ldquo;</span></h2>
-          </div>
+        <div class="booth-grid">
+          <div class="media reveal"><img src="img/booth-ausdruck-stele.jpg" alt="Bildschirm der digitalen Stele mit zwei KI-Fotos" loading="lazy"></div>
+          <div class="media reveal"><img src="img/booth-stele.jpg" alt="Digitale Stele mit Kamera und Drucker" loading="lazy"></div>
+          <div class="media reveal"><img src="img/booth-ausdruck.jpg" alt="Ausgedrucktes KI-Foto in der Hand" loading="lazy"></div>
         </div>
-
-        <div class="split">
-          <ul class="facts">
-            <li class="reveal">
-              <span class="label">ORT</span>
-              <div><p>Bl&uuml;hendes Barock Ludwigsburg.</p></div>
-            </li>
-            <li class="reveal">
-              <span class="label">EYECATCHER</span>
-              <div><p>Eine XXL-Wand mit dem Spruch &bdquo;Wenn ich mal gro&szlig; bin&hellip;&ldquo; und Zetteln zum Ausf&uuml;llen f&uuml;r Kinder.</p></div>
-            </li>
-            <li class="reveal">
-              <span class="label">ALTERNATIV</span>
-              <div><p>Polaroid-Aktion: Fotos mit den Kids, die jede Familie als Erinnerung mitnimmt.</p></div>
-            </li>
-          </ul>
-
-          <!-- Interactive wish wall demo -->
-          <div class="wall">
-            <p class="wall__title">WENN ICH MAL GRO&szlig; BIN&hellip;</p>
-            <ul class="wall__notes" id="wall-notes" aria-live="polite" aria-label="Zettel an der Wand"></ul>
-            <form class="wall__form" id="wall-form">
-              <label for="wish">Selbst einen Zettel anheften:</label>
-              <input id="wish" name="wish" type="text" maxlength="40" placeholder="z. B. Tier&auml;rztin" autocomplete="off">
-              <button class="btn" type="submit">Anheften</button>
-            </form>
-            <p class="muted" style="margin: .75rem 0 0">Demo - es wird nichts gespeichert.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== PODCAST ===== -->
-    <section class="bg-ink" id="podcast">
-      <div class="wrap split">
-        <div class="reveal">
-          <span class="kicker">MEDIUM: PODCAST, DIGITAL</span>
-          <h2 class="display">PODCAST: <span class="hl hl--pink">WENN ICH MAL GRO&szlig; BIN</span></h2>
-          <p class="lead" style="margin-top: 1.5rem">Menschen aus dem Bereich Soziales erz&auml;hlen von ihrem Weg - von &bdquo;Wenn ich mal gro&szlig; bin&ldquo; bis heute.</p>
-          <p>Die Kampagnenidee l&auml;sst sich direkt in die Erz&auml;hlung integrieren. Verl&auml;ngerung in Out of Home: Bus-Plakate mit QR-Code zum Podcast.</p>
-        </div>
-        <div class="player reveal" id="player">
-          <div class="player__cover" aria-hidden="true">WENN ICH MAL GRO&szlig; BIN</div>
-          <div>
-            <p class="player__title">Folge 01 - Beispiel</p>
-            <p class="muted" style="margin:0">Ein Weg ins Soziale beim Landratsamt Ludwigsburg</p>
-            <div class="player__controls">
-              <button class="play" type="button" id="play" aria-pressed="false" aria-label="Abspielen (Demo, ohne Ton)">
-                <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"></path></svg>
-                <svg class="i-pause" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"></path></svg>
-              </button>
-              <div class="wave" id="wave" aria-hidden="true"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== OUT OF HOME ===== -->
-    <section class="bg-paper" id="ooh">
-      <div class="wrap split">
-        <div>
-          <span class="kicker">WEITERE MA&szlig;NAHMEN - OUT OF HOME (AWARENESS)</span>
-          <h2 class="display">SICHTBAR IN UND UM <span class="hl hl--green">LUDWIGSBURG.</span></h2>
-          <ul class="facts" style="margin-top: 2.5rem">
-            <li class="reveal">
-              <span class="label">ZIEL</span>
-              <div><p>Durch gezielte Plakatierung Sichtbarkeit schaffen - in und um Ludwigsburg.</p></div>
-            </li>
-            <li class="reveal">
-              <span class="label">MA&szlig;NAHMEN</span>
-              <div>
-                <p>Gebuchte Plakate im Landkreis mit den Motiven der Testimonials aus dem Bereich Soziales.</p>
-                <p>Mobile OOH an Kreisstra&szlig;en und auf Grundst&uuml;cken, die dem Landkreis geh&ouml;ren.</p>
+        <div class="grid-2" style="margin-top: var(--space-large)">
+          <ul class="accordion">
+            <li>
+              <button class="acc-trigger" type="button" aria-expanded="true" aria-controls="acc-hw" id="acc-hw-btn"><span class="acc-icon" aria-hidden="true"></span>HARDWARE</button>
+              <div class="acc-panel" id="acc-hw" role="region" aria-labelledby="acc-hw-btn">
+                <p>Mit einer digitalen Stele (Verleih durch die Agentur) f&uuml;hren wir die gew&uuml;nschte Aktion vor Ort durch. Eine eigenst&auml;ndige Durchf&uuml;hrung durch das Landratsamt ist m&ouml;glich.</p>
               </div>
             </li>
-            <li class="reveal">
-              <span class="label">BUDGET</span>
-              <div><p>Produktion ca. 5.000 &euro; &middot; Media ca. 10.000 &euro; &middot; Agenturleistung ca. 5.000 &euro;</p></div>
+            <li>
+              <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-sw" id="acc-sw-btn"><span class="acc-icon" aria-hidden="true"></span>SOFTWARE</button>
+              <div class="acc-panel" id="acc-sw" role="region" aria-labelledby="acc-sw-btn" hidden>
+                <p>Je nach Aktion w&auml;hlen und prompten wir die KI f&uuml;r das richtige Motiv, zum Beispiel die MHP Riesen. Einrichtung der Booth sowie E-Mail- oder Social-Media-Versand &uuml;bernimmt die Agentur.</p>
+              </div>
             </li>
           </ul>
-        </div>
-        <div class="poster-wrap reveal">
-          <div class="poster" role="img" aria-label="Plakatmotiv: Ich hab schon immer gewusst, der Junge sitzt mal im Jobcenter. Der hat halt Grosses vor. Landkreis Ludwigsburg, Grosses-vor.de">
-            <p class="poster__text">ICH HAB SCHON IMMER GEWUSST, DER JUNGE SITZT MAL IM JOBCENTER.<br><br><span class="hl hl--orange">DER HAT HALT</span><br><span class="hl hl--orange">GRO&szlig;ES VOR.</span></p>
-            <figure class="polaroid clip">
-              <div class="polaroid__img" style="--bg: var(--blue-deep)">FOTO</div>
-              <figcaption>Testimonial</figcaption>
-            </figure>
-            <div class="poster__foot">
-              <span>LANDKREIS<br>LUDWIGSBURG</span>
-              <span>&gt;&gt; GRO&szlig;ES-VOR.DE</span>
-            </div>
+          <div class="reveal">
+            <p class="dk-sub">Budget je Aktion</p>
+            <p class="price">10.000 &euro;</p>
+            <p><strong>Netto, Durchf&uuml;hrung einer Aktion.</strong> Exklusive medialer Begleitung, diese kann durch das Social-Media-Team des Landratsamts erfolgen.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== BUDGET OVERVIEW ===== -->
-    <section class="bg-blue" id="budget">
-      <div class="wrap">
-        <span class="kicker">BUDGET AUF EINEN BLICK</span>
-        <h2 class="display">WAS KOSTET <span class="hl hl--green">GRO&szlig;ES?</span></h2>
-        <div class="budget">
+    <!-- ===== Action 3: Baroque (full bleed) ===== -->
+    <section class="case" id="barock">
+      <div class="media"><img src="img/barock-wunschwand.jpg" alt="Familie an einer Wand mit der Aufschrift: Wenn ich mal gro&szlig; bin, davor das Bl&uuml;hende Barock" loading="lazy"></div>
+      <div class="container case__content">
+        <p class="dk-sub"><strong>Aktion 03</strong> &middot; Bl&uuml;hendes Barock Ludwigsburg</p>
+        <h2 class="dk-h dk-h--xl">&bdquo;WENN ICH MAL GRO&szlig; BIN&hellip;&ldquo;</h2>
+      </div>
+    </section>
+
+    <section class="section" id="barock-details">
+      <div class="container grid-2">
+        <ul class="facts">
+          <li class="reveal"><span class="label">ORT</span><p>Bl&uuml;hendes Barock Ludwigsburg.</p></li>
+          <li class="reveal"><span class="label">EYECATCHER</span><p>Eine XXL-Wand mit dem Spruch &bdquo;Wenn ich mal gro&szlig; bin&hellip;&ldquo; und Zetteln zum Ausf&uuml;llen f&uuml;r Kinder.</p></li>
+          <li class="reveal"><span class="label">ALTERNATIV</span><p>Polaroid-Aktion: Fotos mit den Kids, die jede Familie als Erinnerung mitnimmt.</p></li>
+        </ul>
+        <div class="wall reveal">
+          <p class="dk-h dk-h--m wall__title">WENN ICH MAL GRO&szlig; BIN&hellip;</p>
+          <ul class="wall__notes" id="wall-notes" aria-live="polite" aria-label="Zettel an der Wand"></ul>
+          <form class="wall__form" id="wall-form">
+            <label for="wish">Selbst einen Zettel anheften:</label>
+            <input id="wish" name="wish" type="text" maxlength="40" placeholder="z. B. Tier&auml;rztin" autocomplete="off">
+            <button class="btn" type="submit">Anheften</button>
+          </form>
+          <p class="muted" style="margin: .9rem 0 0">Demo, es wird nichts gespeichert.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Podcast ===== -->
+    <section class="section bg-red" id="podcast">
+      <div class="container grid-2">
+        <div class="reveal">
+          <p class="dk-sub">Medium: Podcast, digital</p>
+          <h2 class="dk-h dk-h--l" style="margin-bottom: var(--space-small)">PODCAST: WENN ICH MAL GRO&szlig; BIN</h2>
+          <p class="lead">Menschen aus dem Bereich Soziales erz&auml;hlen von ihrem Weg, von &bdquo;Wenn ich mal gro&szlig; bin&ldquo; bis heute.</p>
+          <ul class="arrow-list">
+            <li>Die Kampagnenidee l&auml;sst sich direkt in die Erz&auml;hlung integrieren.</li>
+            <li>Verl&auml;ngerung in Out of Home: Bus-Plakate mit QR-Code zum Podcast.</li>
+          </ul>
+        </div>
+        <figure class="reveal" style="margin:0">
+          <div class="media media--large" style="aspect-ratio: 16 / 9"><img src="img/podcast-big-plans.jpg" alt="Podcast-Player-Mockup: Big Plans, der Landkreispodcast Ludwigsburg" loading="lazy"></div>
+          <figcaption class="caption">Mockup mit Arbeitstitel &bdquo;Big Plans - der Landkreispodcast Ludwigsburg&ldquo;.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Out of home ===== -->
+    <section class="section" id="ooh">
+      <div class="container">
+        <div class="head">
+          <p class="dk-sub"><strong>Weitere Ma&szlig;nahmen</strong> &middot; Out of Home (Awareness)</p>
+          <h2 class="dk-h dk-h--xl">SICHTBAR IN UND UM LUDWIGSBURG.</h2>
+        </div>
+        <div class="grid-2 grid-2--wide">
+          <figure class="reveal" style="margin:0">
+            <div class="media media--large" style="aspect-ratio: 16 / 9"><img src="img/plakat-jobcenter.jpg" alt="Plakatmotiv: Ich hab schon immer gewusst, der Junge sitzt mal im Jobcenter. Der hat halt Gro&szlig;es vor." loading="lazy"></div>
+            <figcaption class="caption">Plakatmotiv mit Testimonial-Spruch und Absender Landkreis Ludwigsburg.</figcaption>
+          </figure>
+          <ul class="facts">
+            <li class="reveal"><span class="label">ZIEL</span><p>Durch gezielte Plakatierung Sichtbarkeit schaffen, in und um Ludwigsburg.</p></li>
+            <li class="reveal"><span class="label">MA&szlig;NAHMEN</span><p>Gebuchte Plakate im Landkreis mit den Motiven der Testimonials aus dem Bereich Soziales.</p><p>Mobile OOH an Kreisstra&szlig;en und auf Grundst&uuml;cken, die dem Landkreis geh&ouml;ren.</p></li>
+          </ul>
+        </div>
+
+        <div style="margin-top: var(--space-large)">
+          <h3 class="dk-h dk-h--m" style="margin-bottom: var(--space-small)">LOOK &amp; FEEL</h3>
+          <div class="slider" id="slider" tabindex="0" aria-label="Look and Feel Galerie, horizontal scrollbar">
+            <figure><div class="media"><img src="img/ooh-litfass.jpg" alt="Plakat an einer Litfa&szlig;s&auml;ule: Landkreis Ludwigsburg - denn ich hab Gro&szlig;es vor." loading="lazy"></div><figcaption class="caption">Litfa&szlig;s&auml;ule</figcaption></figure>
+            <figure><div class="media"><img src="img/ooh-haltestelle-orange.jpg" alt="City-Light-Plakat an einer Haltestelle mit orangefarbener Markierung" loading="lazy"></div><figcaption class="caption">City-Light an der Haltestelle</figcaption></figure>
+            <figure><div class="media"><img src="img/ooh-haltestelle-pink.jpg" alt="City-Light-Plakat mit pinker Markierung" loading="lazy"></div><figcaption class="caption">City-Light, Variante Pink</figcaption></figure>
+            <figure><div class="media"><img src="img/ooh-brett.jpg" alt="Aushang am Schwarzen Brett: Warum in die Ferne schweifen, wenn das Gro&szlig;e so nah liegt?" loading="lazy"></div><figcaption class="caption">Aushang am Schwarzen Brett</figcaption></figure>
+            <figure><div class="media"><img src="img/riesenbank.jpg" alt="Riesenbank mit Kampagnenclaim" loading="lazy"></div><figcaption class="caption">Riesenbank im Landkreis</figcaption></figure>
+          </div>
+          <div class="slider-nav">
+            <button class="round round--prev" type="button" id="slide-prev" aria-label="Vorheriges Bild"></button>
+            <button class="round" type="button" id="slide-next" aria-label="N&auml;chstes Bild"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Budget ===== -->
+    <section class="section divider" id="budget">
+      <div class="container">
+        <div class="head">
+          <p class="dk-sub">Budget auf einen Blick</p>
+          <h2 class="dk-h dk-h--xl">WAS KOSTET <span class="accent">GRO&szlig;ES?</span></h2>
+        </div>
+        <div class="grid-2">
           <table class="btable reveal">
             <caption>Werte laut Ideenskizze</caption>
+            <thead><tr><th scope="col">Position</th><th scope="col" style="text-align:right">Netto</th></tr></thead>
             <tbody>
-              <tr>
-                <th scope="row">KI-Foto-/Videobooth<small>je Aktion, netto, exkl. medialer Begleitung</small></th>
-                <td>10.000 &euro;</td>
-              </tr>
-              <tr>
-                <th scope="row">Out of Home gesamt<small>Plakate und Mobile OOH</small></th>
-                <td>ca. 20.000 &euro;</td>
-              </tr>
-              <tr class="sub">
-                <th scope="row">davon Produktion</th>
-                <td>ca. 5.000 &euro;</td>
-              </tr>
-              <tr class="sub">
-                <th scope="row">davon Media</th>
-                <td>ca. 10.000 &euro;</td>
-              </tr>
-              <tr class="sub">
-                <th scope="row">davon Agenturleistung</th>
-                <td>ca. 5.000 &euro;</td>
-              </tr>
+              <tr><th scope="row">KI-Foto-/Videobooth<small>je Aktion, exkl. medialer Begleitung</small></th><td>10.000 &euro;</td></tr>
+              <tr><th scope="row">Out of Home gesamt<small>Plakate und Mobile OOH</small></th><td>ca. 20.000 &euro;</td></tr>
+              <tr class="sub"><th scope="row">davon Produktion</th><td>ca. 5.000 &euro;</td></tr>
+              <tr class="sub"><th scope="row">davon Media</th><td>ca. 10.000 &euro;</td></tr>
+              <tr class="sub"><th scope="row">davon Agenturleistung</th><td>ca. 5.000 &euro;</td></tr>
             </tbody>
           </table>
-
           <div class="calc reveal">
-            <h3>RECHENBEISPIEL</h3>
+            <h3 class="dk-h dk-h--m" style="margin-bottom: 1.25rem">RECHENBEISPIEL</h3>
             <fieldset>
               <legend>Wie viele Booth-Aktionen?</legend>
               <div class="seg">
-                <button type="button" data-n="0" aria-pressed="false">0</button>
-                <button type="button" data-n="1" aria-pressed="true">1</button>
-                <button type="button" data-n="2" aria-pressed="false">2</button>
-                <button type="button" data-n="3" aria-pressed="false">3</button>
+                <button class="btn btn--black btn--small" type="button" data-n="0" aria-pressed="false">0</button>
+                <button class="btn btn--black btn--small" type="button" data-n="1" aria-pressed="true">1</button>
+                <button class="btn btn--black btn--small" type="button" data-n="2" aria-pressed="false">2</button>
+                <button class="btn btn--black btn--small" type="button" data-n="3" aria-pressed="false">3</button>
               </div>
             </fieldset>
-            <label class="check"><input type="checkbox" id="ooh-check" checked> Out of Home dazunehmen</label>
+            <label class="check"><input type="checkbox" id="ooh-check" checked> <span>Out of Home dazunehmen</span></label>
             <p class="total" id="total" aria-live="polite">ca. 30.000 &euro;</p>
             <p class="muted" id="total-note" style="margin:0">1 Booth-Aktion + Out of Home, exkl. medialer Begleitung</p>
           </div>
@@ -1009,26 +725,29 @@
       </div>
     </section>
 
-    <!-- ===== NEXT MEETING ===== -->
-    <section class="bg-ink" id="gespraech">
-      <div class="wrap">
-        <span class="kicker">F&Uuml;R UNSER N&Auml;CHSTES GESPR&Auml;CH</span>
-        <h2 class="display">WAS WIR <span class="hl hl--green">GEMEINSAM KL&Auml;REN.</span></h2>
+    <!-- ===== Next meeting ===== -->
+    <section class="section bg-red" id="gespraech">
+      <div class="container">
+        <p class="dk-sub">F&uuml;r unser n&auml;chstes Gespr&auml;ch</p>
+        <h2 class="dk-h dk-h--xl">WAS WIR GEMEINSAM KL&Auml;REN.</h2>
         <ol class="agenda">
-          <li class="reveal"><div><h3>WELCHE AKTION ZUERST?</h3><p>Gro&szlig;es Kino, Riesen &amp; Riesentiere oder &bdquo;Wenn ich mal gro&szlig; bin&hellip;&ldquo; - womit starten wir?</p></div></li>
-          <li class="reveal"><div><h3>ORTE UND PARTNER</h3><p>Welche Partner sprechen wir an: Kinos, MHP Riesen, Wilhelma, Bl&uuml;hendes Barock?</p></div></li>
-          <li class="reveal"><div><h3>MEDIALE BEGLEITUNG</h3><p>&Uuml;bernimmt das Social-Media-Team des Landratsamts die Begleitung vor Ort - oder unterst&uuml;tzen wir?</p></div></li>
-          <li class="reveal"><div><h3>TESTIMONIALS</h3><p>Wer aus dem Bereich Soziales erz&auml;hlt seine Geschichte auf Plakaten und im Podcast?</p></div></li>
-          <li class="reveal"><div><h3>ZEITPLAN UND BUDGETRAHMEN</h3><p>Welche Aktionen passen in welchen Zeitraum und in welches Budget?</p></div></li>
+          <li class="reveal"><div><h3 class="dk-h dk-h--s">WELCHE AKTION ZUERST?</h3><p>Gro&szlig;es Kino, Riesen und Riesentiere oder &bdquo;Wenn ich mal gro&szlig; bin&hellip;&ldquo;: Womit starten wir?</p></div></li>
+          <li class="reveal"><div><h3 class="dk-h dk-h--s">ORTE UND PARTNER</h3><p>Welche Partner sprechen wir an: Kinos, MHP Riesen, Wilhelma, Bl&uuml;hendes Barock?</p></div></li>
+          <li class="reveal"><div><h3 class="dk-h dk-h--s">MEDIALE BEGLEITUNG</h3><p>&Uuml;bernimmt das Social-Media-Team des Landratsamts die Begleitung vor Ort, oder unterst&uuml;tzen wir?</p></div></li>
+          <li class="reveal"><div><h3 class="dk-h dk-h--s">TESTIMONIALS</h3><p>Wer aus dem Bereich Soziales erz&auml;hlt seine Geschichte auf Plakaten und im Podcast?</p></div></li>
+          <li class="reveal"><div><h3 class="dk-h dk-h--s">ZEITPLAN UND BUDGETRAHMEN</h3><p>Welche Aktionen passen in welchen Zeitraum und in welches Budget?</p></div></li>
         </ol>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <span><strong>DIE KAVALLERIE</strong> &times; Landratsamt Ludwigsburg, Dezernat 4</span>
-      <span>Ideenskizze R02 - Gespr&auml;chsgrundlage, Inhalte nicht final.</span>
+  <footer class="dk-footer bg-black">
+    <div class="container">
+      <p class="dk-footer__logo">DIE KAVALLERIE<span class="accent">.</span></p>
+      <div class="dk-footer__row">
+        <span>Landratsamt Ludwigsburg &middot; Arbeitgebermarke &middot; Hero-Aktionen Dezernat 4</span>
+        <span>Ideenskizze R02 - Gespr&auml;chsgrundlage, Inhalte nicht final. &copy; Die Kavallerie</span>
+      </div>
     </div>
   </footer>
 
@@ -1036,140 +755,154 @@
     (function () {
       'use strict';
 
-      /* Reveal elements on scroll */
+      /* Mark media wrappers when an image or video file is missing */
+      function markMissing(el) {
+        var wrap = el.closest('.media');
+        if (wrap) { wrap.classList.add('is-missing'); }
+      }
+      document.querySelectorAll('.media img').forEach(function (img) {
+        img.addEventListener('error', function () { markMissing(img); });
+        if (img.complete && img.naturalWidth === 0) { markMissing(img); }
+      });
+      document.querySelectorAll('.media video').forEach(function (video) {
+        video.addEventListener('error', function () { markMissing(video); }, true);
+        var source = video.querySelector('source');
+        if (source) { source.addEventListener('error', function () { markMissing(video); }); }
+      });
+
+      /* Header turns solid after scrolling past the top */
+      var header = document.getElementById('header');
+      function onScroll() { header.classList.toggle('scrolled', window.scrollY > 40); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      /* Mobile overlay navigation */
+      var burger = document.getElementById('burger');
+      var overlay = document.getElementById('overlay');
+      function setNav(open) {
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        burger.setAttribute('aria-label', open ? 'Kapitel\u00fcbersicht schlie\u00dfen' : 'Kapitel\u00fcbersicht \u00f6ffnen');
+        overlay.classList.toggle('open', open);
+        document.body.classList.toggle('nav-open', open);
+      }
+      burger.addEventListener('click', function () { setNav(burger.getAttribute('aria-expanded') !== 'true'); });
+      overlay.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setNav(false); } });
+
+      /* Reveal on scroll */
       var revealEls = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              io.unobserve(entry.target);
-            }
+            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
           });
-        }, { threshold: 0.15 });
+        }, { threshold: 0.12 });
         revealEls.forEach(function (el) { io.observe(el); });
+
+        /* Highlight active chapter in the desktop nav */
+        var links = document.querySelectorAll('.dk-nav a');
+        var map = [];
+        links.forEach(function (link) {
+          var t = document.querySelector(link.getAttribute('href'));
+          if (t) { map.push({ link: link, el: t }); }
+        });
+        var navIo = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) { return; }
+            map.forEach(function (m) {
+              if (m.el === entry.target) { m.link.setAttribute('aria-current', 'true'); } else { m.link.removeAttribute('aria-current'); }
+            });
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        map.forEach(function (m) { navIo.observe(m.el); });
       } else {
         revealEls.forEach(function (el) { el.classList.add('is-visible'); });
       }
 
-      /* Highlight active chapter in the nav */
-      var navLinks = document.querySelectorAll('.nav a');
-      var chapters = [];
-      navLinks.forEach(function (link) {
-        var target = document.querySelector(link.getAttribute('href'));
-        if (target) { chapters.push({ link: link, el: target }); }
-      });
-      if ('IntersectionObserver' in window) {
-        var navIo = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) { return; }
-            chapters.forEach(function (c) {
-              if (c.el === entry.target) {
-                c.link.setAttribute('aria-current', 'true');
-              } else {
-                c.link.removeAttribute('aria-current');
-              }
-            });
+      /* Compare toggle: on site cutout vs AI result */
+      document.querySelectorAll('[data-compare]').forEach(function (card) {
+        var btns = card.querySelectorAll('[data-view]');
+        btns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var ai = btn.getAttribute('data-view') === 'ai';
+            card.classList.toggle('show-ai', ai);
+            btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
           });
-        }, { rootMargin: '-45% 0px -50% 0px' });
-        chapters.forEach(function (c) { navIo.observe(c.el); });
-      }
-
-      /* Popcorn upgrade demo */
-      var popcorn = document.getElementById('popcorn');
-      var popBtn = document.getElementById('popcorn-btn');
-      var popLabel = document.getElementById('popcorn-label');
-      var popClaim = document.getElementById('popcorn-claim');
-      if (popcorn && popBtn) {
-        popBtn.addEventListener('click', function () {
-          var large = popcorn.classList.toggle('is-large');
-          popLabel.textContent = large ? 'GRO\u00dfES' : 'MITTEL';
-          popClaim.textContent = large ? 'Upgrade! Mit dir haben wir Gr\u00f6\u00dferes vor.' : 'Einmal mittel, bitte.';
-          popBtn.textContent = large ? 'Nochmal bestellen' : 'Mittel bestellen';
         });
-      }
+      });
 
-      /* Wish wall demo (in memory only) */
+      /* Accordion */
+      document.querySelectorAll('.acc-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var open = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+          document.getElementById(btn.getAttribute('aria-controls')).hidden = open;
+        });
+      });
+
+      /* Wish wall demo, in memory only */
       var wall = document.getElementById('wall-notes');
       var wallForm = document.getElementById('wall-form');
-      var noteColors = ['#fff27a', '#2fe39a', '#f9a8d8', '#ffb98a', '#e6eefb'];
-      var noteCount = 0;
+      var colors = ['#ffff00', '#ff003c', '#f2f4f7', '#ffff00', '#1d1d1d'];
+      var count = 0;
       function addNote(text, atStart) {
-        var note = document.createElement('li');
-        note.className = 'sticky';
-        note.style.setProperty('--c', noteColors[noteCount % noteColors.length]);
-        note.style.setProperty('--r', ((noteCount * 37) % 9 - 4) + 'deg');
-        note.textContent = text;
-        noteCount++;
-        if (atStart && wall.firstChild) {
-          wall.insertBefore(note, wall.firstChild);
-        } else {
-          wall.appendChild(note);
-        }
-        var notes = wall.querySelectorAll('.sticky');
+        var li = document.createElement('li');
+        var c = colors[count % colors.length];
+        li.className = 'note' + ((c === '#ff003c' || c === '#1d1d1d') ? ' note--red' : '');
+        li.style.setProperty('--c', c);
+        li.style.setProperty('--r', ((count * 37) % 7 - 3) + 'deg');
+        li.textContent = text;
+        count++;
+        if (atStart && wall.firstChild) { wall.insertBefore(li, wall.firstChild); } else { wall.appendChild(li); }
+        var notes = wall.querySelectorAll('.note');
         if (notes.length > 12) { wall.removeChild(notes[notes.length - 1]); }
       }
       if (wall && wallForm) {
-        ['Feuerwehrfrau', 'Tierpfleger in der Wilhelma', 'Basketball-Profi', 'Erzieherin', 'Jemand, der anderen hilft'].forEach(function (s) {
-          addNote(s, false);
-        });
-        wallForm.addEventListener('submit', function (ev) {
-          ev.preventDefault();
+        ['Feuerwehrfrau', 'Tierpfleger', 'Basketball-Profi', 'Erzieherin', 'Jemand, der hilft'].forEach(function (s) { addNote(s, false); });
+        wallForm.addEventListener('submit', function (e) {
+          e.preventDefault();
           var input = document.getElementById('wish');
-          var value = input.value.trim();
-          if (!value) { input.focus(); return; }
-          addNote(value, true);
+          var v = input.value.trim();
+          if (!v) { input.focus(); return; }
+          addNote(v, true);
           input.value = '';
           input.focus();
         });
       }
 
-      /* Podcast player demo (visual only, no audio) */
-      var wave = document.getElementById('wave');
-      if (wave) {
-        for (var i = 0; i < 44; i++) {
-          var bar = document.createElement('span');
-          var h = 20 + Math.round(Math.abs(Math.sin(i * 0.7)) * 60) + (i % 5) * 4;
-          bar.style.setProperty('--h', h + '%');
-          bar.style.setProperty('--d', ((i % 8) * -0.12) + 's');
-          wave.appendChild(bar);
-        }
+      /* Look and feel slider buttons */
+      var slider = document.getElementById('slider');
+      function slide(dir) {
+        var item = slider.querySelector('figure');
+        var step = item ? item.getBoundingClientRect().width + 25 : 400;
+        slider.scrollBy({ left: dir * step, behavior: 'smooth' });
       }
-      var playBtn = document.getElementById('play');
-      var player = document.getElementById('player');
-      if (playBtn && player) {
-        playBtn.addEventListener('click', function () {
-          var on = player.classList.toggle('is-playing');
-          playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-          playBtn.setAttribute('aria-label', on ? 'Pause (Demo, ohne Ton)' : 'Abspielen (Demo, ohne Ton)');
-        });
-      }
+      document.getElementById('slide-prev').addEventListener('click', function () { slide(-1); });
+      document.getElementById('slide-next').addEventListener('click', function () { slide(1); });
 
       /* Budget calculator */
-      var segBtns = document.querySelectorAll('.seg button');
+      var segBtns = document.querySelectorAll('.seg [data-n]');
       var oohCheck = document.getElementById('ooh-check');
       var totalEl = document.getElementById('total');
       var totalNote = document.getElementById('total-note');
-      var boothCount = 1;
-      function formatEuro(n) { return n.toLocaleString('de-DE') + ' \u20ac'; }
-      function updateTotal() {
-        var sum = boothCount * 10000 + (oohCheck.checked ? 20000 : 0);
-        totalEl.textContent = 'ca. ' + formatEuro(sum);
-        var parts = boothCount + (boothCount === 1 ? ' Booth-Aktion' : ' Booth-Aktionen');
-        if (oohCheck.checked) { parts = parts + ' + Out of Home'; }
-        totalNote.textContent = parts + ', exkl. medialer Begleitung';
+      var booths = 1;
+      function euro(n) { return n.toLocaleString('de-DE') + ' \u20ac'; }
+      function update() {
+        var sum = booths * 10000 + (oohCheck.checked ? 20000 : 0);
+        totalEl.textContent = 'ca. ' + euro(sum);
+        var txt = booths + (booths === 1 ? ' Booth-Aktion' : ' Booth-Aktionen');
+        if (oohCheck.checked) { txt = txt + ' + Out of Home'; }
+        totalNote.textContent = txt + ', exkl. medialer Begleitung';
       }
-      if (oohCheck && totalEl) {
-        segBtns.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            boothCount = parseInt(btn.getAttribute('data-n'), 10);
-            segBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-            updateTotal();
-          });
+      segBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          booths = parseInt(btn.getAttribute('data-n'), 10);
+          segBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          update();
         });
-        oohCheck.addEventListener('change', updateTotal);
-        updateTotal();
-      }
+      });
+      oohCheck.addEventListener('change', update);
+      update();
     })();
   </script>
 </body>
