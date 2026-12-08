@@ -1,753 +1,1331 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Gro&szlig;es vor - Hero-Aktionen Dezernat 4 | Landratsamt Ludwigsburg &times; Die Kavallerie</title>
-  <meta name="description" content="Ideenskizze: Hero-Aktionen f&uuml;r die sozialen Berufe im Landratsamt Ludwigsburg.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Hero-Aktionen Dezernat 4 - Landratsamt Ludwigsburg - Die Kavallerie</title>
   <script>document.documentElement.className += ' js';</script>
-  <!-- Fallback display font if the licensed DK fonts cannot be loaded -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
   <style>
-    /* ===== DK fonts from the shared design system ===== */
+
+    /* =============================================
+       FONTS
+    ============================================= */
     @font-face {
-      font-family: "PP Formula Condensed";
-      src: url("../dk-designsystem/assets/fonts/DK_PPFormula_93_Black.woff2") format("woff2"),
-           url("../dk-designsystem/assets/fonts/DK_PPFormula_93_Black.woff") format("woff");
-      font-weight: 900; font-style: normal; font-display: swap;
+      font-family: 'Helvetica Now Display';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('../dk-designsystem/assets/fonts/HelveticaNowDisplay-Regular.woff2') format('woff2'),
+           url('../dk-designsystem/assets/fonts/HelveticaNowDisplay-Regular.woff') format('woff');
     }
     @font-face {
-      font-family: "Helvetica Now Display";
-      src: url("../dk-designsystem/assets/fonts/HelveticaNowDisplay-Regular.woff2") format("woff2"),
-           url("../dk-designsystem/assets/fonts/HelveticaNowDisplay-Regular.woff") format("woff");
-      font-weight: 400; font-style: normal; font-display: swap;
+      font-family: 'Helvetica Now Display';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url('../dk-designsystem/assets/fonts/DK_HelveticaNow_Text_75_Bold.otf') format('opentype');
     }
     @font-face {
-      font-family: "Helvetica Now Display";
-      src: url("../dk-designsystem/assets/fonts/DK_HelveticaNow_Text_75_Bold.otf") format("opentype");
-      font-weight: 700; font-style: normal; font-display: swap;
-    }
-    @font-face {
-      font-family: "Manic";
-      src: url("../dk-designsystem/assets/fonts/DK_Manic-Regular.woff2") format("woff2"),
-           url("../dk-designsystem/assets/fonts/DK_Manic-Regular.woff") format("woff");
-      font-weight: 400; font-style: normal; font-display: swap;
+      font-family: 'PP Formula Condensed';
+      font-style: normal;
+      font-weight: 900;
+      font-display: swap;
+      src: url('../dk-designsystem/assets/fonts/DK_PPFormula_93_Black.woff2') format('woff2'),
+           url('../dk-designsystem/assets/fonts/DK_PPFormula_93_Black.woff') format('woff');
     }
 
-    /* ===== DK tokens ===== */
+    /* =============================================
+       TOKENS
+    ============================================= */
     :root {
-      --color-red: #ff003c;
-      --color-black: #1d1d1d;
-      --color-grey-light: #f2f4f7;
-      --color-white: #ffffff;
-      --color-yellow: #ffff00;
-      --font-headline: "PP Formula Condensed", "Anton", "Arial Narrow", sans-serif;
-      --font-base: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-      --font-manic: "Manic", "Comic Sans MS", cursive;
-      --space-small: 25px;
-      --space-medium: 35px;
-      --space-large: 45px;
-      --space-xlarge: 90px;
-      --size-header: 80px;
-      --radius: 19px;
-      --radius-large: 35px;
-      --radius-button: 59px;
-      --container: 1320px;
-      --container-padding: 24px;
-      --arrow-red: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17.799 17.799'%3E%3Cpath d='M2.36,12.563l10.226.022L12.563,2.36h-1.91l.067,7.057L1.326,0,0,1.326,9.417,10.72,2.36,10.653Z' transform='translate(0 8.899) rotate(-45)' fill='%23ff003c'/%3E%3C/svg%3E");
-      --arrow-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17.799 17.799'%3E%3Cpath d='M2.36,12.563l10.226.022L12.563,2.36h-1.91l.067,7.057L1.326,0,0,1.326,9.417,10.72,2.36,10.653Z' transform='translate(0 8.899) rotate(-45)' fill='%23fff'/%3E%3C/svg%3E");
-      --arrow-black: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17.799 17.799'%3E%3Cpath d='M2.36,12.563l10.226.022L12.563,2.36h-1.91l.067,7.057L1.326,0,0,1.326,9.417,10.72,2.36,10.653Z' transform='translate(0 8.899) rotate(-45)' fill='%231d1d1d'/%3E%3C/svg%3E");
-    }
-    @media (min-width: 1200px) {
-      :root { --space-small: 50px; --space-medium: 75px; --space-large: 90px; --space-xlarge: 180px; }
+      --color-white:      #FFFFFF;
+      --color-black:      #1D1D1D;
+      --color-grey-light: #F2F4F7;
+      --color-grey-mid:   #E0E3E9;
+      --color-red:        #FF003C;
+
+      --font-headline: 'PP Formula Condensed', 'Arial Narrow', Arial, sans-serif;
+      --font-base:     'Helvetica Now Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+      --space-xs:  16px;
+      --space-s:   24px;
+      --space-m:   40px;
+      --space-l:   64px;
+      --space-xl:  96px;
+      --space-2xl: 160px;
+
+      --container-max: 1280px;
+      --container-pad: 24px;
+      --header-h:      72px;
+
+      --radius-pill: 59px;
     }
 
-    /* ===== Base ===== */
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: var(--size-header); }
+    @media (min-width: 768px) {
+      :root {
+        --container-pad: 48px;
+        --space-xl:  120px;
+        --space-2xl: 200px;
+      }
+    }
+
+    /* =============================================
+       RESET
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
     body {
-      margin: 0;
       background: var(--color-grey-light);
       color: var(--color-black);
       font-family: var(--font-base);
       font-size: 18px;
-      line-height: 1.55;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
+    a { color: inherit; text-decoration: none; }
     img, video { display: block; max-width: 100%; }
-    p { margin: 0 0 1em; }
-    a { color: inherit; text-decoration: underline; }
-    a:hover { text-decoration: none; }
-    .container { width: 100%; max-width: calc(var(--container) + 2 * var(--container-padding)); margin: 0 auto; padding: 0 var(--container-padding); }
-    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 200; padding: .7rem 1.2rem; background: var(--color-red); color: var(--color-white); border-radius: var(--radius-button); }
-    .skip-link:focus { top: 1rem; }
-    :focus-visible { outline: 3px solid var(--color-red); outline-offset: 3px; }
-    .bg-red :focus-visible, .case :focus-visible { outline-color: var(--color-white); }
-
-    /* ===== Sections ===== */
-    .section { padding: var(--space-xlarge) 0; }
-    .bg-red { background: var(--color-red); color: var(--color-white); }
-    .bg-black { background: var(--color-black); color: var(--color-white); }
-    .divider { border-top: 1px solid rgba(29, 29, 29, .2); }
-
-    /* ===== Typography ===== */
-    .dk-h {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-weight: 900;
-      line-height: .9;
-      letter-spacing: 0;
-    }
-    .dk-h--hero { font-size: clamp(4.4rem, 15vw, 13rem); line-height: .82; }
-    .dk-h--xl { font-size: clamp(3.2rem, 9vw, 8rem); line-height: .86; }
-    .dk-h--l { font-size: clamp(2.6rem, 6vw, 5.4rem); }
-    .dk-h--m { font-size: clamp(2rem, 3.6vw, 3.2rem); line-height: .95; }
-    .dk-h--s { font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1; }
-    .dk-sub { margin: 0 0 1.1rem; font-size: clamp(1.1rem, 1.6vw, 1.45rem); line-height: 1.286; }
-    .dk-sub strong { font-weight: 700; }
-    .lead { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.4; max-width: 46ch; }
-    .accent { color: var(--color-red); }
-    .manic { font-family: var(--font-manic); font-weight: 400; color: var(--color-red); }
-    .muted { opacity: .65; font-size: .95rem; }
-
-    /* ===== Button (pill with arrow) ===== */
-    .btn {
-      display: inline-flex; align-items: center; gap: 12px;
-      padding: 20px 46px 20px 30px;
-      font-family: var(--font-base); font-size: 1.05rem; font-weight: 700; line-height: 1.05;
-      text-decoration: none; cursor: pointer;
-      border: 2px solid var(--color-red); border-radius: var(--radius-button);
-      background: transparent; color: var(--color-red);
-      transition: background-color .2s ease, color .2s ease;
-    }
-    .btn::after { content: ""; width: 17px; height: 17px; flex: none; background: var(--arrow-red) center / contain no-repeat; }
-    .btn:hover { background: var(--color-red); color: var(--color-white); text-decoration: none; }
-    .btn:hover::after { background-image: var(--arrow-white); }
-    .btn--black { border-color: var(--color-black); color: var(--color-black); }
-    .btn--black::after { background-image: var(--arrow-black); }
-    .btn--black:hover { background: var(--color-black); }
-    .btn--white { border-color: var(--color-white); color: var(--color-white); }
-    .btn--white::after { background-image: var(--arrow-white); }
-    .btn--white:hover { background: var(--color-white); color: var(--color-red); }
-    .btn--white:hover::after { background-image: var(--arrow-red); }
-    .btn--small { padding: 12px 22px; font-size: .95rem; }
-    .btn--small::after { display: none; }
-    .btn[aria-pressed="true"] { background: var(--color-black); border-color: var(--color-black); color: var(--color-white); }
-
-    /* ===== Header ===== */
-    .dk-header {
-      position: fixed; inset: 0 0 auto 0; z-index: 100;
-      height: var(--size-header);
-      color: var(--color-white);
-      transition: background-color .25s ease, color .25s ease;
-    }
-    .dk-header.scrolled { background: var(--color-grey-light); color: var(--color-black); }
-    .dk-header__inner { height: 100%; display: flex; align-items: center; gap: 2rem; max-width: calc(1760px + 2 * var(--container-padding)); margin: 0 auto; padding: 0 var(--container-padding); }
-    .dk-logo { font-family: var(--font-headline); font-weight: 900; font-size: 2rem; line-height: 1; text-decoration: none; white-space: nowrap; }
-    .dk-logo span { color: var(--color-red); }
-    .dk-nav { margin-left: auto; }
-    .dk-nav ul { display: flex; gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
-    .dk-nav a { font-size: .95rem; font-weight: 700; text-decoration: none; white-space: nowrap; padding: .3rem 0; border-bottom: 2px solid transparent; }
-    .dk-nav a:hover, .dk-nav a[aria-current="true"] { border-bottom-color: var(--color-red); }
-    .dk-burger { display: none; margin-left: auto; width: 48px; height: 48px; padding: 12px; background: transparent; border: 0; color: inherit; cursor: pointer; }
-    .dk-burger span { display: block; height: 3px; margin: 5px 0; background: currentColor; transition: transform .25s ease, opacity .25s ease; }
-    .dk-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-    .dk-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-    .dk-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-    .dk-overlay {
-      position: fixed; inset: 0; z-index: 90;
-      display: flex; flex-direction: column; justify-content: center;
-      padding: calc(var(--size-header) + 1rem) var(--container-padding) 2rem;
+    button { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--color-red); outline-offset: 3px; }
+    .section--red :focus-visible { outline-color: var(--color-white); }
+    .skip-link {
+      position: absolute; left: var(--container-pad); top: -80px; z-index: 300;
+      padding: 10px 20px; border-radius: var(--radius-pill);
       background: var(--color-red); color: var(--color-white);
-      visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility .25s;
+      font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
     }
-    .dk-overlay.open { visibility: visible; opacity: 1; }
-    .dk-overlay ul { margin: 0; padding: 0; list-style: none; }
-    .dk-overlay a { display: block; font-family: var(--font-headline); font-weight: 900; font-size: clamp(2.4rem, 9vw, 4rem); line-height: 1.05; text-decoration: none; }
-    .dk-overlay a:hover { color: var(--color-black); }
-    body.nav-open .dk-header { color: var(--color-white); background: transparent; }
-    @media (max-width: 1180px) {
-      .dk-nav { display: none; }
-      .dk-burger { display: block; }
+    .skip-link:focus { top: 16px; }
+
+    /* =============================================
+       HEADER
+    ============================================= */
+    .header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--header-h);
+      background: var(--color-grey-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-m);
+      padding: 0 var(--container-pad);
+      z-index: 200;
+    }
+    .header-logo {
+      font-family: var(--font-headline);
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: var(--color-red);
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .header-tag {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--color-black);
+      opacity: 0.4;
+      white-space: nowrap;
+    }
+    .header-nav { display: none; }
+    .header-nav ul { list-style: none; display: flex; gap: 22px; }
+    .header-nav a {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.4;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .header-nav a:hover { opacity: 1; }
+    .header-nav a[aria-current="true"] { opacity: 1; color: var(--color-red); }
+    @media (min-width: 1100px) {
+      .header-nav { display: block; }
+      .header-tag { display: none; }
     }
 
-    /* ===== Media wrapper with missing image state ===== */
-    .media { position: relative; overflow: hidden; border-radius: var(--radius); background: #dfe3ea; }
-    .media img, .media video { width: 100%; height: 100%; object-fit: cover; }
+    /* =============================================
+       LAYOUT HELPERS
+    ============================================= */
+    main { margin-top: var(--header-h); }
+
+    .wrap {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-pad);
+    }
+
+    .section { padding: var(--space-xl) 0; }
+
+    .section--light  { background: var(--color-grey-light); }
+    .section--white  { background: var(--color-white); }
+    .section--dark   { background: var(--color-black); color: var(--color-white); }
+    .section--red    { background: var(--color-red);   color: var(--color-white); }
+
+    /* =============================================
+       EYEBROW LABEL
+    ============================================= */
+    .label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--color-black);
+      opacity: 0.4;
+      margin-bottom: var(--space-s);
+    }
+    .section--dark .label,
+    .section--red .label {
+      color: var(--color-white);
+      opacity: 0.75;
+    }
+
+    /* =============================================
+       HEADLINES
+    ============================================= */
+    .h1 {
+      font-family: var(--font-headline);
+      font-size: clamp(56px, 10vw, 130px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      color: var(--color-black);
+    }
+    .h2 {
+      font-family: var(--font-headline);
+      font-size: clamp(40px, 6vw, 90px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+    }
+    .h3 {
+      font-family: var(--font-headline);
+      font-size: clamp(28px, 4vw, 50px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .h1 em, .h2 em, .h3 em { color: var(--color-red); font-style: normal; }
+
+    .section--red .h2  { color: var(--color-white); }
+    .section--red .h2 em { color: var(--color-white); }
+    .section--dark .h2 { color: var(--color-white); }
+
+    /* =============================================
+       BODY TEXT
+    ============================================= */
+    .body {
+      font-size: 18px;
+      line-height: 1.6;
+      max-width: 640px;
+    }
+    .body--wide { max-width: 820px; }
+    .section--red .body  { color: var(--color-white); }
+    .section--dark .body { color: rgba(255,255,255,0.75); }
+
+    /* =============================================
+       ROWS (title left, content right)
+    ============================================= */
+    .rows {
+      margin-top: var(--space-m);
+      display: flex;
+      flex-direction: column;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-s);
+      border-top: 1px solid rgba(29,29,29,0.1);
+      padding: var(--space-m) 0;
+    }
+    .section--dark .row { border-top-color: rgba(255,255,255,0.15); }
+    @media (min-width: 768px) {
+      .row {
+        grid-template-columns: 280px 1fr;
+        gap: var(--space-l);
+        align-items: start;
+      }
+    }
+    .row-title {
+      font-family: var(--font-headline);
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+    .row-desc {
+      font-size: 16px;
+      line-height: 1.6;
+      opacity: 0.7;
+      margin-bottom: var(--space-s);
+      max-width: 640px;
+    }
+    .row-desc:last-child { margin-bottom: 0; }
+    .section--dark .row-desc { opacity: 0.75; }
+    .row-quote {
+      font-family: var(--font-headline);
+      font-size: clamp(24px, 2.6vw, 32px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: var(--color-red);
+      margin-top: var(--space-s);
+    }
+    .tag {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 12px;
+      border: 1px solid currentColor;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-base);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      opacity: 0.6;
+    }
+
+    /* Chapter overview rows are links */
+    a.row { transition: padding 0.2s ease; }
+    a.row:hover { padding-left: 12px; }
+    a.row:hover .row-title { color: var(--color-red); }
+    .row-num {
+      display: block;
+      font-size: 13px;
+      font-family: var(--font-base);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--color-red);
+      margin-bottom: 8px;
+    }
+    .row-more {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-red);
+    }
+
+    /* =============================================
+       LIST
+    ============================================= */
+    .list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .list li {
+      font-size: 15px;
+      line-height: 1.5;
+      padding-left: 20px;
+      position: relative;
+      opacity: 0.7;
+    }
+    .list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-red);
+    }
+    .section--red .list li { opacity: 1; }
+    .section--red .list li::before { background: var(--color-white); }
+    .section--dark .list li { opacity: 0.75; }
+
+    /* =============================================
+       HERO
+    ============================================= */
+    .hero { padding: var(--space-2xl) 0 var(--space-xl); }
+    .hero-meta {
+      margin-top: var(--space-l);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-m);
+    }
+    .hero-meta-item { display: flex; flex-direction: column; gap: 4px; }
+    .hero-meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.4;
+    }
+    .hero-meta-value { font-size: 15px; font-weight: 700; }
+
+    /* =============================================
+       IMAGES
+    ============================================= */
+    .media {
+      position: relative;
+      overflow: hidden;
+      background: var(--color-grey-mid);
+    }
+    .media img, .media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
     .media.is-missing::after {
-      content: "Bild folgt";
-      position: absolute; inset: 0;
-      display: grid; place-items: center;
-      font-family: var(--font-headline); font-weight: 900; font-size: 1.6rem;
-      color: rgba(29, 29, 29, .4);
-      background: #dfe3ea;
+      content: 'Bild folgt';
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(29,29,29,0.4);
+      background: var(--color-grey-mid);
     }
     .media.is-missing img, .media.is-missing video { visibility: hidden; }
-    .media--large { border-radius: var(--radius-large); }
-    .caption { margin-top: .7rem; font-size: .9rem; opacity: .7; }
+    .section--dark .media, .section--dark .media.is-missing::after { background: #2a2a2a; color: rgba(255,255,255,0.4); }
+    .section--white .media, .section--white .media.is-missing::after { background: var(--color-grey-light); }
 
-    /* ===== Hero ===== */
-    .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: var(--color-white); overflow: hidden; }
-    .hero .media { position: absolute; inset: 0; border-radius: 0; }
-    .hero .media img { object-position: 50% 60%; }
-    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .72) 0%, rgba(0, 0, 0, .15) 55%, rgba(0, 0, 0, .35) 100%); pointer-events: none; }
-    .hero__content { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(3rem, 7vw, 6rem); }
-    .hero__meta { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 2rem; align-items: center; }
-    .hero__meta p { margin: 0; max-width: 44ch; font-size: clamp(1rem, 1.4vw, 1.25rem); }
+    .media--wide  { aspect-ratio: 16 / 9; }
+    .media--43    { aspect-ratio: 4 / 3; }
+    .media--tall  { aspect-ratio: 9 / 14; }
+    .media--square { aspect-ratio: 1 / 1; }
 
-    /* ===== Idea ===== */
-    .manifesto { font-family: var(--font-headline); font-weight: 900; font-size: clamp(2.4rem, 5.6vw, 5rem); line-height: .98; max-width: 18ch; margin: 0 0 var(--space-medium); }
-    .chapter-list { margin: var(--space-large) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--color-black); }
-    .chapter-list a {
-      display: grid; grid-template-columns: 5.5rem 1fr auto; align-items: center; gap: 1.25rem;
-      padding: 1.4rem 0; border-bottom: 1px solid var(--color-black);
-      text-decoration: none; transition: background-color .15s ease, color .15s ease, padding .15s ease;
+    .caption {
+      margin-top: 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.4;
     }
-    .chapter-list a:hover { background: var(--color-red); color: var(--color-white); padding-left: 1rem; padding-right: 1rem; }
-    .chapter-list .num { font-family: var(--font-headline); font-weight: 900; font-size: 2.6rem; line-height: 1; color: var(--color-red); }
-    .chapter-list a:hover .num { color: var(--color-white); }
-    .chapter-list .t { font-family: var(--font-headline); font-weight: 900; font-size: clamp(1.7rem, 3.4vw, 2.8rem); line-height: .95; }
-    .chapter-list .d { display: block; margin-top: .35rem; font-family: var(--font-base); font-weight: 400; font-size: 1rem; line-height: 1.4; }
-    .chapter-list .arr { width: 44px; height: 44px; border-radius: 50%; background: var(--color-white) var(--arrow-black) center / 16px no-repeat; }
-    @media (max-width: 640px) { .chapter-list a { grid-template-columns: 3.5rem 1fr; } .chapter-list .arr { display: none; } }
+    .section--dark .caption, .section--red .caption { opacity: 0.6; }
 
-    /* ===== Facts with DK arrow bullets ===== */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-medium); align-items: start; }
-    .grid-2--wide { grid-template-columns: 1.15fr .85fr; }
-    @media (max-width: 960px) { .grid-2, .grid-2--wide { grid-template-columns: 1fr; } }
-    .facts { margin: 0; padding: 0; list-style: none; }
-    .facts > li { padding: 1.4rem 0; border-top: 1px solid currentColor; }
-    .facts > li:last-child { border-bottom: 1px solid currentColor; }
-    .facts .label { display: block; margin-bottom: .45rem; font-family: var(--font-headline); font-weight: 900; font-size: 1.6rem; line-height: 1; }
-    .facts p:last-child { margin-bottom: 0; }
-    .tag { display: inline-block; margin-left: .5rem; padding: .15rem .7rem; border: 1.5px solid currentColor; border-radius: var(--radius-button); font-family: var(--font-base); font-size: .75rem; font-weight: 700; vertical-align: middle; }
-    .arrow-list { margin: 0; padding: 0; list-style: none; }
-    .arrow-list li { position: relative; padding-left: 2rem; margin-bottom: .6rem; }
-    .arrow-list li::before { content: ""; position: absolute; left: 0; top: .3em; width: 15px; height: 15px; background: var(--arrow-red) center / contain no-repeat; }
-    .bg-red .arrow-list li::before { background-image: var(--arrow-white); }
-    .quote { font-family: var(--font-headline); font-weight: 900; font-size: 1.7rem; line-height: 1.05; margin-top: 1rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-m) var(--space-s);
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-s);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-s);
+    }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    figure { margin: 0; }
 
-    /* ===== Section heads ===== */
-    .head { margin-bottom: var(--space-large); }
-    .head .dk-h { max-width: 16ch; }
+    /* Split: image and rows side by side */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-l);
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .split { grid-template-columns: 5fr 7fr; }
+      .split .rows { margin-top: 0; }
+      .split .row { grid-template-columns: 200px 1fr; gap: var(--space-m); }
+    }
 
-    /* ===== Kino gallery ===== */
-    .reel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-small); }
-    .reel-grid .media { aspect-ratio: 9 / 14; }
-    .reel-grid figure { margin: 0; }
-    @media (max-width: 760px) { .reel-grid { grid-template-columns: 1fr 1fr; } .reel-grid figure:first-child { grid-column: 1 / -1; } .reel-grid figure:first-child .media { aspect-ratio: 9 / 12; } }
-    .badge-play { position: absolute; left: 1rem; top: 1rem; z-index: 2; padding: .35rem .8rem; border-radius: var(--radius-button); background: var(--color-red); color: var(--color-white); font-size: .8rem; font-weight: 700; }
-
-    /* ===== Full bleed case ===== */
-    .case { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: var(--color-white); overflow: hidden; }
-    .case .media { position: absolute; inset: 0; border-radius: 0; }
-    .case::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .7) 0%, transparent 60%); pointer-events: none; }
-    .case__content { position: relative; z-index: 2; width: 100%; padding-bottom: clamp(3rem, 7vw, 6rem); }
-    .case__content .dk-h { max-width: 14ch; }
-
-    /* ===== Compare cards (on site vs AI result) ===== */
-    .compare { margin: 0; }
-    .compare .media { aspect-ratio: 4 / 3; }
-    .compare .media img { position: absolute; inset: 0; transition: opacity .45s ease; }
+    /* =============================================
+       COMPARE TOGGLE (on site vs AI result)
+    ============================================= */
+    .compare .media img { position: absolute; inset: 0; transition: opacity 0.4s ease; }
     .compare .media img + img { opacity: 0; }
     .compare.show-ai .media img + img { opacity: 1; }
-    .compare__bar { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.25rem; }
-    .compare h3 { margin-bottom: .5rem; }
-
-    /* ===== Steps ===== */
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-small); margin: var(--space-medium) 0 0; padding: 0; list-style: none; counter-reset: s; }
-    .steps li { counter-increment: s; padding-top: 1rem; border-top: 1px solid var(--color-black); }
-    .steps li::before { content: counter(s, decimal-leading-zero); display: block; margin-bottom: .6rem; font-family: var(--font-headline); font-weight: 900; font-size: 3.4rem; line-height: 1; color: var(--color-red); }
-    @media (max-width: 960px) { .steps { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
-    .box { margin-top: var(--space-medium); padding: clamp(1.5rem, 3vw, 2.5rem); border: 2px solid var(--color-black); border-radius: var(--radius-large); }
-
-    /* ===== Why ===== */
-    .trio { margin: 0 0 var(--space-medium); font-family: var(--font-headline); font-weight: 900; font-size: clamp(3.4rem, 11vw, 10rem); line-height: .86; }
-    .trio span { display: block; }
-    .trio .y { color: var(--color-yellow); }
-
-    /* ===== Booth ===== */
-    .booth-grid { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--space-small); }
-    .booth-grid .media:first-child { grid-row: 1 / 3; aspect-ratio: 4 / 3.2; }
-    .booth-grid .media { aspect-ratio: 4 / 3; }
-    @media (max-width: 760px) { .booth-grid { grid-template-columns: 1fr; grid-template-rows: none; } .booth-grid .media:first-child { grid-row: auto; } }
-    .price { font-family: var(--font-headline); font-weight: 900; font-size: clamp(4rem, 9vw, 7.5rem); line-height: .85; color: var(--color-red); margin: 0 0 .5rem; }
-
-    /* ===== Accordion ===== */
-    .accordion { margin: 0; padding: 0; list-style: none; border-top: 1px solid currentColor; }
-    .accordion > li { border-bottom: 1px solid currentColor; }
-    .acc-trigger {
-      display: flex; align-items: center; gap: 1.25rem; width: 100%;
-      padding: 1.3rem 0; background: none; border: 0; color: inherit; text-align: left; cursor: pointer;
-      font-family: var(--font-headline); font-weight: 900; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1;
+    .toggle {
+      display: inline-flex;
+      margin: var(--space-s) 0 var(--space-xs);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--color-grey-light);
     }
-    .acc-icon { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--color-white) var(--arrow-black) center / 16px no-repeat; transition: transform .25s ease; }
-    .acc-trigger[aria-expanded="true"] .acc-icon { transform: rotate(90deg); }
-    .acc-panel { padding: 0 0 1.5rem calc(44px + 1.25rem); max-width: 60ch; }
-    .acc-panel p:last-child { margin-bottom: 0; }
+    .toggle button {
+      padding: 10px 20px;
+      border: 0;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .toggle button[aria-pressed="true"] { background: var(--color-black); color: var(--color-white); }
+    .compare-title {
+      font-family: var(--font-headline);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .compare-desc { font-size: 16px; line-height: 1.6; opacity: 0.7; }
 
-    /* ===== Wish wall ===== */
-    .wall { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--color-white); border-radius: var(--radius-large); }
-    .wall__title { margin-bottom: 1.5rem; }
-    .wall__notes { display: flex; flex-wrap: wrap; gap: .9rem; min-height: 120px; margin: 0; padding: 0; list-style: none; }
-    .note { width: 140px; min-height: 100px; padding: .8rem .9rem; border-radius: 6px; background: var(--c, var(--color-yellow)); font-family: var(--font-manic); font-size: 1.35rem; line-height: 1.1; overflow-wrap: anywhere; transform: rotate(var(--r, 0deg)); animation: note-in .3s ease-out; }
-    .note--red { color: var(--color-white); }
-    @keyframes note-in { from { opacity: 0; transform: translateY(10px) rotate(var(--r, 0deg)); } }
-    .wall__form { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
-    .wall__form label { width: 100%; font-weight: 700; }
-    .wall__form input { flex: 1 1 220px; height: 55px; padding: 0 20px; font: inherit; color: var(--color-black); background: transparent; border: 1px solid var(--color-black); border-radius: 15px; }
-    .wall__form .btn { padding-top: 14px; padding-bottom: 14px; }
+    /* =============================================
+       TIMELINE (steps)
+    ============================================= */
+    .timeline {
+      margin-top: var(--space-m);
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      border-top: 1px solid rgba(29,29,29,0.1);
+      padding: var(--space-s) 0;
+    }
+    @media (min-width: 640px) {
+      .timeline-item { grid-template-columns: 140px 1fr; align-items: start; }
+    }
+    .timeline-date {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.4;
+      padding-top: 4px;
+    }
+    .timeline-date--done { color: var(--color-red); opacity: 1; font-weight: 700; }
+    .timeline-title {
+      font-family: var(--font-headline);
+      font-size: 26px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 640px) { .timeline-title { font-size: 36px; } }
+    .timeline-desc { font-size: 16px; opacity: 0.6; line-height: 1.55; }
+    .timeline-value {
+      font-family: var(--font-headline);
+      font-size: 26px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+      .timeline--budget .timeline-item { grid-template-columns: 140px 1fr auto; gap: var(--space-m); }
+      .timeline-value { font-size: 36px; }
+    }
+    .timeline-item--sub .timeline-title { font-size: 22px; }
+    @media (min-width: 640px) { .timeline-item--sub .timeline-title { font-size: 28px; } }
 
-    /* ===== Look and feel slider ===== */
-    .slider { display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 760px); gap: var(--space-small); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 1rem; scrollbar-width: thin; }
-    .slider figure { margin: 0; scroll-snap-align: start; }
-    .slider .media { aspect-ratio: 16 / 9; }
-    .slider-nav { display: flex; gap: .75rem; margin-top: 1rem; }
-    .round { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--color-black); background: transparent var(--arrow-black) center / 16px no-repeat; cursor: pointer; transition: background-color .2s ease; }
-    .round:hover { background-color: var(--color-white); }
-    .round--prev { transform: scaleX(-1); }
+    /* =============================================
+       PERSPEKTIVE (red / dark rows)
+    ============================================= */
+    .perspektive-rows {
+      margin-top: var(--space-m);
+      display: flex;
+      flex-direction: column;
+      list-style: none;
+    }
+    .perspektive-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-s);
+      border-top: 1px solid rgba(255,255,255,0.15);
+      padding: var(--space-m) 0;
+    }
+    @media (min-width: 768px) {
+      .perspektive-row {
+        grid-template-columns: 360px 1fr;
+        gap: var(--space-l);
+        align-items: baseline;
+      }
+    }
+    .perspektive-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 6px;
+    }
+    .perspektive-title {
+      font-family: var(--font-headline);
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1.0;
+      color: var(--color-white);
+    }
+    .perspektive-desc {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--color-white);
+      max-width: 520px;
+    }
 
-    /* ===== Budget ===== */
-    .btable { width: 100%; border-collapse: collapse; }
-    .btable caption { text-align: left; margin-bottom: .75rem; font-weight: 700; }
-    .btable th, .btable td { padding: 1rem 0; border-bottom: 1px solid var(--color-black); text-align: left; vertical-align: top; }
-    .btable thead th { border-top: 1px solid var(--color-black); }
-    .btable th { font-weight: 400; }
-    .btable th small { display: block; opacity: .65; font-size: .85rem; }
-    .btable td { text-align: right; white-space: nowrap; padding-left: 1rem; font-family: var(--font-headline); font-weight: 900; font-size: 1.7rem; line-height: 1; }
-    .btable .sub th { padding-left: 1.5rem; }
-    .calc { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--color-white); border-radius: var(--radius-large); }
-    .calc fieldset { margin: 0; padding: 0; border: 0; }
-    .calc legend { margin-bottom: .75rem; font-weight: 700; }
-    .seg { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .seg .btn { min-width: 64px; justify-content: center; }
-    .check { display: grid; grid-template-columns: 21px auto; gap: .7rem; align-items: center; margin-top: 1.5rem; cursor: pointer; }
-    .check input { appearance: none; -webkit-appearance: none; width: 21px; height: 21px; margin: 0; border: 2px solid var(--color-black); border-radius: 50%; cursor: pointer; }
-    .check input:checked { background: var(--color-red); border-color: var(--color-red); box-shadow: inset 0 0 0 3px var(--color-white); }
-    .total { margin: 1.75rem 0 .3rem; font-family: var(--font-headline); font-weight: 900; font-size: clamp(3.2rem, 6vw, 5rem); line-height: .9; color: var(--color-red); }
+    /* =============================================
+       BIG NUMBER
+    ============================================= */
+    .big-number {
+      font-family: var(--font-headline);
+      font-size: clamp(64px, 9vw, 120px);
+      font-weight: 900;
+      line-height: 0.9;
+      color: var(--color-red);
+    }
 
-    /* ===== Agenda ===== */
-    .agenda { margin: var(--space-large) 0 0; padding: 0; list-style: none; counter-reset: q; border-top: 1px solid currentColor; }
-    .agenda li { counter-increment: q; display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.25rem; padding: 1.5rem 0; border-bottom: 1px solid currentColor; }
-    .agenda li::before { content: counter(q, decimal-leading-zero); font-family: var(--font-headline); font-weight: 900; font-size: 2.8rem; line-height: 1; }
-    .agenda h3 { margin-bottom: .4rem; }
-    .agenda p { margin: 0; max-width: 60ch; }
-    @media (max-width: 640px) { .agenda li { grid-template-columns: 3.5rem 1fr; } }
+    /* =============================================
+       WISH WALL DEMO
+    ============================================= */
+    .wall {
+      background: var(--color-white);
+      padding: var(--space-m);
+    }
+    .wall-notes {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 90px;
+      margin: var(--space-s) 0;
+    }
+    .wall-note {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--color-grey-light);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .wall-note:first-child { background: var(--color-red); color: var(--color-white); }
+    .wall-form { display: flex; flex-wrap: wrap; gap: 10px; }
+    .wall-form label { width: 100%; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.4; }
+    .wall-form input {
+      flex: 1 1 220px;
+      height: 52px;
+      padding: 0 20px;
+      border: 1px solid var(--color-black);
+      border-radius: 15px;
+      background: transparent;
+      font: inherit;
+      font-size: 16px;
+      color: var(--color-black);
+    }
+    .wall-hint { margin-top: var(--space-xs); font-size: 12px; opacity: 0.4; }
 
-    /* ===== Footer ===== */
-    .dk-footer { padding: var(--space-large) 0 var(--space-small); }
-    .dk-footer__logo { font-family: var(--font-headline); font-weight: 900; font-size: clamp(4rem, 16vw, 14rem); line-height: .8; margin: 0 0 var(--space-small); }
-    .dk-footer__row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: .9rem; opacity: .7; }
+    /* =============================================
+       BUDGET CALCULATOR
+    ============================================= */
+    .calc {
+      margin-top: var(--space-l);
+      padding: var(--space-m);
+      background: var(--color-grey-light);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-m);
+      align-items: end;
+    }
+    @media (min-width: 900px) { .calc { grid-template-columns: 1fr auto; } }
+    .calc fieldset { border: 0; }
+    .calc legend { margin-bottom: 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.4; }
+    .calc .toggle { margin: 0; background: var(--color-white); }
+    .check { display: inline-flex; align-items: center; gap: 12px; margin-top: var(--space-s); font-size: 15px; cursor: pointer; }
+    .check input {
+      appearance: none; -webkit-appearance: none;
+      width: 21px; height: 21px;
+      border: 2px solid var(--color-black);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .check input:checked { background: var(--color-red); border-color: var(--color-red); box-shadow: inset 0 0 0 3px var(--color-grey-light); }
+    .calc-total { text-align: left; }
+    @media (min-width: 900px) { .calc-total { text-align: right; } }
+    .calc-note { margin-top: 8px; font-size: 13px; opacity: 0.5; }
 
-    /* ===== Reveal on scroll (flat ease, no bounce) ===== */
-    .js .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
-    .js .reveal.is-visible { opacity: 1; transform: none; }
+    /* =============================================
+       BUTTON
+    ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-base);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      text-decoration: none;
+    }
+    .btn--white { background: var(--color-white); color: var(--color-black); border-color: var(--color-white); }
+    .btn--white:hover { background: transparent; color: var(--color-white); }
+    .btn--red { background: var(--color-red); color: var(--color-white); border-color: var(--color-red); }
+    .btn--red:hover { background: transparent; color: var(--color-red); }
+    .btn--outline { background: transparent; color: var(--color-black); border-color: var(--color-black); }
+    .btn--outline:hover { background: var(--color-black); color: var(--color-white); }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .footer {
+      background: var(--color-black);
+      color: var(--color-white);
+      padding: var(--space-l) 0;
+    }
+    .footer-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-pad);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-s);
+    }
+    .footer-logo {
+      font-family: var(--font-headline);
+      font-size: 18px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--color-white);
+      letter-spacing: 0.01em;
+    }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+    /* =============================================
+       SCROLL REVEAL
+    ============================================= */
+    .js .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .js .reveal.visible { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
       .js .reveal { opacity: 1; transform: none; }
     }
+
+    /* =============================================
+       UTILITIES
+    ============================================= */
+    .mt-s { margin-top: var(--space-s); }
+    .mt-m { margin-top: var(--space-m); }
+    .mt-l { margin-top: var(--space-l); }
+    .mt-xl { margin-top: var(--space-xl); }
+
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Zum Inhalt springen</a>
 
-  <!-- ===== Header ===== -->
-  <header class="dk-header" id="header">
-    <div class="dk-header__inner">
-      <a class="dk-logo" href="#top">DIE KAVALLERIE<span>.</span></a>
-      <nav class="dk-nav" aria-label="Kapitel">
-        <ul>
-          <li><a href="#idee">Idee</a></li>
-          <li><a href="#kino">Kino</a></li>
-          <li><a href="#riesen">Riesen</a></li>
-          <li><a href="#booth">KI-Booth</a></li>
-          <li><a href="#barock">Barock</a></li>
-          <li><a href="#podcast">Podcast</a></li>
-          <li><a href="#ooh">Plakate</a></li>
-          <li><a href="#budget">Budget</a></li>
-          <li><a href="#gespraech">Gespr&auml;ch</a></li>
-        </ul>
-      </nav>
-      <button class="dk-burger" id="burger" type="button" aria-expanded="false" aria-controls="overlay" aria-label="Kapitel&uuml;bersicht &ouml;ffnen">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+  <a class="skip-link" href="#main">Zum Inhalt</a>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a class="header-logo" href="#top">Die Kavallerie</a>
+    <nav class="header-nav" aria-label="Kapitel">
+      <ul>
+        <li><a href="#idee">Idee</a></li>
+        <li><a href="#kino">Kino</a></li>
+        <li><a href="#riesen">Riesen</a></li>
+        <li><a href="#booth">KI-Booth</a></li>
+        <li><a href="#barock">Barock</a></li>
+        <li><a href="#podcast">Podcast</a></li>
+        <li><a href="#ooh">Plakate</a></li>
+        <li><a href="#budget">Budget</a></li>
+        <li><a href="#gespraech">Gespr&auml;ch</a></li>
+      </ul>
+    </nav>
+    <span class="header-tag">Hero-Aktionen LRA Ludwigsburg</span>
   </header>
-  <nav class="dk-overlay" id="overlay" aria-label="Kapitel mobil">
-    <ul>
-      <li><a href="#idee">Idee</a></li>
-      <li><a href="#kino">Gro&szlig;es Kino</a></li>
-      <li><a href="#riesen">Riesen</a></li>
-      <li><a href="#booth">KI-Booth</a></li>
-      <li><a href="#barock">Wenn ich mal gro&szlig; bin</a></li>
-      <li><a href="#podcast">Podcast</a></li>
-      <li><a href="#ooh">Plakate</a></li>
-      <li><a href="#budget">Budget</a></li>
-      <li><a href="#gespraech">N&auml;chstes Gespr&auml;ch</a></li>
-    </ul>
-  </nav>
 
   <main id="main">
 
-    <!-- ===== Hero ===== -->
-    <section class="hero" id="top">
-      <div class="media"><img src="img/riesenbank.jpg" alt="Riesenbank im Gr&uuml;nen mit der Aufschrift: Landkreis Ludwigsburg - denn ich hab Gro&szlig;es vor."></div>
-      <div class="container hero__content">
-        <p class="dk-sub"><strong>Landratsamt Ludwigsburg</strong> &times; Die Kavallerie &middot; Hero-Aktionen Dezernat 4</p>
-        <h1 class="dk-h dk-h--hero">DENN WIR<br>HABEN GRO&szlig;ES<br>VOR.</h1>
-        <div class="hero__meta">
-          <p>Drei Hero-Aktionen, ein Podcast und Plakate f&uuml;r die sozialen Berufe im Landratsamt.</p>
-          <a class="btn btn--white" href="#idee">Zu den Ideen</a>
+    <!-- HERO -->
+    <section class="hero section--light" id="top">
+      <div class="wrap">
+
+        <span class="label reveal">Ideenskizze R02 - Arbeitgebermarke</span>
+
+        <h1 class="h1 reveal">
+          Hero-Aktionen<br>
+          f&uuml;r <em>Gro&szlig;es</em><br>
+          im Landkreis.
+        </h1>
+
+        <p class="body mt-m reveal">
+          Drei Aktionen, ein Podcast und Plakate f&uuml;r die sozialen Berufe im Landratsamt Ludwigsburg.
+          Wir holen das Thema dorthin, wo Menschen ihre Freizeit verbringen - und machen den Einzelnen
+          ganz gro&szlig;.
+        </p>
+
+        <div class="hero-meta reveal">
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Auftraggeber</span>
+            <span class="hero-meta-value">Landratsamt Ludwigsburg, Dezernat 4</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Agentur</span>
+            <span class="hero-meta-value">Die Kavallerie</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Kampagne</span>
+            <span class="hero-meta-value">Denn ich hab Gro&szlig;es vor.</span>
+          </div>
         </div>
+
+        <figure class="mt-l reveal">
+          <div class="media media--wide">
+            <img src="img/riesenbank.jpg" alt="Riesenbank im Gr&uuml;nen mit der Aufschrift: Landkreis Ludwigsburg - denn ich hab Gro&szlig;es vor.">
+          </div>
+          <figcaption class="caption">Look &amp; Feel - Riesenbank im Landkreis</figcaption>
+        </figure>
+
       </div>
     </section>
 
-    <!-- ===== Idea ===== -->
-    <section class="section" id="idee">
-      <div class="container">
-        <p class="dk-sub">Die Idee in einem Satz</p>
-        <p class="manifesto reveal">DIE <span class="accent">&Uuml;BERDIMENSIONIERUNG</span> DES EINZELNEN ERZEUGT HUMOR, STAUNEN UND MITMACHEN-WOLLEN.</p>
-        <p class="lead reveal">Wir holen die sozialen Berufe des Landratsamts dorthin, wo Menschen ihre Freizeit verbringen: ins Kino, zum Basketball, in den Zoo und ins Bl&uuml;hende Barock. Mit Aktionen, bei denen man mitmachen, lachen und teilen will.</p>
+    <!-- IDEE -->
+    <section class="section section--white" id="idee">
+      <div class="wrap">
 
-        <ul class="chapter-list">
-          <li><a href="#kino"><span class="num">01</span><span class="t">GRO&szlig;ES KINO<span class="d">Filmplakat-Aufsteller, Popcorn-Upgrade und KI-Fotobooth im Kinofoyer.</span></span><span class="arr" aria-hidden="true"></span></a></li>
-          <li><a href="#riesen"><span class="num">02</span><span class="t">RIESEN UND RIESENTIERE<span class="d">Lebensgro&szlig;e Aufsteller bei den MHP Riesen und in der Wilhelma, plus KI-Bild zum Teilen.</span></span><span class="arr" aria-hidden="true"></span></a></li>
-          <li><a href="#barock"><span class="num">03</span><span class="t">WENN ICH MAL GRO&szlig; BIN&hellip;<span class="d">XXL-Wunschwand im Bl&uuml;henden Barock und ein Podcast &uuml;ber Wege ins Soziale.</span></span><span class="arr" aria-hidden="true"></span></a></li>
-          <li><a href="#ooh"><span class="num">+</span><span class="t">WEITERE MA&szlig;NAHMEN<span class="d">Plakate mit Testimonials und Mobile OOH im ganzen Landkreis.</span></span><span class="arr" aria-hidden="true"></span></a></li>
-        </ul>
+        <span class="label reveal">Die Idee</span>
+        <h2 class="h2 reveal">Wer Gro&szlig;es vorhat,<br>kommt <em>gro&szlig;</em> raus.</h2>
+        <p class="body mt-m reveal">
+          Die &Uuml;berdimensionierung des Einzelnen erzeugt Humor, Staunen und Mitmachen-wollen.
+          So wird das Thema erlebbar und hallt nach.
+        </p>
+
+        <div class="rows reveal">
+          <a class="row" href="#kino">
+            <div class="row-title"><span class="row-num">Aktion 01</span>Gro&szlig;es Kino</div>
+            <div>
+              <p class="row-desc">Filmplakat-Aufsteller, Popcorn-Upgrade und KI-Fotobooth im Kinofoyer.</p>
+              <span class="row-more">Ansehen &rarr;</span>
+            </div>
+          </a>
+          <a class="row" href="#riesen">
+            <div class="row-title"><span class="row-num">Aktion 02</span>Riesen &amp; Riesen&shy;tiere</div>
+            <div>
+              <p class="row-desc">Lebensgro&szlig;e Aufsteller bei den MHP Riesen und in der Wilhelma - plus KI-Bild zum Teilen.</p>
+              <span class="row-more">Ansehen &rarr;</span>
+            </div>
+          </a>
+          <a class="row" href="#barock">
+            <div class="row-title"><span class="row-num">Aktion 03</span>Wenn ich mal gro&szlig; bin&hellip;</div>
+            <div>
+              <p class="row-desc">XXL-Wand im Bl&uuml;henden Barock und ein Podcast &uuml;ber Wege ins Soziale.</p>
+              <span class="row-more">Ansehen &rarr;</span>
+            </div>
+          </a>
+          <a class="row" href="#ooh">
+            <div class="row-title"><span class="row-num">Weitere Ma&szlig;nahmen</span>Out of Home</div>
+            <div>
+              <p class="row-desc">Plakate mit Testimonials und Mobile OOH im ganzen Landkreis.</p>
+              <span class="row-more">Ansehen &rarr;</span>
+            </div>
+          </a>
+        </div>
+
       </div>
     </section>
 
-    <!-- ===== Action 1: Cinema ===== -->
-    <section class="section bg-red" id="kino">
-      <div class="container">
-        <div class="head">
-          <p class="dk-sub"><strong>Aktion 01</strong> &middot; Gro&szlig;es Kino</p>
-          <h2 class="dk-h dk-h--xl">GRO&szlig;ES KINO, DENN WIR HABEN GRO&szlig;ES VOR.</h2>
-        </div>
-        <div class="grid-2 grid-2--wide">
-          <ul class="facts">
-            <li class="reveal"><span class="label">ORT</span><p>Kinos wie das Open-Air-Kino Bietigheim-Bissingen oder das Central &amp; Union Filmtheater in Ludwigsburg.</p></li>
-            <li class="reveal"><span class="label">EYECATCHER</span><p>Direkt neben der Popcorn-Theke stehen Aktionsaufsteller. Im Zentrum: ein:e &bdquo;Normalo&ldquo;, inszeniert wie auf einem Filmplakat. Daneben eine Fotobooth-Station.</p></li>
-            <li class="reveal">
-              <span class="label">WEITERER HEBEL</span>
-              <p>Wer mittelgro&szlig;es Popcorn bestellt, bekommt stattdessen eine gro&szlig;e Portion. Klarer Absender auf der T&uuml;te: das Landratsamt Ludwigsburg mit den sozialen Berufen.</p>
-              <p class="quote">&bdquo;MIT DIR HABEN WIR GR&Ouml;&szlig;ERES VOR.&ldquo;<br>&bdquo;WENN DU GRO&szlig;ES VORHAST, BIST DU HIER RICHTIG.&ldquo;</p>
-            </li>
-            <li class="reveal"><span class="label">MITMACHEN <span class="tag">optional</span></span><p>Mit einer KI-Fotobooth erstellen Besucher:innen schnell ein Bild oder Video von sich, zum Beispiel als Actionfilm-Inszenierung, und teilen es direkt auf Social Media.</p></li>
-          </ul>
-          <figure class="reveal" style="margin:0">
-            <div class="media media--large" style="aspect-ratio: 518 / 594"><img src="img/kino-popcorn.jpg" alt="Kinomitarbeiterin reicht eine gro&szlig;e Popcorn-T&uuml;te mit der Aufschrift: Mit dir haben wir Gr&ouml;&szlig;eres vor." loading="lazy"></div>
-            <figcaption class="caption">Popcorn-Upgrade an der Theke: aus mittel wird gro&szlig;.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
+    <!-- AKTION 01: KINO -->
+    <section class="section section--light" id="kino">
+      <div class="wrap">
 
-    <!-- ===== Cinema: AI booth results ===== -->
-    <section class="section" id="kino-mitmachen">
-      <div class="container">
-        <div class="head">
-          <p class="dk-sub">Mitmachen mit der KI-Fotobooth</p>
-          <h2 class="dk-h dk-h--xl">GRO&szlig;ES KINO. <span class="accent">MIT DIR.</span></h2>
-        </div>
-        <div class="reel-grid">
+        <span class="label reveal">Aktion 01 - Gro&szlig;es Kino</span>
+        <h2 class="h2 reveal">Gro&szlig;es Kino,<br>denn wir haben<br><em>Gro&szlig;es</em> vor.</h2>
+
+        <div class="split mt-l">
           <figure class="reveal">
-            <div class="media">
-              <span class="badge-play">Reel</span>
+            <div class="media" style="aspect-ratio: 518 / 594">
+              <img src="img/kino-popcorn.jpg" alt="Kinomitarbeiterin reicht eine gro&szlig;e Popcorn-T&uuml;te mit der Aufschrift: Mit dir haben wir Gr&ouml;&szlig;eres vor." loading="lazy">
+            </div>
+            <figcaption class="caption">Popcorn-Upgrade an der Theke</figcaption>
+          </figure>
+
+          <div class="rows reveal">
+            <div class="row">
+              <div class="row-title">Ort</div>
+              <p class="row-desc">Kinos wie das Open-Air-Kino Bietigheim-Bissingen oder das Central &amp; Union Filmtheater in Ludwigsburg.</p>
+            </div>
+            <div class="row">
+              <div class="row-title">Eye&shy;catcher</div>
+              <p class="row-desc">Direkt neben der Popcorn-Theke stehen Aktionsaufsteller. Im Zentrum: ein:e &bdquo;Normalo&ldquo;, inszeniert wie auf einem Filmplakat. Daneben eine Fotobooth-Station.</p>
+            </div>
+            <div class="row">
+              <div class="row-title">Weiterer Hebel</div>
+              <div>
+                <p class="row-desc">Wer mittelgro&szlig;es Popcorn bestellt, bekommt stattdessen eine gro&szlig;e Portion. Klarer Absender auf der T&uuml;te: das Landratsamt Ludwigsburg mit den sozialen Berufen.</p>
+                <p class="row-quote">Mit dir haben wir Gr&ouml;&szlig;eres vor.</p>
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-title">Mitmachen<br><span class="tag">OPTIONAL</span></div>
+              <div>
+                <p class="row-desc">Mit einer KI-Fotobooth erstellen Besucher:innen schnell ein Bild oder Video von sich - zum Beispiel als Actionfilm-Inszenierung - und teilen es direkt auf Social Media.</p>
+                <ul class="list">
+                  <li>Mediale Begleitung und gesponsertes Reel &uuml;ber den Kanal des Landratsamts</li>
+                  <li>Jeder Call to Action (QR-Code) f&uuml;hrt zu den sozialen Berufen</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-3 mt-l">
+          <figure class="reveal">
+            <div class="media media--tall">
               <video src="img/kino-trailer.mp4" poster="img/kino-action-fahrer.jpg" autoplay muted loop playsinline aria-label="KI-generiertes Actionfilm-Video"></video>
             </div>
-            <figcaption class="caption">Bewegtbild aus der Booth: der eigene Actionfilm-Moment.</figcaption>
+            <figcaption class="caption">KI-Video aus der Booth</figcaption>
           </figure>
           <figure class="reveal">
-            <div class="media"><img src="img/kino-action-auto.jpg" alt="KI-Bild: Mann am Steuer eines Autos inmitten von Explosionen" loading="lazy"></div>
-            <figcaption class="caption">KI-Motiv: Verfolgungsjagd</figcaption>
+            <div class="media media--tall">
+              <img src="img/kino-action-auto.jpg" alt="KI-Bild: Mann am Steuer eines Autos inmitten von Explosionen" loading="lazy">
+            </div>
+            <figcaption class="caption">KI-Motiv - Verfolgungsjagd</figcaption>
           </figure>
           <figure class="reveal">
-            <div class="media"><img src="img/kino-action-sprint.jpg" alt="KI-Bild: Mann sprintet durch eine Staubwolke" loading="lazy"></div>
-            <figcaption class="caption">KI-Motiv: Showdown</figcaption>
+            <div class="media media--tall">
+              <img src="img/kino-action-sprint.jpg" alt="KI-Bild: Mann sprintet durch eine Staubwolke" loading="lazy">
+            </div>
+            <figcaption class="caption">KI-Motiv - Showdown</figcaption>
           </figure>
         </div>
-        <div class="grid-2" style="margin-top: var(--space-medium)">
-          <p class="lead">Die Aktion wird medial begleitet und als gesponsertes Reel &uuml;ber den Kanal des Landratsamts verbreitet.</p>
-          <ul class="arrow-list">
-            <li>Bild oder Video in Sekunden, direkt teilbar auf Social Media</li>
-            <li>Jeder Call to Action (QR-Code) f&uuml;hrt zu den sozialen Berufen des Landratsamts</li>
-          </ul>
-        </div>
+
       </div>
     </section>
 
-    <!-- ===== Action 2: Giants (full bleed) ===== -->
-    <section class="case" id="riesen">
-      <div class="media"><img src="img/riesen-ki-bild.jpg" alt="KI-Bild: Ein Mann im Shirt Ich denke gr&ouml;&szlig;er steht zwischen Spielern der MHP Riesen" loading="lazy"></div>
-      <div class="container case__content">
-        <p class="dk-sub"><strong>Aktion 02</strong> &middot; Riesen und Riesentiere</p>
-        <h2 class="dk-h dk-h--xl">WER GRO&szlig;ES VORHAT, KOMMT GRO&szlig; RAUS.</h2>
-      </div>
-    </section>
+    <!-- AKTION 02: RIESEN -->
+    <section class="section section--white" id="riesen">
+      <div class="wrap">
 
-    <section class="section" id="riesen-details">
-      <div class="container">
-        <div class="grid-2">
+        <span class="label reveal">Aktion 02 - Riesen und Riesentiere</span>
+        <h2 class="h2 reveal">Wer Gro&szlig;es vorhat,<br>muss nicht unbedingt<br><em>gro&szlig;</em> sein.</h2>
+
+        <div class="grid-2 mt-l">
           <figure class="compare reveal" data-compare>
-            <div class="media media--large">
-              <img src="img/riesen-aufsteller.jpg" alt="Lebensgro&szlig;er Pappaufsteller der MHP Riesen mit Platz f&uuml;r eine Person in der Mitte" loading="lazy">
+            <div class="media media--43">
+              <img src="img/riesen-aufsteller.jpg" alt="Lebensgro&szlig;er Pappaufsteller der MHP Riesen mit Platz f&uuml;r eine Person" loading="lazy">
               <img src="img/riesen-ki-bild.jpg" alt="KI-Ergebnis: Person steht mitten im Team der MHP Riesen" loading="lazy">
             </div>
-            <div class="compare__bar" role="group" aria-label="Ansicht MHP Riesen">
-              <button class="btn btn--black btn--small" type="button" aria-pressed="true" data-view="site">Aufsteller vor Ort</button>
-              <button class="btn btn--black btn--small" type="button" aria-pressed="false" data-view="ai">KI-Ergebnis</button>
+            <div class="toggle" role="group" aria-label="Ansicht MHP Riesen">
+              <button type="button" aria-pressed="true" data-view="site">Vor Ort</button>
+              <button type="button" aria-pressed="false" data-view="ai">KI-Ergebnis</button>
             </div>
             <figcaption>
-              <h3 class="dk-h dk-h--s">ORT: SPIEL DER MHP RIESEN</h3>
-              <p>Eyecatcher: ein lebensgro&szlig;er Pappaufsteller der Mannschaft.</p>
+              <p class="compare-title">Spiel der MHP Riesen</p>
+              <p class="compare-desc">Eyecatcher: ein lebensgro&szlig;er Pappaufsteller der Mannschaft.</p>
             </figcaption>
           </figure>
           <figure class="compare reveal" data-compare>
-            <div class="media media--large">
-              <img src="img/wilhelma-aufsteller.jpg" alt="Pappaufsteller Elefantenkuh mit Baby-Elefant vor dem Eingang der Wilhelma" loading="lazy">
-              <img src="img/wilhelma-ki-bild.jpg" alt="KI-Ergebnis: Person steht neben einer Elefantenkuh mit Baby-Elefant" loading="lazy">
+            <div class="media media--43">
+              <img src="img/wilhelma-aufsteller.jpg" alt="Pappaufsteller Elefantenkuh mit Baby-Elefant vor der Wilhelma" loading="lazy">
+              <img src="img/wilhelma-ki-bild.jpg" alt="KI-Ergebnis: Person neben Elefantenkuh mit Baby-Elefant" loading="lazy">
             </div>
-            <div class="compare__bar" role="group" aria-label="Ansicht Wilhelma">
-              <button class="btn btn--black btn--small" type="button" aria-pressed="true" data-view="site">Aufsteller vor Ort</button>
-              <button class="btn btn--black btn--small" type="button" aria-pressed="false" data-view="ai">KI-Ergebnis</button>
+            <div class="toggle" role="group" aria-label="Ansicht Wilhelma">
+              <button type="button" aria-pressed="true" data-view="site">Vor Ort</button>
+              <button type="button" aria-pressed="false" data-view="ai">KI-Ergebnis</button>
             </div>
             <figcaption>
-              <h3 class="dk-h dk-h--s">ORT: WILHELMA, STUTTGART</h3>
-              <p>Eyecatcher: Pappaufsteller einer Elefantenkuh mit Baby-Elefant.</p>
+              <p class="compare-title">Wilhelma, Stuttgart</p>
+              <p class="compare-desc">Eyecatcher: Pappaufsteller einer Elefantenkuh mit Baby-Elefant.</p>
             </figcaption>
           </figure>
         </div>
 
-        <div style="margin-top: var(--space-large)">
-          <h3 class="dk-h dk-h--l" style="max-width: 18ch">WER GRO&szlig;ES VORHAT, MUSS NICHT UNBEDINGT GRO&szlig; SEIN.</h3>
-          <ol class="steps">
-            <li class="reveal">Vor die Kamera stellen, neben die Riesen oder die Elefanten.</li>
-            <li class="reveal">E-Mail-Adresse eingeben.</li>
-            <li class="reveal">Die KI erstellt in Sekunden das fertige Bild oder Video und schickt es per Mail.</li>
-            <li class="reveal">Der Call to Action fordert zum Teilen auf Social Media auf.</li>
-          </ol>
-          <div class="box reveal">
-            <h3 class="dk-h dk-h--m" style="margin-bottom: 1rem">ERWEITERUNG VIDEO</h3>
-            <ul class="arrow-list">
-              <li>Teil einer Spielszene werden, inklusive getroffenem Dreipunktewurf.</li>
-              <li>Oder: spektakul&auml;re Bewegtbild-Variante der Mensch-Tier-Interaktion.</li>
-              <li>Aktionstag mit Ausdrucken der Fotos vor Ort und medialer Verl&auml;ngerung auf Social Media.</li>
+        <h3 class="h3 mt-xl reveal">Mitmachen und<br>Bild generieren.</h3>
+        <ol class="timeline reveal">
+          <li class="timeline-item">
+            <div class="timeline-date timeline-date--done">Schritt 1</div>
+            <div>
+              <div class="timeline-title">Vor die Kamera</div>
+              <p class="timeline-desc">Die Nutzer:innen stellen sich vor die Kamera - neben die Riesen oder die Elefanten.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-date">Schritt 2</div>
+            <div>
+              <div class="timeline-title">E-Mail eingeben</div>
+              <p class="timeline-desc">Die eigene E-Mail-Adresse wird direkt an der Stele eingegeben.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-date">Schritt 3</div>
+            <div>
+              <div class="timeline-title">KI generiert</div>
+              <p class="timeline-desc">Die KI erstellt in Sekunden das fertige Bild oder Video und sendet es an die Mail-Adresse.</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-date">Schritt 4</div>
+            <div>
+              <div class="timeline-title">Teilen</div>
+              <p class="timeline-desc">Der Call to Action fordert zum Teilen auf Social Media auf.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="rows mt-l reveal">
+          <div class="row">
+            <div class="row-title">Erweiterung Video</div>
+            <ul class="list">
+              <li>Teil einer Spielszene werden - mit getroffenem Dreipunktewurf</li>
+              <li>Spektakul&auml;re Bewegtbild-Variante der Mensch-Tier-Interaktion</li>
+              <li>Aktionstag mit Ausdrucken der Fotos vor Ort und medialer Verl&auml;ngerung auf Social Media</li>
             </ul>
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- ===== Why it works ===== -->
-    <section class="section bg-red" id="warum">
-      <div class="container">
-        <p class="dk-sub">Warum das funktioniert</p>
-        <p class="trio" aria-label="Humor. Staunen. Mitmachen-wollen."><span>HUMOR.</span><span>STAUNEN.</span><span class="y">MITMACHEN-WOLLEN.</span></p>
-        <div class="grid-2">
-          <div class="reveal">
-            <h3 class="dk-h dk-h--m" style="margin-bottom: 1rem">WIRKUNG</h3>
-            <p class="lead">Die Aktionen erm&ouml;glichen eine humorvolle Teilhabe, die das Thema erlebbar macht und nachhallen l&auml;sst. So entsteht authentische Reichweite.</p>
-          </div>
-          <div class="reveal">
-            <h3 class="dk-h dk-h--m" style="margin-bottom: 1rem">AUTHENTISCHE REICHWEITE SICHERN</h3>
-            <ul class="arrow-list">
-              <li>Die Aktionen werden medial begleitet.</li>
-              <li>Wir fangen die Momente hautnah ein und sprechen mit den Teilnehmenden &uuml;ber ihr Erlebnis.</li>
-              <li>Diese Momentaufnahmen nutzen wir als Push f&uuml;r die Kampagne und posten sie auf dem Kanal des Landratsamts.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- WARUM -->
+    <section class="section section--red" id="warum">
+      <div class="wrap">
 
-    <!-- ===== AI booth ===== -->
-    <section class="section" id="booth">
-      <div class="container">
-        <div class="head">
-          <p class="dk-sub">Die Technik dahinter</p>
-          <h2 class="dk-h dk-h--xl">KI FOTO-/ VIDEOBOOTH</h2>
-        </div>
-        <div class="booth-grid">
-          <div class="media reveal"><img src="img/booth-ausdruck-stele.jpg" alt="Bildschirm der digitalen Stele mit zwei KI-Fotos" loading="lazy"></div>
-          <div class="media reveal"><img src="img/booth-stele.jpg" alt="Digitale Stele mit Kamera und Drucker" loading="lazy"></div>
-          <div class="media reveal"><img src="img/booth-ausdruck.jpg" alt="Ausgedrucktes KI-Foto in der Hand" loading="lazy"></div>
-        </div>
-        <div class="grid-2" style="margin-top: var(--space-large)">
-          <ul class="accordion">
-            <li>
-              <button class="acc-trigger" type="button" aria-expanded="true" aria-controls="acc-hw" id="acc-hw-btn"><span class="acc-icon" aria-hidden="true"></span>HARDWARE</button>
-              <div class="acc-panel" id="acc-hw" role="region" aria-labelledby="acc-hw-btn">
-                <p>Mit einer digitalen Stele (Verleih durch die Agentur) f&uuml;hren wir die gew&uuml;nschte Aktion vor Ort durch. Eine eigenst&auml;ndige Durchf&uuml;hrung durch das Landratsamt ist m&ouml;glich.</p>
-              </div>
-            </li>
-            <li>
-              <button class="acc-trigger" type="button" aria-expanded="false" aria-controls="acc-sw" id="acc-sw-btn"><span class="acc-icon" aria-hidden="true"></span>SOFTWARE</button>
-              <div class="acc-panel" id="acc-sw" role="region" aria-labelledby="acc-sw-btn" hidden>
-                <p>Je nach Aktion w&auml;hlen und prompten wir die KI f&uuml;r das richtige Motiv, zum Beispiel die MHP Riesen. Einrichtung der Booth sowie E-Mail- oder Social-Media-Versand &uuml;bernimmt die Agentur.</p>
-              </div>
-            </li>
-          </ul>
-          <div class="reveal">
-            <p class="dk-sub">Budget je Aktion</p>
-            <p class="price">10.000 &euro;</p>
-            <p><strong>Netto, Durchf&uuml;hrung einer Aktion.</strong> Exklusive medialer Begleitung, diese kann durch das Social-Media-Team des Landratsamts erfolgen.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+        <span class="label reveal">Warum das funktioniert</span>
+        <h2 class="h2 reveal">Humor.<br>Staunen.<br>Mitmachen-wollen.</h2>
 
-    <!-- ===== Action 3: Baroque (full bleed) ===== -->
-    <section class="case" id="barock">
-      <div class="media"><img src="img/barock-wunschwand.jpg" alt="Familie an einer Wand mit der Aufschrift: Wenn ich mal gro&szlig; bin, davor das Bl&uuml;hende Barock" loading="lazy"></div>
-      <div class="container case__content">
-        <p class="dk-sub"><strong>Aktion 03</strong> &middot; Bl&uuml;hendes Barock Ludwigsburg</p>
-        <h2 class="dk-h dk-h--xl">&bdquo;WENN ICH MAL GRO&szlig; BIN&hellip;&ldquo;</h2>
-      </div>
-    </section>
-
-    <section class="section" id="barock-details">
-      <div class="container grid-2">
-        <ul class="facts">
-          <li class="reveal"><span class="label">ORT</span><p>Bl&uuml;hendes Barock Ludwigsburg.</p></li>
-          <li class="reveal"><span class="label">EYECATCHER</span><p>Eine XXL-Wand mit dem Spruch &bdquo;Wenn ich mal gro&szlig; bin&hellip;&ldquo; und Zetteln zum Ausf&uuml;llen f&uuml;r Kinder.</p></li>
-          <li class="reveal"><span class="label">ALTERNATIV</span><p>Polaroid-Aktion: Fotos mit den Kids, die jede Familie als Erinnerung mitnimmt.</p></li>
+        <ul class="perspektive-rows reveal">
+          <li class="perspektive-row">
+            <div>
+              <div class="perspektive-label">Wirkung</div>
+              <div class="perspektive-title">Teilhabe</div>
+            </div>
+            <p class="perspektive-desc">Die Aktionen erm&ouml;glichen eine humorvolle Teilhabe, die das Thema erlebbar macht und nachhallen l&auml;sst.</p>
+          </li>
+          <li class="perspektive-row">
+            <div>
+              <div class="perspektive-label">Reichweite</div>
+              <div class="perspektive-title">Authentisch</div>
+            </div>
+            <p class="perspektive-desc">Die Aktionen werden medial begleitet. Wir fangen die Momente hautnah ein und sprechen mit den Teilnehmenden &uuml;ber ihr Erlebnis.</p>
+          </li>
+          <li class="perspektive-row">
+            <div>
+              <div class="perspektive-label">Verl&auml;ngerung</div>
+              <div class="perspektive-title">Social Push</div>
+            </div>
+            <p class="perspektive-desc">Die Momentaufnahmen nutzen wir als Push f&uuml;r die Kampagne und posten sie auf dem Kanal des Landratsamts.</p>
+          </li>
         </ul>
-        <div class="wall reveal">
-          <p class="dk-h dk-h--m wall__title">WENN ICH MAL GRO&szlig; BIN&hellip;</p>
-          <ul class="wall__notes" id="wall-notes" aria-live="polite" aria-label="Zettel an der Wand"></ul>
-          <form class="wall__form" id="wall-form">
-            <label for="wish">Selbst einen Zettel anheften:</label>
-            <input id="wish" name="wish" type="text" maxlength="40" placeholder="z. B. Tier&auml;rztin" autocomplete="off">
-            <button class="btn" type="submit">Anheften</button>
-          </form>
-          <p class="muted" style="margin: .9rem 0 0">Demo, es wird nichts gespeichert.</p>
-        </div>
+
       </div>
     </section>
 
-    <!-- ===== Podcast ===== -->
-    <section class="section bg-red" id="podcast">
-      <div class="container grid-2">
-        <div class="reveal">
-          <p class="dk-sub">Medium: Podcast, digital</p>
-          <h2 class="dk-h dk-h--l" style="margin-bottom: var(--space-small)">PODCAST: WENN ICH MAL GRO&szlig; BIN</h2>
-          <p class="lead">Menschen aus dem Bereich Soziales erz&auml;hlen von ihrem Weg, von &bdquo;Wenn ich mal gro&szlig; bin&ldquo; bis heute.</p>
-          <ul class="arrow-list">
-            <li>Die Kampagnenidee l&auml;sst sich direkt in die Erz&auml;hlung integrieren.</li>
-            <li>Verl&auml;ngerung in Out of Home: Bus-Plakate mit QR-Code zum Podcast.</li>
-          </ul>
-        </div>
-        <figure class="reveal" style="margin:0">
-          <div class="media media--large" style="aspect-ratio: 16 / 9"><img src="img/podcast-big-plans.jpg" alt="Podcast-Player-Mockup: Big Plans, der Landkreispodcast Ludwigsburg" loading="lazy"></div>
-          <figcaption class="caption">Mockup mit Arbeitstitel &bdquo;Big Plans - der Landkreispodcast Ludwigsburg&ldquo;.</figcaption>
-        </figure>
-      </div>
-    </section>
+    <!-- KI-BOOTH -->
+    <section class="section section--dark" id="booth">
+      <div class="wrap">
 
-    <!-- ===== Out of home ===== -->
-    <section class="section" id="ooh">
-      <div class="container">
-        <div class="head">
-          <p class="dk-sub"><strong>Weitere Ma&szlig;nahmen</strong> &middot; Out of Home (Awareness)</p>
-          <h2 class="dk-h dk-h--xl">SICHTBAR IN UND UM LUDWIGSBURG.</h2>
-        </div>
-        <div class="grid-2 grid-2--wide">
-          <figure class="reveal" style="margin:0">
-            <div class="media media--large" style="aspect-ratio: 16 / 9"><img src="img/plakat-jobcenter.jpg" alt="Plakatmotiv: Ich hab schon immer gewusst, der Junge sitzt mal im Jobcenter. Der hat halt Gro&szlig;es vor." loading="lazy"></div>
-            <figcaption class="caption">Plakatmotiv mit Testimonial-Spruch und Absender Landkreis Ludwigsburg.</figcaption>
+        <span class="label reveal">Die Technik dahinter</span>
+        <h2 class="h2 reveal">KI Foto- &amp;<br>Videobooth.</h2>
+
+        <div class="grid-3 mt-l">
+          <figure class="reveal">
+            <div class="media media--43"><img src="img/booth-stele.jpg" alt="Digitale Stele mit Kamera und Drucker" loading="lazy"></div>
+            <figcaption class="caption">Digitale Stele</figcaption>
           </figure>
-          <ul class="facts">
-            <li class="reveal"><span class="label">ZIEL</span><p>Durch gezielte Plakatierung Sichtbarkeit schaffen, in und um Ludwigsburg.</p></li>
-            <li class="reveal"><span class="label">MA&szlig;NAHMEN</span><p>Gebuchte Plakate im Landkreis mit den Motiven der Testimonials aus dem Bereich Soziales.</p><p>Mobile OOH an Kreisstra&szlig;en und auf Grundst&uuml;cken, die dem Landkreis geh&ouml;ren.</p></li>
-          </ul>
+          <figure class="reveal">
+            <div class="media media--43"><img src="img/booth-ausdruck-stele.jpg" alt="Bildschirm der Stele mit zwei KI-Fotos" loading="lazy"></div>
+            <figcaption class="caption">Ergebnis auf dem Screen</figcaption>
+          </figure>
+          <figure class="reveal">
+            <div class="media media--43"><img src="img/booth-ausdruck.jpg" alt="Ausgedrucktes KI-Foto in der Hand" loading="lazy"></div>
+            <figcaption class="caption">Ausdruck zum Mitnehmen</figcaption>
+          </figure>
         </div>
 
-        <div style="margin-top: var(--space-large)">
-          <h3 class="dk-h dk-h--m" style="margin-bottom: var(--space-small)">LOOK &amp; FEEL</h3>
-          <div class="slider" id="slider" tabindex="0" aria-label="Look and Feel Galerie, horizontal scrollbar">
-            <figure><div class="media"><img src="img/ooh-litfass.jpg" alt="Plakat an einer Litfa&szlig;s&auml;ule: Landkreis Ludwigsburg - denn ich hab Gro&szlig;es vor." loading="lazy"></div><figcaption class="caption">Litfa&szlig;s&auml;ule</figcaption></figure>
-            <figure><div class="media"><img src="img/ooh-haltestelle-orange.jpg" alt="City-Light-Plakat an einer Haltestelle mit orangefarbener Markierung" loading="lazy"></div><figcaption class="caption">City-Light an der Haltestelle</figcaption></figure>
-            <figure><div class="media"><img src="img/ooh-haltestelle-pink.jpg" alt="City-Light-Plakat mit pinker Markierung" loading="lazy"></div><figcaption class="caption">City-Light, Variante Pink</figcaption></figure>
-            <figure><div class="media"><img src="img/ooh-brett.jpg" alt="Aushang am Schwarzen Brett: Warum in die Ferne schweifen, wenn das Gro&szlig;e so nah liegt?" loading="lazy"></div><figcaption class="caption">Aushang am Schwarzen Brett</figcaption></figure>
-            <figure><div class="media"><img src="img/riesenbank.jpg" alt="Riesenbank mit Kampagnenclaim" loading="lazy"></div><figcaption class="caption">Riesenbank im Landkreis</figcaption></figure>
+        <div class="rows mt-l reveal">
+          <div class="row">
+            <div class="row-title">Hardware</div>
+            <p class="row-desc">Mit einer digitalen Stele (Verleih durch die Agentur) f&uuml;hren wir die gew&uuml;nschte Aktion vor Ort durch. Eine eigenst&auml;ndige Durchf&uuml;hrung durch das Landratsamt ist m&ouml;glich.</p>
           </div>
-          <div class="slider-nav">
-            <button class="round round--prev" type="button" id="slide-prev" aria-label="Vorheriges Bild"></button>
-            <button class="round" type="button" id="slide-next" aria-label="N&auml;chstes Bild"></button>
+          <div class="row">
+            <div class="row-title">Software</div>
+            <p class="row-desc">Je nach Aktion w&auml;hlen und prompten wir die KI f&uuml;r das richtige Motiv, zum Beispiel die MHP Riesen. Einrichtung der Booth sowie E-Mail- oder Social-Media-Versand erfolgen agenturseitig.</p>
+          </div>
+          <div class="row">
+            <div class="row-title">Budget</div>
+            <div>
+              <p class="big-number">10.000 &euro;</p>
+              <p class="row-desc mt-s">Netto, Durchf&uuml;hrung einer Aktion. Exklusive medialer Begleitung - diese kann durch das Social-Media-Team des Landratsamts erfolgen.</p>
+            </div>
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- ===== Budget ===== -->
-    <section class="section divider" id="budget">
-      <div class="container">
-        <div class="head">
-          <p class="dk-sub">Budget auf einen Blick</p>
-          <h2 class="dk-h dk-h--xl">WAS KOSTET <span class="accent">GRO&szlig;ES?</span></h2>
+    <!-- AKTION 03: BAROCK -->
+    <section class="section section--light" id="barock">
+      <div class="wrap">
+
+        <span class="label reveal">Aktion 03 - Bl&uuml;hendes Barock</span>
+        <h2 class="h2 reveal">&bdquo;Wenn ich mal<br><em>gro&szlig;</em> bin&hellip;&ldquo;</h2>
+
+        <div class="split mt-l">
+          <figure class="reveal">
+            <div class="media media--square">
+              <img src="img/barock-wunschwand.jpg" alt="Familie an einer Wand mit der Aufschrift: Wenn ich mal gro&szlig; bin, im Hintergrund das Bl&uuml;hende Barock" loading="lazy">
+            </div>
+            <figcaption class="caption">XXL-Wand im Bl&uuml;henden Barock</figcaption>
+          </figure>
+
+          <div>
+            <div class="rows reveal">
+              <div class="row">
+                <div class="row-title">Ort</div>
+                <p class="row-desc">Bl&uuml;hendes Barock Ludwigsburg.</p>
+              </div>
+              <div class="row">
+                <div class="row-title">Eye&shy;catcher</div>
+                <p class="row-desc">Eine XXL-Wand mit dem Spruch &bdquo;Wenn ich mal gro&szlig; bin&hellip;&ldquo; und Zetteln zum Ausf&uuml;llen f&uuml;r Kinder.</p>
+              </div>
+              <div class="row">
+                <div class="row-title">Alternativ</div>
+                <p class="row-desc">Polaroid-Aktion: Fotos mit den Kids, die jede Familie mitnimmt.</p>
+              </div>
+            </div>
+
+            <div class="wall mt-m reveal">
+              <span class="label" style="margin-bottom:0">Live ausprobieren</span>
+              <p class="h3" style="margin-top: 8px">Wenn ich mal gro&szlig; bin&hellip;</p>
+              <ul class="wall-notes" id="wall-notes" aria-live="polite" aria-label="Zettel an der Wand"></ul>
+              <form class="wall-form" id="wall-form">
+                <label for="wish">Eigenen Zettel anheften</label>
+                <input id="wish" name="wish" type="text" maxlength="40" placeholder="z. B. Tier&auml;rztin" autocomplete="off">
+                <button class="btn btn--red" type="submit">Anheften</button>
+              </form>
+              <p class="wall-hint">Demo - es wird nichts gespeichert.</p>
+            </div>
+          </div>
         </div>
+
+      </div>
+    </section>
+
+    <!-- PODCAST -->
+    <section class="section section--white" id="podcast">
+      <div class="wrap">
+
+        <span class="label reveal">Medium - Podcast, digital</span>
+        <h2 class="h2 reveal">Wege ins<br><em>Soziale</em>.</h2>
+
+        <div class="split mt-l">
+          <figure class="reveal">
+            <div class="media media--wide">
+              <img src="img/podcast-big-plans.jpg" alt="Podcast-Player-Mockup: Big Plans, der Landkreispodcast Ludwigsburg" loading="lazy">
+            </div>
+            <figcaption class="caption">Mockup - Arbeitstitel &bdquo;Big Plans&ldquo;</figcaption>
+          </figure>
+          <div class="rows reveal">
+            <div class="row">
+              <div class="row-title">Idee</div>
+              <p class="row-desc">Im Podcast erz&auml;hlen Menschen aus dem Bereich Soziales &uuml;ber ihren Weg - &bdquo;wenn ich mal gro&szlig; bin&ldquo;. Die Idee ist direkt in die Erz&auml;hlung integrierbar.</p>
+            </div>
+            <div class="row">
+              <div class="row-title">Verl&auml;n&shy;gerung</div>
+              <p class="row-desc">Out of Home: Bus-Plakate mit QR-Code zum Podcast.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- OUT OF HOME -->
+    <section class="section section--light" id="ooh">
+      <div class="wrap">
+
+        <span class="label reveal">Weitere Ma&szlig;nahmen - Out of Home</span>
+        <h2 class="h2 reveal">Sichtbar in und<br>um <em>Ludwigsburg</em>.</h2>
+
+        <div class="split mt-l">
+          <figure class="reveal">
+            <div class="media media--wide">
+              <img src="img/plakat-jobcenter.jpg" alt="Plakatmotiv: Ich hab schon immer gewusst, der Junge sitzt mal im Jobcenter. Der hat halt Gro&szlig;es vor." loading="lazy">
+            </div>
+            <figcaption class="caption">Testimonial-Motiv Jobcenter</figcaption>
+          </figure>
+          <div class="rows reveal">
+            <div class="row">
+              <div class="row-title">Ziel</div>
+              <p class="row-desc">Durch gezielte Plakatierungen Sichtbarkeit schaffen - in und um Ludwigsburg.</p>
+            </div>
+            <div class="row">
+              <div class="row-title">Ma&szlig;&shy;nahmen</div>
+              <ul class="list">
+                <li>Gebuchte Plakate im Landkreis mit den Motiven der Testimonials aus dem Bereich Soziales</li>
+                <li>Mobile OOH an Kreisstra&szlig;en und auf Grundst&uuml;cken, die dem Landkreis geh&ouml;ren</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <span class="label mt-xl reveal">Look &amp; Feel</span>
         <div class="grid-2">
-          <table class="btable reveal">
-            <caption>Werte laut Ideenskizze</caption>
-            <thead><tr><th scope="col">Position</th><th scope="col" style="text-align:right">Netto</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">KI-Foto-/Videobooth<small>je Aktion, exkl. medialer Begleitung</small></th><td>10.000 &euro;</td></tr>
-              <tr><th scope="row">Out of Home gesamt<small>Plakate und Mobile OOH</small></th><td>ca. 20.000 &euro;</td></tr>
-              <tr class="sub"><th scope="row">davon Produktion</th><td>ca. 5.000 &euro;</td></tr>
-              <tr class="sub"><th scope="row">davon Media</th><td>ca. 10.000 &euro;</td></tr>
-              <tr class="sub"><th scope="row">davon Agenturleistung</th><td>ca. 5.000 &euro;</td></tr>
-            </tbody>
-          </table>
-          <div class="calc reveal">
-            <h3 class="dk-h dk-h--m" style="margin-bottom: 1.25rem">RECHENBEISPIEL</h3>
+          <figure class="reveal">
+            <div class="media media--wide"><img src="img/ooh-litfass.jpg" alt="Plakat an einer Litfa&szlig;s&auml;ule" loading="lazy"></div>
+            <figcaption class="caption">Litfa&szlig;s&auml;ule</figcaption>
+          </figure>
+          <figure class="reveal">
+            <div class="media media--wide"><img src="img/ooh-brett.jpg" alt="Aushang am Schwarzen Brett: Warum in die Ferne schweifen, wenn das Gro&szlig;e so nah liegt?" loading="lazy"></div>
+            <figcaption class="caption">Schwarzes Brett</figcaption>
+          </figure>
+          <figure class="reveal">
+            <div class="media media--wide"><img src="img/ooh-haltestelle-orange.jpg" alt="City-Light-Plakat an einer Haltestelle" loading="lazy"></div>
+            <figcaption class="caption">City-Light Haltestelle</figcaption>
+          </figure>
+          <figure class="reveal">
+            <div class="media media--wide"><img src="img/ooh-haltestelle-pink.jpg" alt="City-Light-Plakat, Variante Pink" loading="lazy"></div>
+            <figcaption class="caption">City-Light Variante</figcaption>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BUDGET -->
+    <section class="section section--white" id="budget">
+      <div class="wrap">
+
+        <span class="label reveal">Budget</span>
+        <h2 class="h2 reveal">Was kostet<br><em>Gro&szlig;es</em>?</h2>
+
+        <ul class="timeline timeline--budget reveal">
+          <li class="timeline-item">
+            <div class="timeline-date timeline-date--done">Je Aktion</div>
+            <div>
+              <div class="timeline-title">KI Foto-/Videobooth</div>
+              <p class="timeline-desc">Netto, Durchf&uuml;hrung einer Aktion, exkl. medialer Begleitung.</p>
+            </div>
+            <div class="timeline-value">10.000 &euro;</div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-date">OOH</div>
+            <div>
+              <div class="timeline-title">Produktion</div>
+              <p class="timeline-desc">Plakate und Mobile OOH.</p>
+            </div>
+            <div class="timeline-value">ca. 5.000 &euro;</div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-date">OOH</div>
+            <div>
+              <div class="timeline-title">Media</div>
+              <p class="timeline-desc">Gebuchte Plakatfl&auml;chen im Landkreis.</p>
+            </div>
+            <div class="timeline-value">ca. 10.000 &euro;</div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-date">OOH</div>
+            <div>
+              <div class="timeline-title">Agenturleistung</div>
+            </div>
+            <div class="timeline-value">ca. 5.000 &euro;</div>
+          </li>
+        </ul>
+
+        <div class="calc reveal">
+          <div>
             <fieldset>
-              <legend>Wie viele Booth-Aktionen?</legend>
-              <div class="seg">
-                <button class="btn btn--black btn--small" type="button" data-n="0" aria-pressed="false">0</button>
-                <button class="btn btn--black btn--small" type="button" data-n="1" aria-pressed="true">1</button>
-                <button class="btn btn--black btn--small" type="button" data-n="2" aria-pressed="false">2</button>
-                <button class="btn btn--black btn--small" type="button" data-n="3" aria-pressed="false">3</button>
+              <legend>Rechenbeispiel - Anzahl Booth-Aktionen</legend>
+              <div class="toggle" role="group" aria-label="Anzahl Booth-Aktionen">
+                <button type="button" data-n="0" aria-pressed="false">0</button>
+                <button type="button" data-n="1" aria-pressed="true">1</button>
+                <button type="button" data-n="2" aria-pressed="false">2</button>
+                <button type="button" data-n="3" aria-pressed="false">3</button>
               </div>
             </fieldset>
-            <label class="check"><input type="checkbox" id="ooh-check" checked> <span>Out of Home dazunehmen</span></label>
-            <p class="total" id="total" aria-live="polite">ca. 30.000 &euro;</p>
-            <p class="muted" id="total-note" style="margin:0">1 Booth-Aktion + Out of Home, exkl. medialer Begleitung</p>
+            <label class="check"><input type="checkbox" id="ooh-check" checked> Out of Home dazunehmen</label>
+          </div>
+          <div class="calc-total">
+            <p class="big-number" id="total" aria-live="polite">ca. 30.000 &euro;</p>
+            <p class="calc-note" id="total-note">1 Booth-Aktion + Out of Home, netto</p>
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- ===== Next meeting ===== -->
-    <section class="section bg-red" id="gespraech">
-      <div class="container">
-        <p class="dk-sub">F&uuml;r unser n&auml;chstes Gespr&auml;ch</p>
-        <h2 class="dk-h dk-h--xl">WAS WIR GEMEINSAM KL&Auml;REN.</h2>
-        <ol class="agenda">
-          <li class="reveal"><div><h3 class="dk-h dk-h--s">WELCHE AKTION ZUERST?</h3><p>Gro&szlig;es Kino, Riesen und Riesentiere oder &bdquo;Wenn ich mal gro&szlig; bin&hellip;&ldquo;: Womit starten wir?</p></div></li>
-          <li class="reveal"><div><h3 class="dk-h dk-h--s">ORTE UND PARTNER</h3><p>Welche Partner sprechen wir an: Kinos, MHP Riesen, Wilhelma, Bl&uuml;hendes Barock?</p></div></li>
-          <li class="reveal"><div><h3 class="dk-h dk-h--s">MEDIALE BEGLEITUNG</h3><p>&Uuml;bernimmt das Social-Media-Team des Landratsamts die Begleitung vor Ort, oder unterst&uuml;tzen wir?</p></div></li>
-          <li class="reveal"><div><h3 class="dk-h dk-h--s">TESTIMONIALS</h3><p>Wer aus dem Bereich Soziales erz&auml;hlt seine Geschichte auf Plakaten und im Podcast?</p></div></li>
-          <li class="reveal"><div><h3 class="dk-h dk-h--s">ZEITPLAN UND BUDGETRAHMEN</h3><p>Welche Aktionen passen in welchen Zeitraum und in welches Budget?</p></div></li>
+    <!-- NAECHSTES GESPRAECH -->
+    <section class="section section--red" id="gespraech">
+      <div class="wrap">
+
+        <span class="label reveal">F&uuml;r unser n&auml;chstes Gespr&auml;ch</span>
+        <h2 class="h2 reveal">Was wir<br>gemeinsam kl&auml;ren.</h2>
+
+        <ol class="perspektive-rows reveal">
+          <li class="perspektive-row">
+            <div>
+              <div class="perspektive-label">Frage 01</div>
+              <div class="perspektive-title">Start</div>
+            </div>
+            <p class="perspektive-desc">Gro&szlig;es Kino, Riesen und Riesentiere oder &bdquo;Wenn ich mal gro&szlig; bin&hellip;&ldquo; - womit starten wir?</p>
+          </li>
+          <li class="perspektive-row">
+            <div>
+              <div class="perspektive-label">Frage 02</div>
+              <div class="perspektive-title">Partner</div>
+            </div>
+            <p class="perspektive-desc">Welche Orte sprechen wir an: Kinos, MHP Riesen, Wilhelma, Bl&uuml;hendes Barock?</p>
+          </li>
+          <li class="perspektive-row">
+            <div>
+              <div class="perspektive-label">Frage 03</div>
+              <div class="perspektive-title">Begleitung</div>
+            </div>
+            <p class="perspektive-desc">&Uuml;bernimmt das Social-Media-Team des Landratsamts die mediale Begleitung vor Ort - oder unterst&uuml;tzen wir?</p>
+          </li>
+          <li class="perspektive-row">
+            <div>
+              <div class="perspektive-label">Frage 04</div>
+              <div class="perspektive-title">Testimonials</div>
+            </div>
+            <p class="perspektive-desc">Wer aus dem Bereich Soziales erz&auml;hlt seine Geschichte auf Plakaten und im Podcast?</p>
+          </li>
+          <li class="perspektive-row">
+            <div>
+              <div class="perspektive-label">Frage 05</div>
+              <div class="perspektive-title">Zeitplan</div>
+            </div>
+            <p class="perspektive-desc">Welche Aktionen passen in welchen Zeitraum und in welchen Budgetrahmen?</p>
+          </li>
         </ol>
+
+        <div class="mt-l reveal">
+          <a class="btn btn--white" href="#top">Zur&uuml;ck nach oben &uarr;</a>
+        </div>
+
       </div>
     </section>
+
   </main>
 
-  <footer class="dk-footer bg-black">
-    <div class="container">
-      <p class="dk-footer__logo">DIE KAVALLERIE<span class="accent">.</span></p>
-      <div class="dk-footer__row">
-        <span>Landratsamt Ludwigsburg &middot; Arbeitgebermarke &middot; Hero-Aktionen Dezernat 4</span>
-        <span>Ideenskizze R02 - Gespr&auml;chsgrundlage, Inhalte nicht final. &copy; Die Kavallerie</span>
-      </div>
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span class="footer-logo">Die Kavallerie</span>
+      <span class="footer-copy">&copy; 2026 Die Kavallerie - Ideenskizze f&uuml;r das Landratsamt Ludwigsburg, Inhalte nicht final</span>
     </div>
   </footer>
 
@@ -755,149 +1333,100 @@
     (function () {
       'use strict';
 
-      /* Mark media wrappers when an image or video file is missing */
+      /* Show placeholder when an image or video is missing */
       function markMissing(el) {
         var wrap = el.closest('.media');
         if (wrap) { wrap.classList.add('is-missing'); }
       }
-      document.querySelectorAll('.media img').forEach(function (img) {
-        img.addEventListener('error', function () { markMissing(img); });
-        if (img.complete && img.naturalWidth === 0) { markMissing(img); }
-      });
-      document.querySelectorAll('.media video').forEach(function (video) {
-        video.addEventListener('error', function () { markMissing(video); }, true);
-        var source = video.querySelector('source');
-        if (source) { source.addEventListener('error', function () { markMissing(video); }); }
+      document.querySelectorAll('.media img, .media video').forEach(function (el) {
+        el.addEventListener('error', function () { markMissing(el); });
+        if (el.tagName === 'IMG' && el.complete && el.naturalWidth === 0) { markMissing(el); }
       });
 
-      /* Header turns solid after scrolling past the top */
-      var header = document.getElementById('header');
-      function onScroll() { header.classList.toggle('scrolled', window.scrollY > 40); }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
-
-      /* Mobile overlay navigation */
-      var burger = document.getElementById('burger');
-      var overlay = document.getElementById('overlay');
-      function setNav(open) {
-        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        burger.setAttribute('aria-label', open ? 'Kapitel\u00fcbersicht schlie\u00dfen' : 'Kapitel\u00fcbersicht \u00f6ffnen');
-        overlay.classList.toggle('open', open);
-        document.body.classList.toggle('nav-open', open);
-      }
-      burger.addEventListener('click', function () { setNav(burger.getAttribute('aria-expanded') !== 'true'); });
-      overlay.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setNav(false); } });
-
-      /* Reveal on scroll */
+      /* Scroll reveal */
       var revealEls = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function (entries) {
+        var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
           });
-        }, { threshold: 0.12 });
-        revealEls.forEach(function (el) { io.observe(el); });
+        }, { threshold: 0.1 });
+        revealEls.forEach(function (el) { observer.observe(el); });
 
-        /* Highlight active chapter in the desktop nav */
-        var links = document.querySelectorAll('.dk-nav a');
+        /* Active chapter in header nav */
         var map = [];
-        links.forEach(function (link) {
-          var t = document.querySelector(link.getAttribute('href'));
-          if (t) { map.push({ link: link, el: t }); }
+        document.querySelectorAll('.header-nav a').forEach(function (link) {
+          var target = document.querySelector(link.getAttribute('href'));
+          if (target) { map.push({ link: link, el: target }); }
         });
-        var navIo = new IntersectionObserver(function (entries) {
+        var navObserver = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (!entry.isIntersecting) { return; }
             map.forEach(function (m) {
-              if (m.el === entry.target) { m.link.setAttribute('aria-current', 'true'); } else { m.link.removeAttribute('aria-current'); }
+              if (m.el === entry.target) { m.link.setAttribute('aria-current', 'true'); }
+              else { m.link.removeAttribute('aria-current'); }
             });
           });
         }, { rootMargin: '-45% 0px -50% 0px' });
-        map.forEach(function (m) { navIo.observe(m.el); });
+        map.forEach(function (m) { navObserver.observe(m.el); });
       } else {
-        revealEls.forEach(function (el) { el.classList.add('is-visible'); });
+        revealEls.forEach(function (el) { el.classList.add('visible'); });
       }
 
-      /* Compare toggle: on site cutout vs AI result */
+      /* Compare toggle: on site vs AI result */
       document.querySelectorAll('[data-compare]').forEach(function (card) {
-        var btns = card.querySelectorAll('[data-view]');
-        btns.forEach(function (btn) {
+        var buttons = card.querySelectorAll('[data-view]');
+        buttons.forEach(function (btn) {
           btn.addEventListener('click', function () {
-            var ai = btn.getAttribute('data-view') === 'ai';
-            card.classList.toggle('show-ai', ai);
-            btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+            card.classList.toggle('show-ai', btn.getAttribute('data-view') === 'ai');
+            buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
           });
-        });
-      });
-
-      /* Accordion */
-      document.querySelectorAll('.acc-trigger').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var open = btn.getAttribute('aria-expanded') === 'true';
-          btn.setAttribute('aria-expanded', open ? 'false' : 'true');
-          document.getElementById(btn.getAttribute('aria-controls')).hidden = open;
         });
       });
 
       /* Wish wall demo, in memory only */
       var wall = document.getElementById('wall-notes');
       var wallForm = document.getElementById('wall-form');
-      var colors = ['#ffff00', '#ff003c', '#f2f4f7', '#ffff00', '#1d1d1d'];
-      var count = 0;
-      function addNote(text, atStart) {
+      function addNote(text) {
         var li = document.createElement('li');
-        var c = colors[count % colors.length];
-        li.className = 'note' + ((c === '#ff003c' || c === '#1d1d1d') ? ' note--red' : '');
-        li.style.setProperty('--c', c);
-        li.style.setProperty('--r', ((count * 37) % 7 - 3) + 'deg');
+        li.className = 'wall-note';
         li.textContent = text;
-        count++;
-        if (atStart && wall.firstChild) { wall.insertBefore(li, wall.firstChild); } else { wall.appendChild(li); }
-        var notes = wall.querySelectorAll('.note');
-        if (notes.length > 12) { wall.removeChild(notes[notes.length - 1]); }
+        wall.insertBefore(li, wall.firstChild);
+        var notes = wall.querySelectorAll('.wall-note');
+        if (notes.length > 10) { wall.removeChild(notes[notes.length - 1]); }
       }
-      if (wall && wallForm) {
-        ['Feuerwehrfrau', 'Tierpfleger', 'Basketball-Profi', 'Erzieherin', 'Jemand, der hilft'].forEach(function (s) { addNote(s, false); });
-        wallForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var input = document.getElementById('wish');
-          var v = input.value.trim();
-          if (!v) { input.focus(); return; }
-          addNote(v, true);
-          input.value = '';
-          input.focus();
-        });
-      }
-
-      /* Look and feel slider buttons */
-      var slider = document.getElementById('slider');
-      function slide(dir) {
-        var item = slider.querySelector('figure');
-        var step = item ? item.getBoundingClientRect().width + 25 : 400;
-        slider.scrollBy({ left: dir * step, behavior: 'smooth' });
-      }
-      document.getElementById('slide-prev').addEventListener('click', function () { slide(-1); });
-      document.getElementById('slide-next').addEventListener('click', function () { slide(1); });
+      ['Jemand, der hilft', 'Erzieherin', 'Basketball-Profi', 'Tierpfleger', 'Feuerwehrfrau'].forEach(addNote);
+      wallForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = document.getElementById('wish');
+        var value = input.value.trim();
+        if (!value) { input.focus(); return; }
+        addNote(value);
+        input.value = '';
+        input.focus();
+      });
 
       /* Budget calculator */
-      var segBtns = document.querySelectorAll('.seg [data-n]');
+      var countButtons = document.querySelectorAll('[data-n]');
       var oohCheck = document.getElementById('ooh-check');
       var totalEl = document.getElementById('total');
-      var totalNote = document.getElementById('total-note');
+      var noteEl = document.getElementById('total-note');
       var booths = 1;
       function euro(n) { return n.toLocaleString('de-DE') + ' \u20ac'; }
       function update() {
         var sum = booths * 10000 + (oohCheck.checked ? 20000 : 0);
         totalEl.textContent = 'ca. ' + euro(sum);
-        var txt = booths + (booths === 1 ? ' Booth-Aktion' : ' Booth-Aktionen');
-        if (oohCheck.checked) { txt = txt + ' + Out of Home'; }
-        totalNote.textContent = txt + ', exkl. medialer Begleitung';
+        var text = booths + (booths === 1 ? ' Booth-Aktion' : ' Booth-Aktionen');
+        if (oohCheck.checked) { text = text + ' + Out of Home'; }
+        noteEl.textContent = text + ', netto';
       }
-      segBtns.forEach(function (btn) {
+      countButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
           booths = parseInt(btn.getAttribute('data-n'), 10);
-          segBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          countButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
           update();
         });
       });
@@ -905,5 +1434,6 @@
       update();
     })();
   </script>
+
 </body>
 </html>
