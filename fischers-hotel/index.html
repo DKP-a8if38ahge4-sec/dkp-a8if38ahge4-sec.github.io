@@ -7,7 +7,7 @@
 <meta name="description" content="Fischer&rsquo;s Hotel in M&ouml;ssingen zwischen Neckar und Schw&auml;bischer Alb. Drei Sterne. Und gern etwas mehr.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Kaushan+Script&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Young+Serif&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 /* ===== Design tokens ===== */
@@ -18,7 +18,6 @@
   --pad:clamp(20px,3.5vw,50px);
   --f-serif:'Young Serif',Georgia,serif;
   --f-sans:'Archivo','Helvetica Neue',Arial,sans-serif;
-  --f-logo:'Kaushan Script',cursive;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -38,16 +37,16 @@ button{font-family:inherit}
 .media::after{content:attr(data-label);position:absolute;left:10px;bottom:8px;font:500 11px/1.2 var(--f-sans);color:rgba(255,255,255,.75);letter-spacing:.04em}
 .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 
-/* ===== Logo (text version until SVG is available) ===== */
-.logo{font-family:var(--f-logo);line-height:.9;text-decoration:none;color:#fff;display:inline-flex;flex-direction:column;align-items:flex-end}
-.logo small{font-family:var(--f-sans);font-size:.2em;letter-spacing:.32em;font-weight:500;color:var(--leaf);margin-top:.1em}
+/* ===== Logo (vector wordmark, colors via --logo-a and --logo-b) ===== */
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.logo{display:inline-block;width:clamp(120px,14.7vw,212px);line-height:0;text-decoration:none}
+.logo svg,.house-logo svg{display:block;width:100%;height:auto}
 
 /* ===== Hero ===== */
 .hero{position:relative;height:clamp(560px,58.6vw,100vh);color:#fff}
 .hero>.media{position:absolute;inset:0;z-index:0;--ph:#7d8a74}
 .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 55%,rgba(0,0,0,.28))}
 .hero-top{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:clamp(18px,2.4vw,36px);display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
-.hero .logo{font-size:clamp(36px,3.8vw,56px)}
 .main-nav ul{list-style:none;margin:0;padding:7px 16px;display:flex;flex-wrap:wrap;gap:4px 24px;background:rgba(40,40,40,.38);backdrop-filter:blur(6px);font-size:13px}
 .main-nav a{text-decoration:none}
 .main-nav a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -148,13 +147,12 @@ button{font-family:inherit}
 .family .media{aspect-ratio:302/375;--ph:#a99a84}
 .houses{display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,110px);margin-top:clamp(60px,8vw,120px);padding-left:clamp(0px,1vw,14px)}
 .house{display:flex;flex-direction:column;align-items:center;gap:22px;text-decoration:none}
-.house-logo{display:flex;flex-direction:column;align-items:center;line-height:.9;min-height:64px;justify-content:center}
-.house-logo .script{font-family:var(--f-logo);font-size:clamp(32px,3vw,44px)}
-.house-logo .sub{font-size:9px;letter-spacing:.2em;font-weight:600;align-self:flex-end}
-.house-1 .house-logo{color:var(--green)}
-.house-2 .house-logo{color:var(--salmon)}
-.house-2 .script{font-size:clamp(18px,1.6vw,24px)}
-.house-2 .serif{font-family:var(--f-serif);font-size:clamp(26px,2.4vw,36px)}
+.house-logo{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:72px}
+.house-1 .house-logo{width:clamp(140px,12.6vw,182px);--logo-a:var(--green);--logo-b:transparent}
+.house-1 .sub{position:absolute;right:11%;bottom:4%;transform:rotate(-9deg);font-size:clamp(9px,.8vw,12px);font-weight:700;letter-spacing:.06em;color:var(--green)}
+.house-2 .house-logo{color:var(--salmon);--logo-a:var(--salmon);--logo-b:transparent}
+.house-2 .house-logo svg{width:clamp(70px,6.6vw,95px);margin-bottom:-2px}
+.house-2 .serif{font-family:var(--f-serif);font-size:clamp(26px,2.4vw,36px);line-height:1}
 .house-link{font-size:14px;font-weight:600;color:var(--ink)}
 .house-link i{color:var(--salmon);font-size:.8em;margin-left:4px}
 .house:hover .house-link{text-decoration:underline;text-underline-offset:3px}
@@ -217,7 +215,7 @@ button{font-family:inherit}
 .site-footer{background:var(--green);color:#fff;padding:clamp(40px,4.5vw,60px) var(--pad)}
 .footer-grid{display:grid;grid-template-columns:1fr 46.6%;gap:40px}
 .footer-col{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.site-footer .logo{font-size:clamp(56px,6.6vw,96px);align-self:flex-start}
+.site-footer .logo{width:clamp(200px,22.4vw,322px);align-self:flex-start}
 .site-footer address{font-style:normal;font-weight:600;font-size:15px;line-height:1.45}
 .site-footer address p{margin:0 0 14px}
 .site-footer address a{text-decoration:none}
@@ -255,13 +253,15 @@ button{font-family:inherit}
 </style>
 </head>
 <body>
+<!-- Brand wordmark: defined once, reused via <use> -->
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="fischers-logo" viewBox="56 45 849 333"><path style="fill:var(--logo-a,#fffaf1)" fill-rule="evenodd" d="M225.8 205l-2.2-0.2l-7.1 9.7l-9.2 8.5l-9.5 5l-10.8 3.2l0.3 10.1l4 1.5l5.5 4.5l2.2 4l1 4l0 62.5l-1.2 6l-3.8 7.7l-5.2 5.3l-7.8 5.2l0 12.3l0.8 0.7l60-10.2l1-0.8l-0-13.5l-4.8-5.5l-3.2-8l-0-97.5l-1.3-5l-2-3.7l-3.5-3.8zM336 179.8l-6 3.5l-6.8 1.8l-18.7-1.1l-7.8 1l-9.4 3l-8.8 5.3l-8 7l-6.2 8.2l-4.3 8.5l-3 10.3l-0.5 8.7l1.8 9.8l4.9 10l5.1 6l8.7 6.5l10 4.5l14.2 4l5.6 3l4.2 4.8l2 4.7l0 9.2l-2.2 6.3l-4.8 5.5l-5.5 2.2l-5-0.2l-4.8-1.5l-2.7-1.8l-4-4.4l-2.2-5.6l-0.8-3.9l1-7.3l2.5-6l-0.5-0.8l-8-0.4l-6.2 1.4l-4.6 2.3l-6.9 6.5l-4.1 6.8l-1.2 4.2l-0.5 9l1.5 7.2l2.2 4.8l4 5l6.8 5l7.5 3.8l11.7 2.9l8.5 0.3l11.3-2l6-2l10.2-5.2l7.5-5.8l7-8l4.8-8.5l4-14.5l0.5-13.8l-1.5-10.4l-5-11.8l-3.8-5.2l-5-5.3l-8-5.8l-10.5-5.2l-9.5-3.2l-5.2-3.1l-5-4.7l-2.8-6l0.3-4.5l3.2-6.5l3.8-3.3l6-1.7l6 0.5l5 2l3.5 3.5l4.7 6.7l10 0l4.5-15.5l3-6l4.5-6l0-1.2zM421.8 169.2l-12-0.5l-10.5 2.2l-10.2 5.1l-8.8 6.5l-9.2 10l-7.6 12l-5.4 13.2l-3.1 11.3l-1.9 14l-0.1 19l2.1 13.7l3.9 13.8l4.1 9l6.9 10.2l9.1 7.8l5.9 3l4.3 1.2l9.2 0.8l6.3-1l9.2-4l7.6-5.8l9.2-10.2l5-7.8l4.8-10l3.9-13.7l0.3-5.3l-1-4l-3.5-4.5l-1 0l-6.5 10.8l-8.8 8.2l-8.4 3.8l-7.6-0l-3.2-1l-5.2-3l-4.6-4.5l-4.2-7l-4-12.5l-1.5-14.3l0.5-13.2l1-6.8l2.2-8.2l3.3-7.5l3.2-4.8l3.6-3.2l4.7-2l3.2 0.2l3.1 1.5l1.7 1.8l2.2 4.2l1.3 6.3l0 8l-1.5 8.2l-2 5.3l0.2 1.2l2.8 1l5.5 0.3l3.2-0.5l4.8-2l7-6l5.5-9.3l2.2-9.2l-0.2-10.5l-2-6.3l-3.5-6l-3.8-3.7l-3.9-2.5zM186.2 152.5l-1 0l-2.5 2.2l-8.8 5.3l-8.9 3l-4.5 0.8l-11.3-0.1l-11-1l-15.5 0.3l-11.7 2l-8 2.2l-9.3 3.8l-18.7 10.2l-5.8 4.8l-3.7 4.2l-6.5 9.8l-0.5 12.2l7.2-0.5l6.3 2.5l4.7 5l1.5 3l1 4.5l-0.2 113.5l-2 7l-3 5.3l-4.8 4.5l-7.7 5.2l-0 12.5l0.5 0.5l79.2-13.5l2.3-1l-0-12.7l-8.8-1.3l-6.5-2.7l-5.2-4.8l-3.3-6.5l-0.7-4.2l-0-40l1.7-6.3l4.3-7.2l5.2-5l7-4l4-1.3l7-0.2l5.5 1.2l6.5 3l1.8-9.5l-0.3-11.7l-4-14.8l-1.2-2.5l-1.5-0.5l-8 1.3l-11 4.2l-7.8 5.3l-8.7 8.5l-0.8-1l0.3-38.5l0.7-3.8l4-8.7l6.3-6.3l8-4l9.2-0.7l4.5 1l5 2.2l6.8 6l4.5 7l2 10l6.2-0.7l4.5-8.3l2.8-7l4-16.2l1.2-18l-1-6.8zM233.5 140.2l-8.2-0.2l-5.1 1.7l-4 2.5l-5.2 5.2l-5 9.6l-1.8 9.2l0.8 7.5l1 3l3.2 5.8l3.5 3.2l3.8 2l7.2 1l5.3-1.2l4-2l6.7-6l5-8.8l2-7.7l0-7.8l-1-4.2l-4-7.3l-3.5-3.2zM637 136.2l-12.2-0.2l-8.8 1.9l-12.8 6.3l-9 7.2l-6.2 7l-7 10.5l-5.8 12.5l-4.2 15l-2 14.5l0 17.8l2 13l3.8 11.7l6.5 12l8 8.8l6.2 4.5l4 2l9.2 2.7l10.8 0.3l8.5-2l10.2-5.3l8.8-6.5l8.2-8.5l6.5-9.2l5-10.5l3-9.8l0-4l-4.5-5.7l-3.7-3.8l-0.8 0l-6.2 10.8l-8.5 9l-9 4.7l-4.2 1l-8 0l-5.8-2.2l-4.2-3.3l-5-6.7l-4-9l-1-5l16.5-11.8l18.5-10.2l11.2-5l10.2-3l0.8-0.8l1.5-7l0.2-11l-1-7.2l-2-7l-3.2-6.3l-5.8-6.2l-7.7-4.3zM626 156.8l3.2 2.8l2.8 6.2l1 4.5l0 8l-1 3l-28.5 23l-0.8-0.8l0-6.9l1-10l2.3-11.5l2.8-8l4-6.5l4.2-3.3l3.5-1.2l3.8-0zM761.8 117.2l-5.8-2l-6.7-0.2l-4.5 1l-5.2 3l-3.5 3.2l-5 6.8l-5 9.4l-3.8 9.3l-1.5-10.3l-2-6.7l-3.2-5.8l-3.5-4l-0.8 0l-8.5 9l-7.8 5.5l-9.2 4.3l-10.5 2.5l0 9.2l6.8 3.5l3 2.8l2 3.2l1.2 6l0.2 59l-0.5 7.3l-2 10.2l-2.2 6.3l-3.2 6l-5 6.5l-0 6l0.5 0.5l70.5-12l1.5-0.8l0.2-12.7l-1-0.8l-3 0.3l-4.2-0.8l-7-3.2l-5-4.8l-3.3-6.5l-1-4.2l0-44.8l1.2-6.2l2-5.5l4-6.8l3.3-3l3.2-1.5l3.3 0l2.8 1.3l2.2 2l1.2 2.5l-1 7l5.5 0.7l5-1.2l4.8-3l3.5-3.5l5.8-9.5l2-7l0.2-12.5l-1-3.5l-3.2-5.8l-4-4zM486.2 95l-4.2 6.5l-5.3 5.2l-7.2 5.3l-11.6 6l-6.4 2l-7.6 1l0.1 8.8l7.2 2.4l4 3.3l2.5 4.5l2.2 9.5l-0.2 126.5l-0.8 4.5l-2.9 8.2l-8.6 13.6l0.1 6.2l0.4 0.5l3.6-0.2l58.9-10.6l0.1-13.7l-6.6-2l-4.9-4.5l-2.3-4.5l-1-4l0-53.5l2-9.5l5-9.2l4.5-4.3l4.2-1.8l2.8 0.1l3.8 2l3 6l0.2 70.2l0.8 14.5l3 12l6.2 11.2l8.2 8.6l6.5 3.9l5.8 2.1l7 0.4l4-0.7l4-2l5-4.8l3.8-6.4l2-7.1l-7.3-3.7l-5.2-5.5l-3.3-6.2l-3-12.3l-2.2-20.8l-0-65.7l-1-10.8l-2-8.4l-4-7.8l-4.3-4l-4-2l-8.2-1.5l-9.3 0.5l-7 3l-6.5 5l-8.2 9.5l-6.1 9.3l-0.9 0.2l1.7-46.2l0.2-27.3l-0.4-2.5l-2.1-3.5l-3.2-3zM892.8 83l-6.8 3.8l-4 1.2l-8.2 0.5l-14.8-1l-9.2 1.5l-7.5 2.8l-6.2 3.2l-9 6.2l-8.8 9.5l-6 10.3l-4 13.2l-0.2 10.3l2 8.2l4 7.6l7.2 7.7l6.2 4.3l10 4.2l13.5 4.3l7.8 4.2l5 5.8l2 6l-0.8 7.7l-2 4l-3.5 3.8l-3 2l-5 1.7l-7.7 0l-5.5-2l-5.2-4.5l-2.3-3.7l-2-6.3l0-8l1.2-5l-0.7-1l-10-0.2l-6 2.2l-5 3.5l-5.2 6.5l-3 6.5l-1.3 6.8l0.2 7.5l2.8 8.2l3.5 5.3l5.2 5l8.5 4.7l11.8 3l11 0.3l11.8-2l8.5-3l8.2-4.3l9.8-7l8.7-9l4-5.7l4-7.5l2.8-7l2.2-9.3l0.8-13.7l-1.8-9l-4.2-9.5l-7-7.8l-6.8-4.5l-7.5-3.2l-17.8-5.3l-7.5-3l-5.5-4.7l-1.7-4l0.2-5.8l3-5.5l6-4.7l3.3-1.5l4-0.8l6.2 0.8l5 2.5l3.5 3.2l2 5.3l1 1l9.5-0.3l4.3-14l5-8.7l5-6zM794.5 47.2l-6.5 0.8l-7.5 4l-5 6l-2.8 8l0.3 8l2.5 6.5l5.5 6.2l7.8 4.2l3.2 4.3l1 4.8l-1 9.2l-2 5.5l-4 7.2l4 4.8l10.5-10l7.2-10.8l4-10.2l3.3-16.8l-0.2-11l-1-5l-2.3-5.2l-1.8-2.5l-6-5.2l-4.7-2z"/><path style="fill:var(--logo-b,#6a8966)" fill-rule="evenodd" d="M641.2 309.2l-8 1.2l-1 21.8l-1.2 1l-16 2.5l-0.3-9.2l0.8-12.1l-0.5-0.7l-8 1.5l-1.8 55.2l6.8-0.9l1.2-0.8l1-24.2l0.8-0.8l4.5-1l12.2-1.5l-0.8 24.2l0.5 0.6l8-1.8zM666.5 303.8l-5 1.2l-4.5 3.1l-2.8 3.4l-2 4.1l-2.2 11.7l0 11.8l2.2 9.4l3.8 6.3l3.2 3l3.3 1.8l7.2 0.9l4.3-0.7l4.5-2l5.2-5.5l2-4.2l1.8-8.1l0.2-15.2l-1-5.5l-2-5.2l-2.2-3.8l-3.5-3.5l-5.5-2.8zM667.2 311l5.5 0.5l3.2 2.5l2.8 5.2l1 5.8l-0.5 14l-1.2 6.5l-2.3 4.2l-2.2 2.1l-3 1.2l-3.8 0l-4.8-2.8l-3-5.4l-1-6.3l0.8-15l1.2-5.5l1.8-3.2l2.2-2.3zM724 294.8l-30.8 5.2l-1.7 1.1l0 6.9l10.5-1.7l1.8 1l-1.5 46.5l7.2-1l1-1l1.5-46.5l1.8-1l10.5-1.8l0.5-7.2zM757 289.2l-27.2 5l-2 54.5l0.7 0.8l23.5-4.1l4-1.2l0.5-6.2l-0.5-1.1l-19.2 3.1l-0.5-1.6l0.7-15.4l3.5-1.3l13.5-2l0.8-0.5l0.2-4.5l-0.2-1.8l-1-0.2l-15.8 2.8l-0.8-0.8l0.5-13.8l1.8-1.2l17-2.8l0.8-0.7l0.2-6.5zM775.2 286l-7 1.2l-1 1.1l-1.8 54.4l25.8-3.9l1-1.1l0-6.7l-16.8 2.8l-1.5-0.8l1.8-46.5z"/></symbol></svg>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
 <!-- Hero -->
 <header class="hero">
   <div class="media" data-label="img/hero.jpg"><img src="img/hero.jpg" alt="Das Brauhaus M&ouml;ssingen mit Biergarten, davor zwei Radfahrer"></div>
   <div class="hero-top">
-    <a class="logo" href="#" aria-label="Fischer&rsquo;s Hotel - Startseite">Fischer&rsquo;s<small>HOTEL</small></a>
+    <a class="logo" href="#" aria-label="Fischer&rsquo;s Hotel - Startseite"><svg viewBox="0 0 849 333" aria-hidden="true" focusable="false"><use href="#fischers-logo" width="849" height="333"/></svg></a>
     <nav class="main-nav" aria-label="Hauptnavigation">
       <ul>
         <li><a href="#zimmer">Zimmer</a></li>
@@ -404,11 +404,11 @@ button{font-family:inherit}
     </div>
     <div class="houses">
       <a class="house house-1" href="#">
-        <span class="house-logo" aria-hidden="true"><span class="script">Fischer&rsquo;s</span><span class="sub">BRAUHAUS</span></span>
+        <span class="house-logo" aria-hidden="true"><svg viewBox="0 0 849 333" aria-hidden="true" focusable="false"><use href="#fischers-logo" width="849" height="333"/></svg><span class="sub">BRAUHAUS</span></span>
         <span class="house-link">Zum Brauhaus<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
       </a>
       <a class="house house-2" href="#">
-        <span class="house-logo" aria-hidden="true"><span class="script">Fischer&rsquo;s</span><span class="serif">Neckarm&uuml;ller</span></span>
+        <span class="house-logo" aria-hidden="true"><svg viewBox="0 0 849 333" aria-hidden="true" focusable="false"><use href="#fischers-logo" width="849" height="333"/></svg><span class="serif">Neckarm&uuml;ller</span></span>
         <span class="house-link">Zum Gasthaus<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
       </a>
     </div>
@@ -503,7 +503,7 @@ button{font-family:inherit}
 <footer class="site-footer">
   <div class="footer-grid">
     <div class="footer-col">
-      <a class="logo" href="#" aria-label="Fischer&rsquo;s Hotel - nach oben">Fischer&rsquo;s<small>HOTEL</small></a>
+      <a class="logo" href="#" aria-label="Fischer&rsquo;s Hotel - nach oben"><svg viewBox="0 0 849 333" aria-hidden="true" focusable="false"><use href="#fischers-logo" width="849" height="333"/></svg></a>
       <address>
         <p>Auf der Lehr 30<br>72116 M&ouml;ssingen</p>
         <p><a href="tel:+49747395440">07473 9544-0</a><br><a href="mailto:info@fischers-hotel.de">info@fischers-hotel.de</a></p>
