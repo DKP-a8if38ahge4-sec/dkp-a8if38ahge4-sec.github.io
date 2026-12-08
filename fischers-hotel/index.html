@@ -8,253 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Young+Serif&display=swap">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<style>
-/* ===== Design tokens ===== */
-:root{
-  --cream:#f6efe7; --paper:#fffaf1; --green:#004631; --ink:#163927; --sage:#6a8966;
-  --sand:#cec3b6; --olive:#39463a; --moss:#51624e; --salmon:#e6aa92; --salmon-light:#ecbea2;
-  --night:#0f1300; --gold:#cdbb8f; --star:#c8785a; --leaf:#8fbf7a;
-  --pad:clamp(20px,3.5vw,50px);
-  --f-serif:'Young Serif',Georgia,serif;
-  --f-sans:'Archivo','Helvetica Neue',Arial,sans-serif;
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit}
-button{font-family:inherit}
-:focus-visible{outline:2px solid var(--salmon);outline-offset:3px}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip{position:absolute;left:12px;top:-60px;z-index:99;background:#fff;color:var(--green);padding:10px 14px}
-.skip:focus{top:12px}
-.h-sans{font-family:var(--f-sans);font-weight:600;font-stretch:112%;letter-spacing:-.01em;line-height:1.1;margin:0}
-.wide{font-stretch:125%;font-weight:300}
-
-/* ===== Image placeholder: colored block until the real image exists ===== */
-.media{position:relative;overflow:hidden;background:var(--ph,#8a8f7c)}
-.media::after{content:attr(data-label);position:absolute;left:10px;bottom:8px;font:500 11px/1.2 var(--f-sans);color:rgba(255,255,255,.75);letter-spacing:.04em}
-.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-
-/* ===== Logo (vector wordmark, colors via --logo-a and --logo-b) ===== */
-.sprite{position:absolute;width:0;height:0;overflow:hidden}
-.logo{display:inline-block;width:clamp(120px,14.7vw,212px);line-height:0;text-decoration:none}
-.logo svg,.house-logo svg{display:block;width:100%;height:auto}
-
-/* ===== Hero ===== */
-.hero{position:relative;height:clamp(560px,58.6vw,100vh);color:#fff}
-.hero>.media{position:absolute;inset:0;z-index:0;--ph:#7d8a74}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 55%,rgba(0,0,0,.28))}
-.hero-top{position:absolute;z-index:2;left:var(--pad);right:var(--pad);top:clamp(18px,2.4vw,36px);display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
-.main-nav ul{list-style:none;margin:0;padding:7px 16px;display:flex;flex-wrap:wrap;gap:4px 24px;background:rgba(40,40,40,.38);backdrop-filter:blur(6px);font-size:13px}
-.main-nav a{text-decoration:none}
-.main-nav a:hover{text-decoration:underline;text-underline-offset:3px}
-.hero h1{position:absolute;z-index:2;left:var(--pad);top:55%;margin:0;font-family:var(--f-serif);font-weight:400;font-size:clamp(38px,3.9vw,58px);line-height:.92}
-.hero-book{position:absolute;z-index:2;right:var(--pad);bottom:clamp(20px,2.4vw,34px);display:flex;align-items:center;gap:clamp(10px,1.2vw,18px)}
-.hero-date{background:none;border:0;color:#fff;cursor:pointer;padding:2px 4px;display:flex;flex-direction:column;align-items:flex-start;line-height:1}
-.hero-date .d{font-size:clamp(26px,2.4vw,34px);font-weight:500}
-.hero-date .m{font-size:11px;margin-top:4px}
-.hero-date .m i{font-size:9px;margin-left:4px}
-.hero-book .sep{width:1px;height:42px;background:rgba(255,255,255,.6)}
-.hero-cta{display:flex;flex-direction:column;width:clamp(96px,7.8vw,112px)}
-.hero-cta a{display:block;text-align:center;font-size:12px;font-weight:600;padding:8px 6px;text-decoration:none}
-.hero-cta .light{background:#fff;color:var(--ink)}
-.hero-cta .dark{background:var(--green);color:#fff}
-.hero-cta a:hover{filter:brightness(1.08)}
-
-/* ===== Intro ===== */
-.intro{padding:clamp(80px,11vw,160px) var(--pad) clamp(110px,15vw,210px)}
-.intro p{margin:0;max-width:27em;font-size:clamp(26px,3.45vw,50px);line-height:1.02;font-stretch:125%;font-weight:300;color:var(--green)}
-.intro a{color:var(--salmon);text-decoration:none}
-.intro a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
-.arrow{font-size:.6em;vertical-align:.3em}
-
-/* ===== Lounge image ===== */
-.lounge{aspect-ratio:648/275;--ph:#9a8a72}
-
-/* ===== Rooms ===== */
-.rooms{background:var(--moss);color:#fff;padding:clamp(60px,7vw,100px) var(--pad) clamp(100px,14vw,200px)}
-.rooms h2{font-size:clamp(22px,2.2vw,32px);margin-bottom:clamp(24px,2.6vw,38px)}
-.room-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:1.5vw;row-gap:clamp(16px,2vw,28px);align-items:start}
-.room{margin:0}
-.room .media{--ph:#8b8170}
-.room-a{grid-column:1}
-.room-a .media{aspect-ratio:298/215}
-.room-b{grid-column:2;width:75%}
-.room-b .media{aspect-ratio:223/268}
-.room-c{grid-column:1;width:83%}
-.room-c .media{aspect-ratio:247/292}
-.room-d{grid-column:2;margin-top:4vw}
-.room-d .media{aspect-ratio:297/215}
-.room figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;font-stretch:125%;font-weight:300;font-size:clamp(13px,1.1vw,16px)}
-.amen{list-style:none;margin:0;padding:0;display:flex;gap:4px}
-.amen li{width:22px;height:18px;border:1px solid rgba(255,255,255,.7);border-radius:3px;display:grid;place-items:center;font-size:9px;font-weight:600;font-stretch:100%}
-
-/* ===== Service ===== */
-.service{padding:clamp(70px,9vw,130px) 0 clamp(110px,15vw,190px)}
-.service h2{padding-inline:var(--pad);font-size:clamp(26px,2.9vw,42px);color:var(--ink);margin-bottom:clamp(36px,4.5vw,64px)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,.8vw,12px)}
-.card{min-height:clamp(320px,28vw,405px);padding:clamp(44px,6.5vw,96px) clamp(22px,2.3vw,34px) 34px}
-.card-icons{display:flex;gap:18px;font-size:clamp(26px,2.4vw,36px);margin-bottom:clamp(20px,2.3vw,32px)}
-.card h3{font-size:clamp(20px,1.8vw,26px);margin-bottom:14px}
-.card p{margin:0;max-width:27em;font-size:clamp(13px,1vw,15px);line-height:1.38}
-.card-1{background:var(--green);color:#fff}
-.card-2{background:var(--sage);color:#fff}
-.card-3{background:var(--sand);color:var(--ink)}
-.card-3 .card-icons{color:var(--green)}
-.badge-24{display:inline-grid;place-items:center;font:700 .38em/1 var(--f-sans);border:2px solid currentColor;border-radius:4px;padding:.25em .3em;align-self:center}
-
-/* ===== Region collage ===== */
-.region{background:var(--olive);color:#fff;position:relative}
-.collage{position:relative;aspect-ratio:648/460}
-.collage .media{position:absolute;--ph:#6f7a68}
-.c1{left:10%;top:15.6%;width:17.8%;height:16.5%}
-.c2{left:32%;top:27.8%;width:13.9%;height:13%}
-.c3{left:54.5%;top:12.4%;width:23.8%;height:22%}
-.c4{left:75.5%;top:2.4%;width:18.7%;height:19.6%}
-.c5{left:17.9%;top:57.6%;width:21.3%;height:13%}
-.c6{left:8.8%;top:64.3%;width:15.4%;height:32%}
-.c7{left:82.6%;top:56.5%;width:17.4%;height:17.4%}
-.c8{left:58.5%;top:70.9%;width:29.5%;height:27.6%}
-.region h2{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%);width:max-content;margin:0;text-align:center;font-family:var(--f-serif);font-weight:400;font-size:clamp(26px,3.6vw,52px);line-height:1.18}
-.albcard{display:inline-block;position:relative;width:2.5em;height:1.6em;margin:0 .3em -.35em 0;transform:rotate(-12deg);border-radius:.12em;overflow:hidden;background:radial-gradient(120% 70% at 30% 0%,#8fd07d 0 38%,transparent 39%),radial-gradient(130% 80% at 90% 10%,#5fb85a 0 45%,transparent 46%),#2f9a45;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.albcard span{position:absolute;left:.3em;bottom:.22em;font:700 .3em/1 var(--f-sans);color:#fff}
-.video{position:absolute;z-index:4;left:27%;top:89%;width:45.8%;aspect-ratio:297/132;background:var(--night);display:grid;place-items:center}
-.video button{width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-size:20px;cursor:pointer}
-.video button:hover{background:rgba(255,255,255,.1)}
-.video-space{height:calc(12.6vw + 9vw)}
-
-/* ===== Stories ===== */
-.stories{background:var(--paper);padding:clamp(60px,8vw,120px) 0 clamp(80px,10vw,140px)}
-.track{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;align-items:flex-start}
-.story-track{gap:clamp(10px,1.4vw,22px);padding:0 calc(var(--pad) / 2) 16px}
-.story{flex:0 0 auto;scroll-snap-align:start;border-bottom:1px solid var(--gold);padding-bottom:clamp(16px,1.6vw,24px)}
-.story .media{--ph:#a8a08c}
-.s1{width:27.8vw}.s1 .media{aspect-ratio:180/222}
-.s2{width:17.9vw}.s2 .media{aspect-ratio:116/158}
-.s3{width:37.5vw}.s3 .media{aspect-ratio:243/242}
-.s4{width:27.8vw}.s4 .media{aspect-ratio:180/215}
-.story h3{font-family:var(--f-serif);font-weight:400;font-size:clamp(20px,1.75vw,25px);line-height:1.1;margin:14px 0 12px;color:#2f3a2c}
-.story p{margin:0;font-size:13px;line-height:1.45;color:#3a3a33}
-
-/* ===== Family ===== */
-.family{padding:clamp(40px,5vw,70px) var(--pad) clamp(80px,10vw,150px);color:var(--green)}
-.family h2{font-family:var(--f-serif);font-weight:400;font-size:clamp(40px,5.6vw,82px);line-height:.98;margin:0 0 clamp(50px,6vw,90px)}
-.family-grid{display:grid;grid-template-columns:43% 46.6%;justify-content:space-between;align-items:start}
-.family h3{font-size:clamp(20px,2.2vw,32px);margin:clamp(20px,2.5vw,36px) 0 clamp(36px,4vw,60px)}
-.family p{font-stretch:125%;font-weight:300;font-size:clamp(16px,1.7vw,25px);line-height:1.18;margin:0 0 1.1em}
-.family .media{aspect-ratio:302/375;--ph:#a99a84}
-.houses{display:flex;flex-wrap:wrap;gap:clamp(40px,7vw,110px);margin-top:clamp(60px,8vw,120px);padding-left:clamp(0px,1vw,14px)}
-.house{display:flex;flex-direction:column;align-items:center;gap:22px;text-decoration:none}
-.house-logo{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:72px}
-.house-1 .house-logo{width:clamp(140px,12.6vw,182px);--logo-a:var(--green);--logo-b:transparent}
-.house-1 .sub{position:absolute;right:11%;bottom:4%;transform:rotate(-9deg);font-size:clamp(9px,.8vw,12px);font-weight:700;letter-spacing:.06em;color:var(--green)}
-.house-2 .house-logo{color:var(--salmon);--logo-a:var(--salmon);--logo-b:transparent}
-.house-2 .house-logo svg{width:clamp(70px,6.6vw,95px);margin-bottom:-2px}
-.house-2 .serif{font-family:var(--f-serif);font-size:clamp(26px,2.4vw,36px);line-height:1}
-.house-link{font-size:14px;font-weight:600;color:var(--ink)}
-.house-link i{color:var(--salmon);font-size:.8em;margin-left:4px}
-.house:hover .house-link{text-decoration:underline;text-underline-offset:3px}
-
-/* ===== Reviews ===== */
-.reviews{padding:clamp(40px,5vw,80px) 0 clamp(80px,10vw,140px)}
-.reviews h2{padding-inline:var(--pad);font-size:clamp(24px,2.3vw,34px);color:var(--green);margin-bottom:clamp(30px,3.5vw,50px)}
-.review-track{gap:clamp(6px,.6vw,10px);padding-bottom:12px;align-items:stretch}
-.review{flex:0 0 clamp(290px,37vw,535px);scroll-snap-align:start;background:var(--paper);padding:clamp(18px,1.8vw,28px);display:flex;flex-direction:column;margin:0}
-.review-top{display:flex;justify-content:space-between;font-size:11px;color:#8a7e70;margin-bottom:22px}
-.stars{color:var(--star);letter-spacing:2px;font-size:12px}
-.review blockquote{margin:0 0 26px;font-size:clamp(14px,1.25vw,18px);line-height:1.32;color:#2d2d27}
-.review figcaption{display:flex;align-items:center;gap:10px;margin-top:auto;font-size:13px}
-.avatar{width:30px;height:30px;background:#cbbfae;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff}
-.scores{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(30px,4vw,60px);margin-top:clamp(50px,5vw,80px);text-align:center;padding-inline:var(--pad)}
-.score b{display:block;font-weight:500;font-size:clamp(30px,2.9vw,42px);letter-spacing:-.02em;color:#1f2a22;line-height:1.2}
-.score span{font-size:12px;color:#6f6a62}
-
-/* ===== Booking panel ===== */
-.booking{background:var(--olive);padding:clamp(60px,5.5vw,80px) var(--pad)}
-.panel{max-width:590px;margin:0 auto;background:var(--salmon);color:#2b2620}
-.panel-head{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
-.panel h2{font-weight:500;font-stretch:100%;font-size:clamp(22px,1.9vw,28px)}
-.icon-btn{background:none;border:0;padding:6px;cursor:pointer;font-size:22px;color:inherit;transition:transform .2s}
-.icon-btn[aria-expanded="false"]{transform:rotate(45deg)}
-.guests{padding:0 22px 24px 40px}
-.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin:6px 0 14px}
-.counter-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-weight:600;font-size:14px}
-.counter{display:flex;align-items:center;gap:10px}
-.counter button{width:30px;height:30px;border:1px solid rgba(43,38,32,.55);background:transparent;cursor:pointer;font-size:14px;color:inherit}
-.counter button:hover:not(:disabled){background:rgba(255,255,255,.25)}
-.counter button:disabled{opacity:.35;cursor:not-allowed}
-.counter output{min-width:18px;text-align:center;font-weight:600}
-.link-btn{background:none;border:0;padding:0;margin-top:14px;cursor:pointer;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:inherit}
-.link-btn+.link-btn{margin-left:16px}
-.acc{border-top:1px solid rgba(43,38,32,.35)}
-.acc-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:none;border:0;cursor:pointer;color:inherit;font:500 clamp(19px,1.7vw,24px)/1.2 var(--f-sans);text-align:left}
-.acc-btn i{font-size:16px;transition:transform .2s}
-.acc-btn[aria-expanded="true"] i{transform:rotate(180deg)}
-.acc-body{padding:4px 22px 20px}
-.acc-body[hidden]{display:none}
-.date-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.date-fields label,.room-opt{font-size:12px;font-weight:600}
-.date-fields input{display:block;width:100%;margin-top:6px;padding:10px;border:1px solid rgba(43,38,32,.45);background:#fffaf1;font:500 14px var(--f-sans);color:inherit}
-.room-opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid rgba(43,38,32,.15);cursor:pointer}
-.room-opt span{display:flex;gap:10px;align-items:center}
-.room-opt input{accent-color:var(--green)}
-.selection{margin:0 22px;background:var(--salmon-light);padding:16px 22px 18px}
-.selection strong{display:block;font-size:17px;font-weight:600;margin:2px 0 6px}
-.selection small{font-size:12px;color:#7a5c48}
-.panel-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px 22px 22px}
-.btn{display:flex;justify-content:center;align-items:center;min-height:46px;font:600 14px var(--f-sans);border:1px solid var(--green);cursor:pointer;text-decoration:none}
-.btn-light{background:#fffaf1;color:var(--ink);border-color:rgba(0,0,0,.25)}
-.btn-dark{background:var(--green);color:#fff}
-.btn:hover{filter:brightness(1.06)}
-.status{margin:0;padding:0 22px 20px;font-size:13px}
-.status:empty{display:none}
-
-/* ===== Footer ===== */
-.site-footer{background:var(--green);color:#fff;padding:clamp(40px,4.5vw,60px) var(--pad)}
-.footer-grid{display:grid;grid-template-columns:1fr 46.6%;gap:40px}
-.footer-col{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.site-footer .logo{width:clamp(200px,22.4vw,322px);align-self:flex-start}
-.site-footer address{font-style:normal;font-weight:600;font-size:15px;line-height:1.45}
-.site-footer address p{margin:0 0 14px}
-.site-footer address a{text-decoration:none}
-.site-footer address a:hover{text-decoration:underline}
-.claim{font-family:var(--f-serif);font-size:clamp(22px,2vw,30px);line-height:1.05;margin:0 0 20px}
-.legal{list-style:none;margin:0;padding:0;font-size:11px;line-height:1.6;color:#6e9a7a;max-width:300px}
-.legal li{display:inline}
-.legal li+li::before{content:" \00B7  "}
-.legal a{text-decoration:none}
-.legal a:hover{color:#fff}
-.footer-grid .media{aspect-ratio:302/233;--ph:#7b8a80}
-
-/* ===== Responsive ===== */
-@media (max-width:860px){
-  .cards{grid-template-columns:1fr}
-  .family-grid,.footer-grid{grid-template-columns:1fr}
-  .family-grid .media{margin-top:30px}
-  .s1,.s4{width:62vw}.s2{width:46vw}.s3{width:80vw}
-}
-@media (max-width:720px){
-  .main-nav ul{gap:4px 14px;padding:6px 10px;font-size:12px}
-  .room-grid{grid-template-columns:1fr}
-  .room-a,.room-b,.room-c,.room-d{grid-column:1;width:100%;margin-top:0}
-  .collage{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:50px var(--pad) 0}
-  .collage .media{position:relative;left:auto;top:auto;width:auto;height:auto;aspect-ratio:4/3}
-  .region h2{position:static;transform:none;width:auto;grid-column:1/-1;order:-1;margin:0 0 28px}
-  .video{position:relative;left:auto;top:auto;width:auto;grid-column:1/-1;margin-top:20px;margin-bottom:-60px}
-  .video-space{height:110px}
-  .hero h1{top:auto;bottom:120px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *{transition:none!important}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <!-- Brand wordmark: defined once, reused via <use> -->
 <svg class="sprite" aria-hidden="true" focusable="false"><symbol id="fischers-logo" viewBox="56 45 849 333"><path style="fill:var(--logo-a,#fffaf1)" fill-rule="evenodd" d="M225.8 205l-2.2-0.2l-7.1 9.7l-9.2 8.5l-9.5 5l-10.8 3.2l0.3 10.1l4 1.5l5.5 4.5l2.2 4l1 4l0 62.5l-1.2 6l-3.8 7.7l-5.2 5.3l-7.8 5.2l0 12.3l0.8 0.7l60-10.2l1-0.8l-0-13.5l-4.8-5.5l-3.2-8l-0-97.5l-1.3-5l-2-3.7l-3.5-3.8zM336 179.8l-6 3.5l-6.8 1.8l-18.7-1.1l-7.8 1l-9.4 3l-8.8 5.3l-8 7l-6.2 8.2l-4.3 8.5l-3 10.3l-0.5 8.7l1.8 9.8l4.9 10l5.1 6l8.7 6.5l10 4.5l14.2 4l5.6 3l4.2 4.8l2 4.7l0 9.2l-2.2 6.3l-4.8 5.5l-5.5 2.2l-5-0.2l-4.8-1.5l-2.7-1.8l-4-4.4l-2.2-5.6l-0.8-3.9l1-7.3l2.5-6l-0.5-0.8l-8-0.4l-6.2 1.4l-4.6 2.3l-6.9 6.5l-4.1 6.8l-1.2 4.2l-0.5 9l1.5 7.2l2.2 4.8l4 5l6.8 5l7.5 3.8l11.7 2.9l8.5 0.3l11.3-2l6-2l10.2-5.2l7.5-5.8l7-8l4.8-8.5l4-14.5l0.5-13.8l-1.5-10.4l-5-11.8l-3.8-5.2l-5-5.3l-8-5.8l-10.5-5.2l-9.5-3.2l-5.2-3.1l-5-4.7l-2.8-6l0.3-4.5l3.2-6.5l3.8-3.3l6-1.7l6 0.5l5 2l3.5 3.5l4.7 6.7l10 0l4.5-15.5l3-6l4.5-6l0-1.2zM421.8 169.2l-12-0.5l-10.5 2.2l-10.2 5.1l-8.8 6.5l-9.2 10l-7.6 12l-5.4 13.2l-3.1 11.3l-1.9 14l-0.1 19l2.1 13.7l3.9 13.8l4.1 9l6.9 10.2l9.1 7.8l5.9 3l4.3 1.2l9.2 0.8l6.3-1l9.2-4l7.6-5.8l9.2-10.2l5-7.8l4.8-10l3.9-13.7l0.3-5.3l-1-4l-3.5-4.5l-1 0l-6.5 10.8l-8.8 8.2l-8.4 3.8l-7.6-0l-3.2-1l-5.2-3l-4.6-4.5l-4.2-7l-4-12.5l-1.5-14.3l0.5-13.2l1-6.8l2.2-8.2l3.3-7.5l3.2-4.8l3.6-3.2l4.7-2l3.2 0.2l3.1 1.5l1.7 1.8l2.2 4.2l1.3 6.3l0 8l-1.5 8.2l-2 5.3l0.2 1.2l2.8 1l5.5 0.3l3.2-0.5l4.8-2l7-6l5.5-9.3l2.2-9.2l-0.2-10.5l-2-6.3l-3.5-6l-3.8-3.7l-3.9-2.5zM186.2 152.5l-1 0l-2.5 2.2l-8.8 5.3l-8.9 3l-4.5 0.8l-11.3-0.1l-11-1l-15.5 0.3l-11.7 2l-8 2.2l-9.3 3.8l-18.7 10.2l-5.8 4.8l-3.7 4.2l-6.5 9.8l-0.5 12.2l7.2-0.5l6.3 2.5l4.7 5l1.5 3l1 4.5l-0.2 113.5l-2 7l-3 5.3l-4.8 4.5l-7.7 5.2l-0 12.5l0.5 0.5l79.2-13.5l2.3-1l-0-12.7l-8.8-1.3l-6.5-2.7l-5.2-4.8l-3.3-6.5l-0.7-4.2l-0-40l1.7-6.3l4.3-7.2l5.2-5l7-4l4-1.3l7-0.2l5.5 1.2l6.5 3l1.8-9.5l-0.3-11.7l-4-14.8l-1.2-2.5l-1.5-0.5l-8 1.3l-11 4.2l-7.8 5.3l-8.7 8.5l-0.8-1l0.3-38.5l0.7-3.8l4-8.7l6.3-6.3l8-4l9.2-0.7l4.5 1l5 2.2l6.8 6l4.5 7l2 10l6.2-0.7l4.5-8.3l2.8-7l4-16.2l1.2-18l-1-6.8zM233.5 140.2l-8.2-0.2l-5.1 1.7l-4 2.5l-5.2 5.2l-5 9.6l-1.8 9.2l0.8 7.5l1 3l3.2 5.8l3.5 3.2l3.8 2l7.2 1l5.3-1.2l4-2l6.7-6l5-8.8l2-7.7l0-7.8l-1-4.2l-4-7.3l-3.5-3.2zM637 136.2l-12.2-0.2l-8.8 1.9l-12.8 6.3l-9 7.2l-6.2 7l-7 10.5l-5.8 12.5l-4.2 15l-2 14.5l0 17.8l2 13l3.8 11.7l6.5 12l8 8.8l6.2 4.5l4 2l9.2 2.7l10.8 0.3l8.5-2l10.2-5.3l8.8-6.5l8.2-8.5l6.5-9.2l5-10.5l3-9.8l0-4l-4.5-5.7l-3.7-3.8l-0.8 0l-6.2 10.8l-8.5 9l-9 4.7l-4.2 1l-8 0l-5.8-2.2l-4.2-3.3l-5-6.7l-4-9l-1-5l16.5-11.8l18.5-10.2l11.2-5l10.2-3l0.8-0.8l1.5-7l0.2-11l-1-7.2l-2-7l-3.2-6.3l-5.8-6.2l-7.7-4.3zM626 156.8l3.2 2.8l2.8 6.2l1 4.5l0 8l-1 3l-28.5 23l-0.8-0.8l0-6.9l1-10l2.3-11.5l2.8-8l4-6.5l4.2-3.3l3.5-1.2l3.8-0zM761.8 117.2l-5.8-2l-6.7-0.2l-4.5 1l-5.2 3l-3.5 3.2l-5 6.8l-5 9.4l-3.8 9.3l-1.5-10.3l-2-6.7l-3.2-5.8l-3.5-4l-0.8 0l-8.5 9l-7.8 5.5l-9.2 4.3l-10.5 2.5l0 9.2l6.8 3.5l3 2.8l2 3.2l1.2 6l0.2 59l-0.5 7.3l-2 10.2l-2.2 6.3l-3.2 6l-5 6.5l-0 6l0.5 0.5l70.5-12l1.5-0.8l0.2-12.7l-1-0.8l-3 0.3l-4.2-0.8l-7-3.2l-5-4.8l-3.3-6.5l-1-4.2l0-44.8l1.2-6.2l2-5.5l4-6.8l3.3-3l3.2-1.5l3.3 0l2.8 1.3l2.2 2l1.2 2.5l-1 7l5.5 0.7l5-1.2l4.8-3l3.5-3.5l5.8-9.5l2-7l0.2-12.5l-1-3.5l-3.2-5.8l-4-4zM486.2 95l-4.2 6.5l-5.3 5.2l-7.2 5.3l-11.6 6l-6.4 2l-7.6 1l0.1 8.8l7.2 2.4l4 3.3l2.5 4.5l2.2 9.5l-0.2 126.5l-0.8 4.5l-2.9 8.2l-8.6 13.6l0.1 6.2l0.4 0.5l3.6-0.2l58.9-10.6l0.1-13.7l-6.6-2l-4.9-4.5l-2.3-4.5l-1-4l0-53.5l2-9.5l5-9.2l4.5-4.3l4.2-1.8l2.8 0.1l3.8 2l3 6l0.2 70.2l0.8 14.5l3 12l6.2 11.2l8.2 8.6l6.5 3.9l5.8 2.1l7 0.4l4-0.7l4-2l5-4.8l3.8-6.4l2-7.1l-7.3-3.7l-5.2-5.5l-3.3-6.2l-3-12.3l-2.2-20.8l-0-65.7l-1-10.8l-2-8.4l-4-7.8l-4.3-4l-4-2l-8.2-1.5l-9.3 0.5l-7 3l-6.5 5l-8.2 9.5l-6.1 9.3l-0.9 0.2l1.7-46.2l0.2-27.3l-0.4-2.5l-2.1-3.5l-3.2-3zM892.8 83l-6.8 3.8l-4 1.2l-8.2 0.5l-14.8-1l-9.2 1.5l-7.5 2.8l-6.2 3.2l-9 6.2l-8.8 9.5l-6 10.3l-4 13.2l-0.2 10.3l2 8.2l4 7.6l7.2 7.7l6.2 4.3l10 4.2l13.5 4.3l7.8 4.2l5 5.8l2 6l-0.8 7.7l-2 4l-3.5 3.8l-3 2l-5 1.7l-7.7 0l-5.5-2l-5.2-4.5l-2.3-3.7l-2-6.3l0-8l1.2-5l-0.7-1l-10-0.2l-6 2.2l-5 3.5l-5.2 6.5l-3 6.5l-1.3 6.8l0.2 7.5l2.8 8.2l3.5 5.3l5.2 5l8.5 4.7l11.8 3l11 0.3l11.8-2l8.5-3l8.2-4.3l9.8-7l8.7-9l4-5.7l4-7.5l2.8-7l2.2-9.3l0.8-13.7l-1.8-9l-4.2-9.5l-7-7.8l-6.8-4.5l-7.5-3.2l-17.8-5.3l-7.5-3l-5.5-4.7l-1.7-4l0.2-5.8l3-5.5l6-4.7l3.3-1.5l4-0.8l6.2 0.8l5 2.5l3.5 3.2l2 5.3l1 1l9.5-0.3l4.3-14l5-8.7l5-6zM794.5 47.2l-6.5 0.8l-7.5 4l-5 6l-2.8 8l0.3 8l2.5 6.5l5.5 6.2l7.8 4.2l3.2 4.3l1 4.8l-1 9.2l-2 5.5l-4 7.2l4 4.8l10.5-10l7.2-10.8l4-10.2l3.3-16.8l-0.2-11l-1-5l-2.3-5.2l-1.8-2.5l-6-5.2l-4.7-2z"/><path style="fill:var(--logo-b,#6a8966)" fill-rule="evenodd" d="M641.2 309.2l-8 1.2l-1 21.8l-1.2 1l-16 2.5l-0.3-9.2l0.8-12.1l-0.5-0.7l-8 1.5l-1.8 55.2l6.8-0.9l1.2-0.8l1-24.2l0.8-0.8l4.5-1l12.2-1.5l-0.8 24.2l0.5 0.6l8-1.8zM666.5 303.8l-5 1.2l-4.5 3.1l-2.8 3.4l-2 4.1l-2.2 11.7l0 11.8l2.2 9.4l3.8 6.3l3.2 3l3.3 1.8l7.2 0.9l4.3-0.7l4.5-2l5.2-5.5l2-4.2l1.8-8.1l0.2-15.2l-1-5.5l-2-5.2l-2.2-3.8l-3.5-3.5l-5.5-2.8zM667.2 311l5.5 0.5l3.2 2.5l2.8 5.2l1 5.8l-0.5 14l-1.2 6.5l-2.3 4.2l-2.2 2.1l-3 1.2l-3.8 0l-4.8-2.8l-3-5.4l-1-6.3l0.8-15l1.2-5.5l1.8-3.2l2.2-2.3zM724 294.8l-30.8 5.2l-1.7 1.1l0 6.9l10.5-1.7l1.8 1l-1.5 46.5l7.2-1l1-1l1.5-46.5l1.8-1l10.5-1.8l0.5-7.2zM757 289.2l-27.2 5l-2 54.5l0.7 0.8l23.5-4.1l4-1.2l0.5-6.2l-0.5-1.1l-19.2 3.1l-0.5-1.6l0.7-15.4l3.5-1.3l13.5-2l0.8-0.5l0.2-4.5l-0.2-1.8l-1-0.2l-15.8 2.8l-0.8-0.8l0.5-13.8l1.8-1.2l17-2.8l0.8-0.7l0.2-6.5zM775.2 286l-7 1.2l-1 1.1l-1.8 54.4l25.8-3.9l1-1.1l0-6.7l-16.8 2.8l-1.5-0.8l1.8-46.5z"/></symbol></svg>
+<!-- Icon set: rebuilt from the screen design, reused via <use> -->
+<svg class="sprite" aria-hidden="true" focusable="false"><symbol id="i-dog" viewBox="0 0 576 512"><path d="M309.6 158.5L332.7 19.8C334.6 8.4 344.5 0 356.1 0c7.5 0 14.5 3.5 19 9.5L392 32l52.1 0c12.7 0 24.9 5.1 33.9 14.1L496 64l56 0c13.3 0 24 10.7 24 24l0 24c0 44.2-35.8 80-80 80l-32 0-16 0-21.3 0-5.1 30.5-112-64zM416 256.1L416 480c0 17.7-14.3 32-32 32l-32 0c-17.7 0-32-14.3-32-32l0-115.2c-24 12.3-51.2 19.2-80 19.2s-56-6.9-80-19.2L160 480c0 17.7-14.3 32-32 32l-32 0c-17.7 0-32-14.3-32-32l0-230.2c-28.8-10.9-51.4-35.3-59.2-66.5L1 167.8c-4.3-17.1 6.1-34.5 23.3-38.8s34.5 6.1 38.8 23.3l3.9 15.5C70.5 182 83.3 192 98 192l30 0 16 0 159.8 0L416 256.1zM464 80a16 16 0 1 0 -32 0 16 16 0 1 0 32 0z"/></symbol><symbol id="i-hiker" viewBox="0 0 384 512"><path d="M192 48a48 48 0 1 1 96 0 48 48 0 1 1 -96 0zm51.3 182.7L224.2 307l49.7 49.7c9 9 14.1 21.2 14.1 33.9l0 89.4c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-82.7-73.9-73.9c-15.8-15.8-22.2-38.6-16.9-60.3l20.4-84c8.3-34.1 42.7-54.9 76.7-46.4c19 4.8 35.6 16.4 46.4 32.7L305.1 208l30.9 0 0-24c0-13.3 10.7-24 24-24s24 10.7 24 24l0 55.8c0 .1 0 .2 0 .2s0 .2 0 .2L384 488c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-216-39.4 0c-16 0-31-8-39.9-21.4l-13.3-20zM81.1 471.9L117.3 334c3 4.2 6.4 8.2 10.1 11.9l41.9 41.9L142.9 488.1c-4.5 17.1-22 27.3-39.1 22.8s-27.3-22-22.8-39.1zm55.5-346L101.4 266.5c-3 12.1-14.9 19.9-27.2 17.9l-47.9-8c-14-2.3-22.9-16.3-19.2-30L31.9 155c9.5-34.8 41.1-59 77.2-59l4.2 0c15.6 0 27.1 14.7 23.3 29.8z"/></symbol><symbol id="i-plug" viewBox="0 0 384 512"><path d="M96 0C78.3 0 64 14.3 64 32l0 96 64 0 0-96c0-17.7-14.3-32-32-32zM288 0c-17.7 0-32 14.3-32 32l0 96 64 0 0-96c0-17.7-14.3-32-32-32zM32 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l0 32c0 77.4 55 142 128 156.8l0 67.2c0 17.7 14.3 32 32 32s32-14.3 32-32l0-67.2C297 398 352 333.4 352 256l0-32c17.7 0 32-14.3 32-32s-14.3-32-32-32L32 160z"/></symbol><symbol id="i-quote" viewBox="0 0 448 512"><path d="M448 296c0 66.3-53.7 120-120 120l-8 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l8 0c30.9 0 56-25.1 56-56l0-8-64 0c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l64 0c35.3 0 64 28.7 64 64l0 32 0 32 0 72zm-256 0c0 66.3-53.7 120-120 120l-8 0c-17.7 0-32-14.3-32-32s14.3-32 32-32l8 0c30.9 0 56-25.1 56-56l0-8-64 0c-35.3 0-64-28.7-64-64l0-64c0-35.3 28.7-64 64-64l64 0c35.3 0 64 28.7 64 64l0 32 0 32 0 72z"/></symbol><symbol id="i-bell" viewBox="0 0 512 512"><path d="M216 64c-13.3 0-24 10.7-24 24s10.7 24 24 24l16 0 0 33.3C119.6 157.2 32 252.4 32 368l448 0c0-115.6-87.6-210.8-200-222.7l0-33.3 16 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0-40 0zM24 400c-13.3 0-24 10.7-24 24s10.7 24 24 24l464 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L24 400z"/></symbol><symbol id="i-briefcase" viewBox="0 0 512 512"><path d="M184 48l144 0c4.4 0 8 3.6 8 8l0 40L176 96l0-40c0-4.4 3.6-8 8-8zm-56 8l0 40L64 96C28.7 96 0 124.7 0 160l0 96 192 0 128 0 192 0 0-96c0-35.3-28.7-64-64-64l-64 0 0-40c0-30.9-25.1-56-56-56L184 0c-30.9 0-56 25.1-56 56zM512 288l-192 0 0 32c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-32L0 288 0 416c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-128z"/></symbol><symbol id="i-bike" viewBox="0 0 640 512"><path d="M400 96a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm27.2 64l-61.8-48.8c-17.3-13.6-41.7-13.8-59.1-.3l-83.1 64.2c-30.7 23.8-28.5 70.8 4.3 91.6L288 305.1 288 416c0 17.7 14.3 32 32 32s32-14.3 32-32l0-128c0-10.7-5.3-20.7-14.2-26.6L295 232.9l60.3-48.5L396 217c5.7 4.5 12.7 7 20 7l64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-52.8 0zM56 384a72 72 0 1 1 144 0A72 72 0 1 1 56 384zm200 0A128 128 0 1 0 0 384a128 128 0 1 0 256 0zm184 0a72 72 0 1 1 144 0 72 72 0 1 1 -144 0zm200 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol><symbol id="i-wifi" viewBox="0 0 640 512"><path d="M54.2 202.9C123.2 136.7 216.8 96 320 96s196.8 40.7 265.8 106.9c12.8 12.2 33 11.8 45.2-.9s11.8-33-.9-45.2C549.7 79.5 440.4 32 320 32S90.3 79.5 9.8 156.7C-2.9 169-3.3 189.2 8.9 202s32.5 13.2 45.2 .9zM320 256c56.8 0 108.6 21.1 148.2 56c13.3 11.7 33.5 10.4 45.2-2.8s10.4-33.5-2.8-45.2C459.8 219.2 393 192 320 192s-139.8 27.2-190.5 72c-13.3 11.7-14.5 31.9-2.8 45.2s31.9 14.5 45.2 2.8c39.5-34.9 91.3-56 148.2-56zm64 160a64 64 0 1 0 -128 0 64 64 0 1 0 128 0z"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M18 6V4h2V2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14v-2h-4.03A4.966 4.966 0 0 0 18 16v-5H8v5c0 1.64.81 3.09 2.03 4H6V4h2v2c0 .55.45 1 1 1h8c.55 0 1-.45 1-1z"/><circle cx="13" cy="9" r="1"></circle></symbol><symbol id="i-croissant" viewBox="0 0 512 512"><path d="M256 99.633c-37.26 0-74.595 11.18-119.844 33.328 1.565 57.322 29.767 114.884 57.942 145.362C211.383 271.182 233.625 268 256 268s44.617 3.18 61.902 10.322c28.175-30.478 56.377-88.04 57.942-145.36C330.594 110.813 293.26 99.63 256 99.63zm-134.422 54.135c-25.185 6.602-40.16 20.58-49.844 40.697-5.602 34.042-.223 57 10.98 74.916 10.892 17.424 27.93 30.347 47.21 42.335 10.962-1.166 21.316-2.24 30.152-5.563 8.206-3.086 15.32-8.034 21.715-17.27-27.815-30.238-53.7-80.825-60.212-135.114zm268.844 0c-6.513 54.29-32.397 104.876-60.213 135.115 6.393 9.235 13.508 14.183 21.714 17.27 8.836 3.322 19.19 4.396 30.152 5.562 19.28-11.988 36.318-24.91 47.21-42.334 11.203-17.915 16.582-40.873 10.98-74.915-9.684-20.118-24.66-34.095-49.844-40.697zM54.33 234.014C36.35 260.292 24 289.6 24 320c0 21.623 1.848 42.626 6.418 58.707 4.57 16.08 11.55 26.322 20.512 29.85 13.776 4.573 33.902-22.085 45.773-41.323 3.23-6.184 6.993-13.896 10.555-21.39 5.296-11.145 8.708-18.703 10.545-22.787-18.77-11.952-36.496-25.745-48.657-45.194-7.68-12.283-12.92-26.732-14.816-43.850zm403.34 0c-1.897 17.117-7.137 31.566-14.816 43.85-12.16 19.448-29.886 33.24-48.657 45.193 1.837 4.084 5.25 11.642 10.545 22.787 3.562 7.494 7.326 15.206 10.555 21.39 7.403 14.066 26.390 45.016 45.773 41.323 8.96-3.528 15.942-13.770 20.512-29.850C486.152 362.627 488 341.623 488 320c0-30.400-12.350-59.708-30.330-85.986z"/></symbol><symbol id="i-chevron" viewBox="0 0 512 512"><path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/></symbol><symbol id="i-xmark" viewBox="0 0 384 512"><path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></symbol><symbol id="i-play" viewBox="0 0 384 512"><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80L0 432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></symbol><symbol id="i-clock" viewBox="0 0 512 512"><path d="M256 0a256 256 0 1 1 0 512A256 256 0 1 1 256 0zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></symbol><symbol id="i-external" viewBox="0 0 512 512"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l82.7 0L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3l0 82.7c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160c0-17.7-14.3-32-32-32L320 0zM80 32C35.8 32 0 67.8 0 112L0 432c0 44.2 35.8 80 80 80l320 0c44.2 0 80-35.8 80-80l0-112c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 112c0 8.8-7.2 16-16 16L80 448c-8.8 0-16-7.2-16-16l0-320c0-8.8 7.200-16 16-16l112 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 32z"/></symbol><symbol id="i-battery" viewBox="0 0 32 32"><rect x="3" y="6" width="12" height="23" rx="1.6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6.5" y="3.5" width="5" height="2.5" rx=".6"/><rect x="5.5" y="8.4" width="7" height="3"/><rect x="5.5" y="12.6" width="7" height="3"/><rect x="5.5" y="16.8" width="7" height="3"/><rect x="5.5" y="21" width="7" height="3"/><rect x="5.5" y="25.2" width="7" height="2.4"/><path d="M15 25h1.5c3 0 4-1.5 4-4.5v-5c0-2 1.5-3 5-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><use href="#i-plug" x="21" y="1" width="9" height="12"/></symbol><symbol id="i-soup" viewBox="0 0 32 32"><path d="M2 15.5h28c0 6.6-5.2 11-12 11.6V28h3.5v2h-11v-2H14v-0.9C7.2 26.5 2 22.1 2 15.5z"/><ellipse cx="16" cy="15" rx="14" ry="3.8"/><ellipse cx="16" cy="15" rx="11.6" ry="2.4" style="fill:var(--ic-bg,#004631)"/><circle cx="11" cy="14.8" r="1"/><circle cx="15.6" cy="15.4" r="1.1"/><circle cx="20.4" cy="14.6" r=".9"/><path d="M19 14l8-10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="27.8" cy="3.2" rx="2.7" ry="1.5" transform="rotate(-50 27.8 3.2)"/></symbol><symbol id="i-lock24" viewBox="0 0 32 32"><path d="M10 11.5V9.5a6.5 6.5 0 0 1 13 0V14" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="5" y="14" width="22" height="16" rx="2.2"/><text x="16" y="25.6" text-anchor="middle" font-family="Archivo, Arial, sans-serif" font-weight="800" font-size="9" style="fill:var(--ic-bg,#004631)">24h</text></symbol><symbol id="i-hikers" viewBox="0 0 32 32"><use href="#i-hiker" x="-1" y="2" width="20" height="28"/><use href="#i-hiker" x="12" y="2" width="20" height="28"/></symbol><symbol id="i-quotes" viewBox="0 0 32 32"><use href="#i-quote" x="16" y="0" width="14" height="16"/><use href="#i-quote" x="16" y="0" width="14" height="16" transform="rotate(180 16 16)"/></symbol><symbol id="i-dogleash" viewBox="0 0 32 32"><path d="M24 12.5L3 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><use href="#i-dog" x="2" y="7" width="28" height="25"/></symbol><symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="1.2"/><rect x="7.5" y="18.5" width="9" height="1.8" rx=".5"/></symbol></svg>
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
 <!-- Hero -->
@@ -273,9 +33,9 @@ button{font-family:inherit}
   </div>
   <h1>Rumkommen.<br>Rauskommen.<br>Runterkommen.</h1>
   <div class="hero-book" role="group" aria-label="Schnellbuchung">
-    <button class="hero-date" type="button" data-open-dates aria-label="Anreise &auml;ndern"><span class="d" id="heroArrDay">08</span><span class="m"><span id="heroArrMon">Dez</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></button>
+    <button class="hero-date" type="button" data-open-dates aria-label="Anreise &auml;ndern"><span class="d" id="heroArrDay">08</span><span class="m"><span id="heroArrMon">Dez</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></span></button>
     <span class="sep" aria-hidden="true"></span>
-    <button class="hero-date" type="button" data-open-dates aria-label="Abreise &auml;ndern"><span class="d" id="heroDepDay">12</span><span class="m"><span id="heroDepMon">Dez</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></button>
+    <button class="hero-date" type="button" data-open-dates aria-label="Abreise &auml;ndern"><span class="d" id="heroDepDay">12</span><span class="m"><span id="heroDepMon">Dez</span><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></span></button>
     <div class="hero-cta">
       <a class="light" href="#buchen">Anfragen</a>
       <a class="dark" href="#buchen">Buchen</a>
@@ -299,25 +59,25 @@ button{font-family:inherit}
       <figure class="room room-a">
         <div class="media" data-label="img/zimmer-doppel.jpg"><img src="img/zimmer-doppel.jpg" alt="Doppelzimmer mit Holzdecke und gr&uuml;ner Wand"></div>
         <figcaption>Doppelzimmer
-          <ul class="amen" aria-label="Ausstattung"><li title="TV"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="sr-only">TV</span></li><li title="Wasserkocher"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span class="sr-only">Wasserkocher</span></li><li title="Dusche"><i class="fa-solid fa-shower" aria-hidden="true"></i><span class="sr-only">Dusche</span></li><li title="WLAN"><i class="fa-solid fa-wifi" aria-hidden="true"></i><span class="sr-only">WLAN</span></li><li title="WC">WC</li></ul>
+          <ul class="amen" aria-label="Ausstattung"><li title="TV"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tv"/></svg><span class="sr-only">TV</span></li><li title="Kaffeemaschine"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg><span class="sr-only">Kaffeemaschine</span></li><li title="Fr&uuml;hst&uuml;ck"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-croissant"/></svg><span class="sr-only">Fr&uuml;hst&uuml;ck</span></li><li title="WLAN"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><span class="sr-only">WLAN</span></li><li title="WC">WC</li></ul>
         </figcaption>
       </figure>
       <figure class="room room-b">
         <div class="media" data-label="img/zimmer-einzel.jpg"><img src="img/zimmer-einzel.jpg" alt="Einzelzimmer mit Schreibtisch"></div>
         <figcaption>Einzelzimmer
-          <ul class="amen" aria-label="Ausstattung"><li title="TV"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="sr-only">TV</span></li><li title="Wasserkocher"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span class="sr-only">Wasserkocher</span></li><li title="Dusche"><i class="fa-solid fa-shower" aria-hidden="true"></i><span class="sr-only">Dusche</span></li><li title="WLAN"><i class="fa-solid fa-wifi" aria-hidden="true"></i><span class="sr-only">WLAN</span></li><li title="WC">WC</li></ul>
+          <ul class="amen" aria-label="Ausstattung"><li title="TV"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tv"/></svg><span class="sr-only">TV</span></li><li title="Kaffeemaschine"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg><span class="sr-only">Kaffeemaschine</span></li><li title="Fr&uuml;hst&uuml;ck"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-croissant"/></svg><span class="sr-only">Fr&uuml;hst&uuml;ck</span></li><li title="WLAN"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><span class="sr-only">WLAN</span></li><li title="WC">WC</li></ul>
         </figcaption>
       </figure>
       <figure class="room room-c" id="geschaeftlich">
         <div class="media" data-label="img/geschaeftsraeume.jpg"><img src="img/geschaeftsraeume.jpg" alt="Tagungsraum mit langem Holztisch"></div>
         <figcaption>Gesch&auml;ftsr&auml;ume
-          <ul class="amen" aria-label="Ausstattung"><li title="TV"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="sr-only">TV</span></li><li title="Getr&auml;nke"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span class="sr-only">Getr&auml;nke</span></li><li title="Strom"><i class="fa-solid fa-plug" aria-hidden="true"></i><span class="sr-only">Strom</span></li><li title="WLAN"><i class="fa-solid fa-wifi" aria-hidden="true"></i><span class="sr-only">WLAN</span></li><li title="WC">WC</li></ul>
+          <ul class="amen" aria-label="Ausstattung"><li title="TV"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tv"/></svg><span class="sr-only">TV</span></li><li title="Kaffeemaschine"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg><span class="sr-only">Kaffeemaschine</span></li><li title="Fr&uuml;hst&uuml;ck"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-croissant"/></svg><span class="sr-only">Fr&uuml;hst&uuml;ck</span></li><li title="WLAN"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><span class="sr-only">WLAN</span></li><li title="WC">WC</li></ul>
         </figcaption>
       </figure>
       <figure class="room room-d">
         <div class="media" data-label="img/zimmer-familie.jpg"><img src="img/zimmer-familie.jpg" alt="Familienzimmer mit Doppelbett"></div>
         <figcaption>Familienzimmer
-          <ul class="amen" aria-label="Ausstattung"><li title="TV"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="sr-only">TV</span></li><li title="Wasserkocher"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><span class="sr-only">Wasserkocher</span></li><li title="Dusche"><i class="fa-solid fa-shower" aria-hidden="true"></i><span class="sr-only">Dusche</span></li><li title="WLAN"><i class="fa-solid fa-wifi" aria-hidden="true"></i><span class="sr-only">WLAN</span></li><li title="WC">WC</li></ul>
+          <ul class="amen" aria-label="Ausstattung"><li title="TV"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-tv"/></svg><span class="sr-only">TV</span></li><li title="Kaffeemaschine"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-coffee"/></svg><span class="sr-only">Kaffeemaschine</span></li><li title="Fr&uuml;hst&uuml;ck"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-croissant"/></svg><span class="sr-only">Fr&uuml;hst&uuml;ck</span></li><li title="WLAN"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><span class="sr-only">WLAN</span></li><li title="WC">WC</li></ul>
         </figcaption>
       </figure>
     </div>
@@ -328,17 +88,17 @@ button{font-family:inherit}
     <h2 class="h-sans" id="service-title">Gut versorgt, einfach unterwegs</h2>
     <div class="cards">
       <article class="card card-1">
-        <div class="card-icons" aria-hidden="true"><i class="fa-solid fa-charging-station"></i><i class="fa-solid fa-bowl-food"></i><span class="badge-24">24h</span></div>
+        <div class="card-icons" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-battery"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-soup"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-lock24"/></svg></div>
         <h3 class="h-sans">Einfach</h3>
         <p>Park- und Ladepl&auml;tze f&uuml;r Autos und R&auml;der, ein reichliches Fr&uuml;hst&uuml;cksbuffet und das Feierabendbier aus dem Getr&auml;nkek&uuml;hlschrank &ndash; wir machen deinen Aufenthalt unkompliziert. Wenn du sp&auml;ter anreisen willst, nutze gern auch unseren Self-Check-In.</p>
       </article>
       <article class="card card-2" id="urlaub">
-        <div class="card-icons" aria-hidden="true"><i class="fa-solid fa-briefcase"></i><i class="fa-solid fa-person-biking"></i><i class="fa-solid fa-person-hiking"></i></div>
+        <div class="card-icons" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-briefcase"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bike"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-hikers"/></svg></div>
         <h3 class="h-sans">Vielseitig</h3>
         <p>Ob Messebesuch in Stuttgart, Kundentermine, Radeln und wandern auf der Schw&auml;bischen Alb oder Ausflugsziele f&uuml;r die ganze Familie &ndash; von hier aus geht alles. Wir helfen gerne mit Empfehlungen!</p>
       </article>
       <article class="card card-3">
-        <div class="card-icons" aria-hidden="true"><i class="fa-solid fa-bell-concierge"></i><i class="fa-solid fa-quote-right"></i><i class="fa-solid fa-dog"></i></div>
+        <div class="card-icons" aria-hidden="true"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-quotes"/></svg><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-dogleash"/></svg></div>
         <h3 class="h-sans">Zuvorkommend</h3>
         <p>Ein Wunsch, eine Frage, ein Sonderfall? Sprich uns einfach an. Wir k&uuml;mmern uns pers&ouml;nlich und machen m&ouml;glich, was m&ouml;glich ist. Auch dein Hund ist bei uns herzlich willkommen!</p>
       </article>
@@ -358,7 +118,7 @@ button{font-family:inherit}
       <div class="media c8" data-label="region-8"><img src="img/region-8.jpg" alt="Mountainbiker auf einer Wiese"></div>
       <h2 id="region-title">Aus der Mitte<br>die Region mit der<br><span class="albcard" role="img" aria-label="AlbCard"><span>AlbCard</span></span>entdecken</h2>
       <div class="video" role="region" aria-label="Imagefilm">
-        <button type="button" id="videoBtn" aria-label="Imagefilm abspielen"><i class="fa-solid fa-play" aria-hidden="true"></i></button>
+        <button type="button" id="videoBtn" aria-label="Imagefilm abspielen"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-play"/></svg></button>
       </div>
     </div>
   </section>
@@ -405,11 +165,11 @@ button{font-family:inherit}
     <div class="houses">
       <a class="house house-1" href="#">
         <span class="house-logo" aria-hidden="true"><svg viewBox="0 0 849 333" aria-hidden="true" focusable="false"><use href="#fischers-logo" width="849" height="333"/></svg><span class="sub">BRAUHAUS</span></span>
-        <span class="house-link">Zum Brauhaus<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        <span class="house-link">Zum Brauhaus<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-external"/></svg></span>
       </a>
       <a class="house house-2" href="#">
         <span class="house-logo" aria-hidden="true"><svg viewBox="0 0 849 333" aria-hidden="true" focusable="false"><use href="#fischers-logo" width="849" height="333"/></svg><span class="serif">Neckarm&uuml;ller</span></span>
-        <span class="house-link">Zum Gasthaus<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        <span class="house-link">Zum Gasthaus<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-external"/></svg></span>
       </a>
     </div>
   </section>
@@ -446,7 +206,7 @@ button{font-family:inherit}
     <form class="panel" id="bookingForm" novalidate>
       <div class="panel-head">
         <h2 class="h-sans" id="booking-title">G&auml;ste</h2>
-        <button class="icon-btn" type="button" id="guestsToggle" aria-expanded="true" aria-controls="guestsBody" aria-label="G&auml;steauswahl einklappen"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <button class="icon-btn" type="button" id="guestsToggle" aria-expanded="true" aria-controls="guestsBody" aria-label="G&auml;steauswahl einklappen"><svg class="ic" aria-hidden="true" focusable="false"><use href="#i-xmark"/></svg></button>
       </div>
       <div class="guests" id="guestsBody">
         <p class="eyebrow" id="roomLabel">Zimmer 1</p>
@@ -468,7 +228,7 @@ button{font-family:inherit}
       </div>
 
       <div class="acc">
-        <button class="acc-btn" type="button" id="accDatesBtn" aria-expanded="false" aria-controls="accDates">An- und Abreise<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        <button class="acc-btn" type="button" id="accDatesBtn" aria-expanded="false" aria-controls="accDates">An- und Abreise<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
         <div class="acc-body" id="accDates" hidden>
           <div class="date-fields">
             <label>Anreise<input type="date" id="arrival" value="2026-12-08"></label>
@@ -477,7 +237,7 @@ button{font-family:inherit}
         </div>
       </div>
       <div class="acc">
-        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="accRooms">Verf&uuml;gbare Zimmer<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
+        <button class="acc-btn" type="button" aria-expanded="false" aria-controls="accRooms">Verf&uuml;gbare Zimmer<svg class="ic" aria-hidden="true" focusable="false"><use href="#i-chevron"/></svg></button>
         <div class="acc-body" id="accRooms" hidden>
           <label class="room-opt"><span><input type="radio" name="roomType" value="einzel">Einzelzimmer</span>ab 80,00 &euro; / Nacht</label>
           <label class="room-opt"><span><input type="radio" name="roomType" value="doppel">Doppelzimmer</span>ab 100,00 &euro; / Nacht</label>
@@ -519,165 +279,6 @@ button{font-family:inherit}
   </div>
 </footer>
 
-<script>
-/* Remove broken images so the colored placeholder stays visible */
-(function () {
-  'use strict';
-  var imgs = document.querySelectorAll('.media img');
-  for (var i = 0; i < imgs.length; i++) {
-    (function (img) {
-      if (img.complete && img.naturalWidth === 0) { img.remove(); return; }
-      img.addEventListener('error', function () { img.remove(); });
-    })(imgs[i]);
-  }
-})();
-
-/* Booking widget: guests, dates, room type and price summary */
-(function () {
-  'use strict';
-  var MONTHS = ['Januar', 'Februar', 'M\u00e4rz', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
-  var SHORT = ['Jan', 'Feb', 'M\u00e4r', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
-  var RATES = { einzel: 80, doppel: 100, familie: 120 };
-  var ADULT_RATE = 25.83;
-  var CHILD_RATE = 12.5;
-  var LIMITS = { adults: [1, 10], children: [0, 8] };
-  var state = { adults: 3, children: 0, rooms: 1, type: 'familie' };
-
-  var $ = function (id) { return document.getElementById(id); };
-  var arrival = $('arrival');
-  var departure = $('departure');
-
-  function parseDate(s) {
-    var p = (s || '').split('-');
-    if (p.length !== 3) { return null; }
-    return new Date(+p[0], +p[1] - 1, +p[2]);
-  }
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  function euro(v) {
-    return v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' \u20ac';
-  }
-  function formatRange(a, b) {
-    if (a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth()) {
-      return a.getDate() + '. \u2013 ' + b.getDate() + '. ' + MONTHS[b.getMonth()] + ' ' + b.getFullYear();
-    }
-    if (a.getFullYear() === b.getFullYear()) {
-      return a.getDate() + '. ' + MONTHS[a.getMonth()] + ' \u2013 ' + b.getDate() + '. ' + MONTHS[b.getMonth()] + ' ' + b.getFullYear();
-    }
-    return a.getDate() + '. ' + MONTHS[a.getMonth()] + ' ' + a.getFullYear() + ' \u2013 ' + b.getDate() + '. ' + MONTHS[b.getMonth()] + ' ' + b.getFullYear();
-  }
-
-  function render() {
-    $('outAdults').textContent = state.adults;
-    $('outChildren').textContent = state.children;
-    var btns = document.querySelectorAll('.counter button');
-    for (var i = 0; i < btns.length; i++) {
-      var key = btns[i].getAttribute('data-key');
-      var step = +btns[i].getAttribute('data-step');
-      var v = state[key] + step;
-      btns[i].disabled = v < LIMITS[key][0] || v > LIMITS[key][1];
-    }
-    $('roomLabel').textContent = state.rooms === 1 ? 'Zimmer 1' : state.rooms + ' Zimmer';
-    $('removeRoom').hidden = state.rooms === 1;
-    $('addRoom').disabled = state.rooms >= 4;
-
-    var a = parseDate(arrival.value);
-    var b = parseDate(departure.value);
-    if (a) { $('heroArrDay').textContent = pad(a.getDate()); $('heroArrMon').textContent = SHORT[a.getMonth()]; }
-    if (b) { $('heroDepDay').textContent = pad(b.getDate()); $('heroDepMon').textContent = SHORT[b.getMonth()]; }
-    if (!a || !b) { $('selRange').textContent = 'Bitte Reisedaten w\u00e4hlen'; $('selSummary').textContent = ''; return; }
-
-    var nights = Math.round((b - a) / 86400000);
-    if (nights <= 0) {
-      $('selRange').textContent = formatRange(a, a);
-      $('selSummary').textContent = 'Die Abreise muss nach der Anreise liegen.';
-      return;
-    }
-    var perNight = state.rooms * RATES[state.type] + state.adults * ADULT_RATE + state.children * CHILD_RATE;
-    var parts = [
-      nights + (nights === 1 ? ' Nacht' : ' N\u00e4chte'),
-      state.adults + (state.adults === 1 ? ' Erwachsener' : ' Erwachsene')
-    ];
-    if (state.children > 0) { parts.push(state.children + (state.children === 1 ? ' Kind' : ' Kinder')); }
-    parts.push(state.rooms + ' Zimmer');
-    parts.push(euro(perNight * nights));
-    $('selRange').textContent = formatRange(a, b);
-    $('selSummary').textContent = parts.join(' \u00b7 ');
-  }
-
-  /* Counter buttons */
-  var counterBtns = document.querySelectorAll('.counter button');
-  for (var i = 0; i < counterBtns.length; i++) {
-    counterBtns[i].addEventListener('click', function () {
-      var key = this.getAttribute('data-key');
-      var v = state[key] + (+this.getAttribute('data-step'));
-      if (v >= LIMITS[key][0] && v <= LIMITS[key][1]) { state[key] = v; render(); }
-    });
-  }
-  $('addRoom').addEventListener('click', function () { if (state.rooms < 4) { state.rooms++; render(); } });
-  $('removeRoom').addEventListener('click', function () { if (state.rooms > 1) { state.rooms--; render(); $('addRoom').focus(); } });
-
-  /* Guests panel toggle */
-  $('guestsToggle').addEventListener('click', function () {
-    var open = this.getAttribute('aria-expanded') === 'true';
-    this.setAttribute('aria-expanded', open ? 'false' : 'true');
-    this.setAttribute('aria-label', open ? 'G\u00e4steauswahl ausklappen' : 'G\u00e4steauswahl einklappen');
-    $('guestsBody').hidden = open;
-  });
-
-  /* Accordions */
-  function setAcc(btn, open) {
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    $(btn.getAttribute('aria-controls')).hidden = !open;
-  }
-  var accBtns = document.querySelectorAll('.acc-btn');
-  for (var j = 0; j < accBtns.length; j++) {
-    accBtns[j].addEventListener('click', function () {
-      setAcc(this, this.getAttribute('aria-expanded') !== 'true');
-    });
-  }
-
-  /* Inputs */
-  arrival.addEventListener('change', function () {
-    var a = parseDate(arrival.value);
-    var b = parseDate(departure.value);
-    if (a && b && b <= a) {
-      var n = new Date(a.getTime() + 86400000);
-      departure.value = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());
-    }
-    render();
-  });
-  departure.addEventListener('change', render);
-  var radios = document.querySelectorAll('input[name="roomType"]');
-  for (var k = 0; k < radios.length; k++) {
-    radios[k].addEventListener('change', function () { state.type = this.value; render(); });
-  }
-
-  /* Hero date buttons jump to the booking panel */
-  var heroDates = document.querySelectorAll('[data-open-dates]');
-  for (var m = 0; m < heroDates.length; m++) {
-    heroDates[m].addEventListener('click', function () {
-      setAcc($('accDatesBtn'), true);
-      $('buchen').scrollIntoView();
-      arrival.focus({ preventScroll: true });
-    });
-  }
-
-  /* Action buttons (demo feedback, no booking engine connected yet) */
-  var actions = document.querySelectorAll('[data-action]');
-  for (var q = 0; q < actions.length; q++) {
-    actions[q].addEventListener('click', function () {
-      $('bookingStatus').textContent = 'Danke! Deine ' + this.getAttribute('data-action') + ' f\u00fcr ' + $('selRange').textContent + ' wurde vorgemerkt. (Demo - Buchungsstrecke folgt)';
-    });
-  }
-
-  /* Video placeholder */
-  $('videoBtn').addEventListener('click', function () {
-    this.setAttribute('aria-label', 'Imagefilm folgt in K\u00fcrze');
-    this.innerHTML = '<i class="fa-solid fa-clock" aria-hidden="true"></i>';
-  });
-
-  render();
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
