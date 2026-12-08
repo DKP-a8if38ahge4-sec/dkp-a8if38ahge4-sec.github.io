@@ -242,3 +242,71 @@ button{font-family:inherit}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+
+/* =========================================================
+   Motion layer
+   All rules are scoped to html.motion. The class is only set
+   by app.js when JS runs and the user allows motion, so the
+   page stays fully visible without JS or with reduced motion.
+   ========================================================= */
+
+/* Room images: slow looping camera pan through the room */
+.motion .room-a .media img,
+.motion .room-b .media img,
+.motion .room-d .media img{will-change:transform;animation:pan-a 22s ease-in-out infinite alternate;animation-play-state:paused}
+.motion .room-b .media img{animation-name:pan-b;animation-duration:26s}
+.motion .room-d .media img{animation-name:pan-d;animation-duration:24s}
+.motion .room.is-live .media img{animation-play-state:running}
+
+/* Landscape: pan left to right with a soft push in */
+@keyframes pan-a{
+  0%{transform:scale(1.2) translate3d(-6%,1.5%,0)}
+  50%{transform:scale(1.26) translate3d(0,-2%,0)}
+  100%{transform:scale(1.2) translate3d(6%,1%,0)}
+}
+/* Portrait: tilt from ceiling down to the desk */
+@keyframes pan-b{
+  0%{transform:scale(1.22) translate3d(3%,-6%,0)}
+  50%{transform:scale(1.28) translate3d(-2%,0,0)}
+  100%{transform:scale(1.22) translate3d(-4%,6%,0)}
+}
+/* Landscape: diagonal drift from right to left */
+@keyframes pan-d{
+  0%{transform:scale(1.24) translate3d(6%,-3%,0)}
+  50%{transform:scale(1.2) translate3d(1%,2%,0)}
+  100%{transform:scale(1.26) translate3d(-6%,2%,0)}
+}
+
+/* Hero: image settles in, headline lines rise one by one */
+.motion .hero>.media img{animation:hero-settle 2.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes hero-settle{from{transform:scale(1.1)}to{transform:scale(1)}}
+.motion .hero h1 .w{transition-delay:calc(.35s + var(--i,0) * 140ms)}
+
+/* Headlines: words fade up with a slight blur */
+.motion .split .w{display:inline-block;opacity:0;transform:translate3d(0,.5em,0);filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .8s ease;transition-delay:calc(var(--i,0) * 60ms)}
+.motion .split.is-in .w{opacity:1;transform:none;filter:none}
+
+/* AlbCard badge pops in (uses scale so the rotation stays intact) */
+.motion .split .albcard{opacity:0;scale:.4;transition:opacity .5s ease,scale .9s cubic-bezier(.3,1.7,.5,1);transition-delay:calc(var(--i,0) * 60ms + .1s)}
+.motion .split.is-in .albcard{opacity:1;scale:1}
+
+/* Text blocks and cards: fade up, staggered via --d */
+.motion .rv{opacity:0;transform:translate3d(0,34px,0);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.motion .rv.is-in{opacity:1;transform:none}
+
+/* Images: curtain reveal from the bottom */
+.motion .rv-img{clip-path:inset(var(--clip,16% 0 0 0));opacity:.001;transition:clip-path 1.4s cubic-bezier(.65,0,.2,1),opacity .6s ease;transition-delay:var(--d,0s)}
+.motion .rv-img.is-in{clip-path:inset(0 0 0 0);opacity:1}
+.motion .lounge.rv-img{--clip:0 9% 0 9%}
+
+/* Parallax images get some extra room to move */
+.motion [data-parallax]>img{will-change:transform;transform:translate3d(0,var(--py,0px),0) scale(1.16)}
+
+/* Intro: words light up while scrolling */
+.motion .lit-text .w{opacity:.2;transition:opacity .4s ease}
+.motion .lit-text .w.on{opacity:1}
+
+@media (prefers-reduced-motion:reduce){
+  .motion .room .media img,.motion .hero>.media img{animation:none!important}
+}
+.motion .hero-book.rv{transition-delay:.9s}
