@@ -396,6 +396,16 @@
     .media--tall  { aspect-ratio: 9 / 14; }
     .media--square { aspect-ratio: 1 / 1; }
 
+    /* Image rotated 90deg clockwise, shown in full inside a 4:3 frame */
+    .media .img-rotate-right {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 75%;
+      height: 75%;
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
     .caption {
       margin-top: 12px;
       font-size: 11px;
@@ -1009,7 +1019,7 @@
 
         <div class="grid-3 mt-l">
           <figure class="reveal">
-            <div class="media media--43"><img src="img/booth-stele.jpg" alt="Digitale Stele mit Kamera und Drucker" loading="lazy"></div>
+            <div class="media media--43"><img src="img/booth-stele.jpg" class="img-rotate-right" alt="Digitale Stele mit Kamera und Drucker" loading="lazy"></div>
             <figcaption class="caption">Digitale Stele</figcaption>
           </figure>
           <figure class="reveal">
@@ -1017,7 +1027,7 @@
             <figcaption class="caption">Ergebnis auf dem Screen</figcaption>
           </figure>
           <figure class="reveal">
-            <div class="media media--43"><img src="img/booth-ausdruck.jpg" alt="Ausgedrucktes KI-Foto in der Hand" loading="lazy"></div>
+            <div class="media media--43"><img src="img/booth-ausdruck.jpg" class="img-rotate-right" alt="Ausgedrucktes KI-Foto in der Hand" loading="lazy"></div>
             <figcaption class="caption">Ausdruck zum Mitnehmen</figcaption>
           </figure>
         </div>
